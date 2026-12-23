@@ -11,6 +11,7 @@ import {
     promotionSuffix,
     promotionOrderForColor,
     uci2cg,
+    isPushMove,
 } from '@/chess';
 import type { DrawShape } from 'chessgroundx/draw';
 import { patch, bind } from '@/document';
@@ -239,7 +240,10 @@ export class PromotionInput extends ExtraInput {
         }
         if (this.data) {
             this.drawNoPromo();
-            this.promote(this.data.dest, role);
+            // Banzai: in a push the chosen piece replaces the pushed pawn, not the piece that moved
+            const { orig, dest } = this.data;
+            const push = this.ctrl.variant.name === 'banzai' && isPushMove(this.ctrl.ffishBoard.fen(), orig, dest);
+            if (!push) this.promote(dest, role);
             if (util.isDropOrig(this.data.orig)) this.dropNext(role);
             else this.next(suffix);
         }

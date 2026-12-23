@@ -129,6 +129,8 @@ class ServerVariants(Enum):
     ALICE = Variant("Y", "alice", _("Alice Chess"), "👧")
     FOGOFWAR = Variant("Q", "fogofwar", _("Fog of War"), "🌫", hidden_info=True, hidden_info_mode="fog")  # fmt: skip
 
+    BANZAI = Variant("¤", "banzai", _("Banzai Chess"), "M")
+
     MAKRUK = Variant("m", "makruk", _("Makruk"), "Q")
     MAKRUKHOUSE = Variant("Ł", "makrukhouse", _("Makrukhouse"), "Q")
     MAKBUG = Variant("ß", "makbug", _("Makbug"), "Q", two_boards=True, base_variant="makrukhouse")  # fmt: skip

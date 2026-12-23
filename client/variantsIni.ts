@@ -524,4 +524,12 @@ promotionRegionBlack = *1 *2 *3
 promotedPieceType = p:z f:e g:d y:v t:b 
 nFoldRule = 4
 stalemateValue = loss
-startFen = rgytkfygl/1c5a1/ppppppppp/9/9/9/PPPPPPPPP/1A5C1/LGYFKTYGR[Nn] w 0 1`;
+startFen = rgytkfygl/1c5a1/ppppppppp/9/9/9/PPPPPPPPP/1A5C1/LGYFKTYGR[Nn] w 0 1
+
+# Banzai chess: a piece can push a friendly piece
+[banzai:chess]
+startFen = rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+enablePush = true
+doubleStepRegionWhite = *1 *2
+doubleStepRegionBlack = *7 *8
+`;

@@ -665,8 +665,8 @@ export class LobbyController {
     }
 
     renderSeekDialog() {
-        let vVariant = localStorage.seek_variant || 'chess';
-        if (!VARIANTS[vVariant]) vVariant = 'chess';
+        let vVariant = 'banzai';
+        if (!VARIANTS[vVariant]) vVariant = 'banzai';
         const disabledVariants = this.disabledVariants();
         const twoBoards = VARIANTS[vVariant].twoBoards;
         const catalogued = isCataloguedVariant(vVariant);
@@ -1038,7 +1038,7 @@ export class LobbyController {
 
     renderVariantsDropDown(variantName: string = '', disabled: string[]) {
         // variantName and chess960 are set when this was called from the variant catalog (layer3.ts)
-        let vVariant = variantName || localStorage.seek_variant || 'chess';
+        let vVariant = variantName || 'banzai';
         if (!VARIANTS[vVariant] || disabled.includes(vVariant)) vVariant = '';
         const vChess960 = localStorage.seek_chess960 === 'true' || false;
         const e = document.getElementById('variant');
@@ -1058,7 +1058,7 @@ export class LobbyController {
     }
 
     createGame(variantName: string = '') {
-        const selectedVariant = variantName || localStorage.seek_variant || 'chess';
+        const selectedVariant = variantName || 'banzai';
         this.createMode = 'createGame';
         this.renderVariantsDropDown(variantName, this.disabledVariants());
         this.renderDialogHeader(createModeStr(this.createMode));

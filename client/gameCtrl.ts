@@ -9,7 +9,7 @@ import { _ } from './i18n';
 import { patch } from './document';
 import { alertDialog } from './alertDialog';
 import { Step, MsgChat, MsgFullChat, MsgSpectators, MsgShutdown, MsgGameNotFound } from './messages';
-import { adjacent, uci2LastMove, moveDests, cg2uci, capturedRole, UCIMove } from './chess';
+import { adjacent, uci2LastMove, moveDests, cg2uci, capturedRole, isPushMove, UCIMove } from './chess';
 import { InputType } from '@/input/input';
 import { GatingInput } from './input/gating';
 import { PromotionInput } from './input/promotion';
@@ -482,9 +482,22 @@ export abstract class GameController extends ChessgroundController implements Ch
         const preaction = this.preaction;
         if (meta) this.preaction = meta.premove;
         try {
-            this.doSendMove(cg2uci(orig + dest + promo));
+            const move = cg2uci(orig + dest + promo);
+            if (this.variant.name === 'banzai' && isPushMove(this.ffishBoard.fen(), orig, dest))
+                this.showPushedPosition(move);
+            this.doSendMove(move);
         } finally {
             this.preaction = preaction;
+        }
+    }
+
+    // Banzai: chessground only moves one piece, so take the position after a push from the engine
+    private showPushedPosition(move: string) {
+        const board = new this.ffish.Board(this.engineVariant, this.ffishBoard.fen(true), this.chess960);
+        try {
+            if (board.push(move)) this.chessground.set({ fen: board.fen(true) });
+        } finally {
+            board.delete();
         }
     }
 

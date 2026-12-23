@@ -1,3 +1,9 @@
+FROM emscripten/emsdk:3.1.10 AS ffish
+ARG FAIRY_BRANCH=banzai-aggiornato
+RUN git clone --depth 1 -b $FAIRY_BRANCH https://github.com/BanzaiChess/Fairy-Stockfish.git /fairy
+WORKDIR /fairy/src
+RUN make -f Makefile_js build es6=yes
+
 FROM node:24 AS frontend
 
 WORKDIR /app
@@ -10,6 +16,7 @@ RUN yarn install --ignore-scripts
 COPY client /app/client/
 COPY static /app/static/
 
+COPY --from=ffish /fairy/tests/js/ffish.js /fairy/tests/js/ffish.wasm /app/node_modules/ffish-es6/
 RUN ./cp2static.sh
 RUN yarn dev
 
@@ -25,6 +32,8 @@ COPY pyproject.toml /app/
 WORKDIR /app
 
 RUN pip install .
+ARG FAIRY_BRANCH=banzai-aggiornato
+RUN pip install --force-reinstall --no-deps "git+https://github.com/BanzaiChess/Fairy-Stockfish.git@$FAIRY_BRANCH"
 
 COPY lang /app/lang/
 COPY server /app/server/

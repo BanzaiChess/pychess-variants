@@ -1015,6 +1015,17 @@ export const VARIANTS: Record<string, Variant> = {
             },
         },
     }),
+    banzai: variant({
+        name: 'banzai',
+        displayName: _('banzai chess'),
+        tooltip: _('A piece can push a friendly piece one square further.'),
+        startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+        icon: 'M',
+        boardFamily: 'standard8x8',
+        pieceFamily: 'standard',
+        pieceRow: ['k', 'q', 'r', 'b', 'n', 'p'],
+        rules: { enPassant: true },
+    }),
     bughouse: variant({
         name: 'bughouse',
         tooltip: _('Two boards, two teams: pieces you capture go to your partner, who can drop them.'),
@@ -3253,9 +3264,13 @@ export function disabledVariantsForCreateMode(
     return anon || profileid !== '' ? twoBoarsVariants : [];
 }
 
+// Variants offered on this site. The others stay in the code, only hidden.
+export const SITE_VARIANTS: readonly string[] = ['banzai'];
+
 export const variantGroups: { [key: string]: { variants: string[] } } = {
     chess: {
         variants: [
+            'banzai',
             'chess',
             'bughouse',
             'crazyhouse',
@@ -3329,7 +3344,7 @@ export function variantGroupLabel(group: string): string {
 
 function variantSelectOption(name: string, selected: string | null, disableds: string[]): VNode | null {
     const variant = VARIANTS[name];
-    if (!variant) return null;
+    if (!variant || !SITE_VARIANTS.includes(name)) return null;
     return h(
         'option',
         {
@@ -3373,6 +3388,7 @@ export function selectVariant(
     groupedOptions.push(
         ...Object.keys(variantGroups)
             .filter(g => gameCategory === 'all' || g === gameCategory)
+            .filter(g => variantGroups[g].variants.some(v => SITE_VARIANTS.includes(v)))
             .map(g => {
                 const group = variantGroups[g];
                 return h(

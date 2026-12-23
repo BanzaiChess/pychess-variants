@@ -434,6 +434,20 @@ function neighbours(key: cg.Key) {
 }
 
 // Convert a list of moves to chessground destination
+// Banzai: true if the move lands on a piece of the same color. Use the FEN from before the move.
+export function isPushMove(fen: string, orig: string, dest: string): boolean {
+    const rows = fen.split(' ')[0].split('[')[0].split('/');
+    const pieceAt = (key: string) => {
+        const row = rows[rows.length - Number(key.slice(1))] ?? '';
+        const squares = row.replace(/~/g, '').replace(/\d+/g, n => '.'.repeat(Number(n)));
+        return squares[key.charCodeAt(0) - 'a'.charCodeAt(0)];
+    };
+    const from = pieceAt(orig);
+    const to = pieceAt(dest);
+    if (!from || !to || from === '.' || to === '.') return false;
+    return (from === from.toUpperCase()) === (to === to.toUpperCase());
+}
+
 export function moveDests(legalMoves: UCIMove[], fakeDrops: boolean, pieces: cg.Pieces, color: cg.Color): cg.Dests {
     const dests: cg.Dests = new Map();
     legalMoves.map(uci2cg).forEach(move => {
