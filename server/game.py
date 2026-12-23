@@ -9,6 +9,7 @@ from datetime import UTC, datetime, timedelta
 from time import monotonic
 from typing import TYPE_CHECKING, Literal, cast
 
+import chushogi
 from broadcast import round_broadcast
 from catalogued.repository import (
     increment_catalogued_variant_game_count,
@@ -86,6 +87,7 @@ if TYPE_CHECKING:
     from ws_types import SpectatorsMessage
 
 MAX_PLY = 600
+CHUSHOGI_MAX_PLY = 1000
 HISTORICAL_REPLAY_GRACE_PERIOD = timedelta(days=180)
 
 INVALID_PAWN_DROP_MATE = (
@@ -295,6 +297,7 @@ class Game:
         self.date: datetime = datetime.now(UTC)
         self.loaded_at: datetime | None = None
         self.analysis: list[AnalysisStep] | None = None
+        self._chu_san: tuple[list[str], list[str]] | None = None
 
         clocks_init = (base * 1000 * 60) + 0 if base > 0 else inc * 1000
         if initial_clocks is None:
@@ -325,7 +328,10 @@ class Game:
 
         self.id: str = gameId
 
-        self.fow: bool = variant == "fogofwar"
+        # Fog hides board occupancy and needs redaction everywhere a position
+        # is exposed. Jieqi's hidden_info only hides piece identities, which
+        # its FEN already encodes safely, so it must not be redacted here.
+        self.fow: bool = self.server_variant.hidden_info_mode == "fog"
         self.jieqi: bool = self.variant == "jieqi"
 
         # Jieqi captures must be tracked per side; the opponent
@@ -1445,7 +1451,14 @@ class Game:
 
     @property
     def legal_moves(self) -> tuple[str, ...]:
-        return self.board.cached_legal_moves()
+        moves = self.board.cached_legal_moves()
+        if self.server_variant.drops_require_visibility:
+            # Filter here rather than at move submission so that move
+            # acceptance, has_legal_move and bot move selection all agree on
+            # what is playable.
+            visible = self.board.visible_drop_squares()
+            moves = tuple(m for m in moves if "@" not in m or m[2:4] in visible)
+        return moves
 
     @property
     def has_legal_move(self) -> bool:
@@ -1462,6 +1475,15 @@ class Game:
     @property
     def ply(self) -> int:
         return self.board.ply
+
+    @property
+    def end_reason(self) -> str | None:
+        if self.variant == "chushogi":
+            if self.status == VARIANTEND and (outcome := self.board.chushogi_outcome()) is not None:
+                return outcome.termination.name.lower()
+            if self.status == DRAW and self.board.ply >= CHUSHOGI_MAX_PLY:
+                return "move_limit"
+        return None
 
     def update_status(self, status: int | None = None, result: str | None = None) -> None:
         if self.status > STARTED:
@@ -1492,7 +1514,20 @@ class Game:
             self.status = DRAW
             self.result = "1/2-1/2"
 
-        if not self.has_legal_move:
+        # Every move the engine still sees is a drop onto a square this variant
+        # hides, so the player cannot move. game_result() requires the engine's
+        # own list to be empty, so adjudicate the stalemate without asking it.
+        filtered_out_every_move = (
+            not self.has_legal_move
+            and self.server_variant.drops_require_visibility
+            and bool(self.board.cached_legal_moves())
+        )
+
+        if filtered_out_every_move:
+            self.status = STALEMATE
+            self.result = "1/2-1/2"
+
+        elif not self.has_legal_move:
             game_result_value = self.board.game_result()
             self.result = result_string_from_value(self.board.color, game_result_value)
 
@@ -1541,7 +1576,12 @@ class Game:
                     self.status = DRAW
                     self.result = "1/2-1/2"
 
-        if self.board.ply > MAX_PLY:
+        move_limit_reached = (
+            self.status <= STARTED and self.board.ply >= CHUSHOGI_MAX_PLY
+            if self.variant == "chushogi"
+            else self.board.ply > MAX_PLY
+        )
+        if move_limit_reached:
             self.status = DRAW
             self.result = "1/2-1/2"
 
@@ -1579,7 +1619,20 @@ class Game:
     def pgn(self) -> str:
         move_stack = list(self.board.move_stack)
         mlist = move_stack
-        if not self.jieqi:
+        if self.variant == "chushogi":
+            if self._chu_san is None or self._chu_san[0] != move_stack:
+                steps = self.steps[1:]
+                if [step.get("move") for step in steps] == move_stack and all(
+                    step.get("san") is not None for step in steps
+                ):
+                    sans = [step.get("san") or "" for step in steps]
+                else:
+                    sans = get_san_moves(
+                        self.variant, self.board.initial_fen, move_stack, False, NOTATION_SAN
+                    )
+                self._chu_san = move_stack, sans
+            mlist = self._chu_san[1]
+        elif not self.jieqi:
             initial_fen = self.initial_fen if self.initial_fen else self.board.initial_fen
             # Keep legacy behavior first, then retry with modded castling semantics.
             san_variants = [self.variant]
@@ -1670,6 +1723,9 @@ class Game:
 
     @property
     def uci_usi(self) -> str:
+        if self.variant == "chushogi":
+            moves = " ".join(chushogi.Move.parse(move).usi() for move in self.board.move_stack)
+            return f"position sfen {self.board.initial_sfen} moves {moves}"
         if self.variant[-5:] == "shogi":
             mirror = mirror9 if self.variant in ("shogi", "shoshogi") else mirror5
             return "position sfen %s moves %s" % (
@@ -2144,7 +2200,13 @@ class Game:
             crosstable = self.crosstable if self.status > STARTED else ""
 
         if self.fow and self.status <= STARTED:
-            steps = get_fog_steps(steps, persp_color)
+            steps = get_fog_steps(
+                steps,
+                persp_color,
+                self.variant,
+                bool(self.chess960),
+                self.server_variant.drops_require_visibility,
+            )
             fen = steps[-1]["fen"]
             if (persp_color is None) or (persp_color == self.board.color):
                 lastmove = ""
@@ -2187,8 +2249,21 @@ class Game:
             "berserk": {"w": self.wberserk, "b": self.bberserk},
             "by": self.imported_by,
         }
+        if self.variant == "chushogi" and self.status <= STARTED:
+            response["legalMoves"] = list(self.legal_moves)
+        if (end_reason := self.end_reason) is not None:
+            response["endReason"] = end_reason
         if browser_replay:
             response["history"] = self.display_history()
+        if (
+            self.server_variant.drops_require_visibility
+            and self.status <= STARTED
+            and persp_color == self.board.color
+        ):
+            # The browser generates moves from the masked FEN, which cannot
+            # express "this empty square is not a legal drop target". Send the
+            # authoritative list so it offers exactly what we would accept.
+            response["legalMoves"] = list(self.legal_moves)
         if self.jieqi and self.jieqi_captures is not None:
             if self.status > STARTED:
                 # After game end, reveal captured covered identities to everyone.
@@ -2327,13 +2402,21 @@ class Game:
         self.messages.append(chat_message)
 
 
-def get_fog_steps(steps: Sequence[GameStep], persp_color: int | None) -> list[GameStep]:
+def get_fog_steps(
+    steps: Sequence[GameStep],
+    persp_color: int | None,
+    variant: str = "fogofwar",
+    chess960: bool = False,
+    drops_require_visibility: bool = False,
+) -> list[GameStep]:
     if persp_color is None:
         return [{"fen": DARK_FEN} for step in steps]
     else:
         return [
             {
-                "fen": get_fog_fen(step["fen"], persp_color),
+                "fen": get_fog_fen(
+                    step["fen"], persp_color, variant, chess960, drops_require_visibility
+                ),
                 "san": "?",
                 "turnColor": step["turnColor"],
             }

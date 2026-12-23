@@ -43,6 +43,7 @@ FIELD_MAPPING = {
 
 # variants having 0 puzzle so far
 NO_PUZZLE_VARIANTS = (
+    "chushogi",
     "antichess",
     "horde",
     "placement",
@@ -50,6 +51,8 @@ NO_PUZZLE_VARIANTS = (
     "cannonshogi",
     "bughouse",
     "fogofwar",
+    "fogofwardouble",
+    "laotzu",
     "supply",
     "makbug",
     "shoshogi",

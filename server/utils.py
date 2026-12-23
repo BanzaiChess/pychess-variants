@@ -86,6 +86,7 @@ from variants import (
     REVERSI_VARIANTS,
     TWO_BOARD_VARIANT_CODES,
     catalogued_variant_random_start,
+    get_playable_variant,
     get_server_variant,
     is_catalogued_variant,
 )
@@ -851,6 +852,18 @@ async def join_seek(
 async def new_game(
     app_state: PychessGlobalAppState, seek: Seek, game_id: str | None = None
 ) -> NewGameMessage | ErrorMessage:
+    try:
+        server_variant = get_playable_variant(seek.variant, seek.chess960)
+    except KeyError:
+        return {"type": "error", "message": "This variant is not available."}
+    if seek.variant == "chushogi" and any(
+        player is not None and player.bot and player.username != "Random-Mover"
+        for player in (seek.player1, seek.player2)
+    ):
+        return {
+            "type": "error",
+            "message": "Chu Shogi supports Random-Mover as its computer opponent.",
+        }
     fen_valid = True
     if seek.fen:
         fen_valid, sanitized_fen = sanitize_fen(seek.variant, seek.fen, seek.chess960)
@@ -862,7 +875,7 @@ async def new_game(
     else:
         sanitized_fen = ""
 
-    if seek.fen and not get_server_variant(seek.variant, seek.chess960).two_boards:
+    if seek.fen and not server_variant.two_boards:
         board = FairyBoard(seek.variant, sanitized_fen, bool(seek.chess960))
         if not board.has_legal_move():
             message = NO_LEGAL_MOVES_START_FEN_MESSAGE
@@ -1077,7 +1090,7 @@ async def insert_game_to_db(game, app_state: PychessGlobalAppState):
 
 async def publish_game_to_tv(game, app_state: PychessGlobalAppState) -> None:
     # No corr and Fog of War games to TV
-    if game.persist_to_db and (not game.corr) and (game.variant != "fogofwar"):
+    if game.persist_to_db and (not game.corr) and (not game.fow):
         app_state.tv = game.id
         await app_state.lobby.lobby_broadcast(game.tv_game_json)
         game.wplayer.tv = game.id
@@ -1257,9 +1270,13 @@ async def play_move(
             await game.game_ended(user, first_move_timeout_reason(game, game.ply))
             invalid_move = True
 
-        if not user.bot and not invalid_move and move not in game.legal_moves:
+        # Bots are normally trusted here because their moves come from the
+        # engine's own list, but a variant that filters that list has a
+        # narrower idea of what is legal, so bot moves need checking too.
+        check_legality = not user.bot or game.server_variant.drops_require_visibility
+        if check_legality and not invalid_move and move not in game.legal_moves:
             log.warning(
-                "Rejecting illegal human move in %s by %s (move=%s ply=%s turn=%s fen=%s)",
+                "Rejecting illegal move in %s by %s (move=%s ply=%s turn=%s fen=%s)",
                 gameId,
                 user.username,
                 move,
@@ -1267,7 +1284,8 @@ async def play_move(
                 cur_player.username,
                 game.board.fen,
             )
-            await send_human_resync("illegal-human-move")
+            if not user.bot:
+                await send_human_resync("illegal-human-move")
             return
 
         if not invalid_move:
@@ -1359,6 +1377,8 @@ async def play_move(
             "gameId": gameId,
             "pgn": game.pgn,
         }
+        if not invalid_move and "endReason" in board_response:
+            game_end_response["endReason"] = board_response["endReason"]
         # Invalid moves skip the normal board push path, so notify the mover
         # explicitly to avoid round clients waiting forever for terminal state.
         if invalid_move and not user.bot:
@@ -1649,6 +1669,11 @@ def sanitize_fen(variant, initial_fen, chess960, base=False):
     if sf_validate != FEN_OK and variant != "duck":
         return False, ""
 
+    if variant == "chushogi":
+        from fairy.fairy_board import normalized_fen
+
+        return True, normalized_fen(variant, initial_fen, chess960)
+
     if is_catalogued_variant(variant):
         # Community rules can allow no kings, different royal pieces, or pieces
         # absent from the starting position. After the engine safety checks,
@@ -1933,8 +1958,8 @@ def corr_games(games):
         {
             "gameId": game.id,
             "variant": game.variant,
-            "fen": DARK_FEN if game.variant == "fogofwar" else game.board.fen,
-            "lastMove": "" if game.variant == "fogofwar" else game.lastmove,
+            "fen": DARK_FEN if game.fow else game.board.fen,
+            "lastMove": "" if game.fow else game.lastmove,
             "tp": game.turn_player,
             "w": game.wplayer.username,
             "wTitle": game.wplayer.title,
@@ -1956,8 +1981,8 @@ def simul_games(games):
         {
             "gameId": game.id,
             "variant": game.variant,
-            "fen": DARK_FEN if game.variant == "fogofwar" else game.board.fen,
-            "lastMove": "" if game.variant == "fogofwar" else game.lastmove,
+            "fen": DARK_FEN if game.fow else game.board.fen,
+            "lastMove": "" if game.fow else game.lastmove,
             "tp": game.turn_player,
             "w": game.wplayer.username,
             "wTitle": game.wplayer.title,

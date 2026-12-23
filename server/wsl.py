@@ -86,15 +86,29 @@ from utils import (
     remove_seek,
     send_bot_game_start_unless_streaming,
 )
-from variants import get_server_variant, is_catalogued_variant
+from variants import (
+    UNSUPPORTED_FSF_SEARCH_VARIANTS,
+    get_playable_variant,
+    get_server_variant,
+    is_catalogued_variant,
+)
 from websocket_utils import get_user, process_ws, ws_send_json, ws_send_json_many
 from ws_structs import LOBBY_TYPED_DECODERS
 
 log = logging.getLogger(__name__)
 
-UNSUPPORTED_FSF_AI_VARIANTS = ("fogofwar", "jieqi")
+# The BOT API streams the full position and move history. Use server names
+# to block the randomized fog variants. Random-Mover plays in-process.
+UNSUPPORTED_BOT_API_VARIANTS = (
+    "fogofwar960",
+    "fogofwardouble",
+    "fogofwardouble960",
+    "laotzu",
+    "laotzu960",
+)
 BOT_LOBBY_ACTION_MESSAGE = "BOT accounts cannot create or join lobby games."
 BOT_UNSUPPORTED_VARIANT_MESSAGE = "This BOT does not support the selected variant."
+VARIANT_UNAVAILABLE_MESSAGE = "This variant is not available."
 CATALOGUED_CASUAL_ONLY_MESSAGE = (
     "Catalogued variants are casual-only and not available for auto-pairing."
 )
@@ -127,9 +141,9 @@ def get_create_seek_error_message(user: User, data: SeekCreateData) -> str:
     day = data.get("day", 0)
     chess960 = False if is_catalogued_variant(data["variant"]) else data.get("chess960")
     try:
-        get_server_variant(data["variant"], chess960)
+        get_playable_variant(data["variant"], chess960)
     except KeyError:
-        return "This variant is not available."
+        return VARIANT_UNAVAILABLE_MESSAGE
     if is_anon_restricted_seek(user, data["variant"], chess960, day):
         return ANON_RESTRICTED_SEEK_MESSAGE
     if (
@@ -313,10 +327,15 @@ async def handle_create_ai_challenge(
             return
 
     variant = data["variant"]
+    try:
+        get_playable_variant(variant, data["chess960"])
+    except KeyError:
+        await ws_send_json(ws, {"type": "error", "message": VARIANT_UNAVAILABLE_MESSAGE})
+        return
     profileid = data["profileid"]
     engine = app_state.users[profileid]
     force_random_mover = (
-        variant in UNSUPPORTED_FSF_AI_VARIANTS
+        variant in UNSUPPORTED_FSF_SEARCH_VARIANTS
         or data["rm"]
         or (engine is None)
         or (not engine.online)
@@ -503,9 +522,16 @@ async def handle_create_bot_challenge(
     if (engine is None) or (not engine.online):
         return
 
+    if data["variant"] == "chushogi" and engine.username != "Random-Mover":
+        await ws_send_json(ws, {"type": "error", "message": BOT_UNSUPPORTED_VARIANT_MESSAGE})
+        return
+
     bot_variant = data["variant"] + ("960" if data["chess960"] else "")
-    if engine.username not in ("Fairy-Stockfish", "Random-Mover") and (
-        engine.bot_supported_variants is None or bot_variant not in engine.bot_supported_variants
+    external_bot = engine.username not in ("Fairy-Stockfish", "Random-Mover")
+    if external_bot and (
+        bot_variant in UNSUPPORTED_BOT_API_VARIANTS
+        or engine.bot_supported_variants is None
+        or bot_variant not in engine.bot_supported_variants
     ):
         await ws_send_json(ws, {"type": "error", "message": BOT_UNSUPPORTED_VARIANT_MESSAGE})
         return

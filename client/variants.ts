@@ -1,3 +1,4 @@
+import { CHUSHOGI_START } from './chushogi';
 import { h, InsertHook, VNode } from 'snabbdom';
 
 import * as cg from 'chessgroundx/types';
@@ -24,6 +25,7 @@ export interface BoardFamily {
     readonly dimensions: cg.BoardDimensions;
     readonly cg: string;
     readonly boardCSS: string[];
+    readonly boardCSSLabels?: Readonly<Record<string, string>>;
 }
 
 // Names keyed by piece letter ('r', '+p'); pieceName() translates them when shown,
@@ -32,6 +34,7 @@ export type PieceNameTable = Readonly<Record<string, string>>;
 
 export interface PieceFamily {
     readonly pieceCSS: string[];
+    readonly pieceCSSLabels?: Readonly<Record<string, string>>;
     // What its pieces are called, unless a variant names them otherwise
     readonly pieceNames?: PieceNameTable;
     // These styles draw at least one piece on ::before so its artwork can rotate
@@ -107,6 +110,18 @@ export const BOARD_FAMILIES: Record<string, BoardFamily> = {
             'sittuyinGrainBrown.svg',
             'sittuyinWood.png',
         ],
+    },
+    chushogi12x12: {
+        dimensions: { width: 12, height: 12 },
+        cg: 'cg-chushogi',
+        boardCSS: ['chushogi.svg', 'ChuShogiKaya.webp', 'ChuShogiOak.webp', 'ChuShogiBlue.png', 'ChuShogiGray.png'],
+        boardCSSLabels: {
+            'chushogi.svg': 'Classic',
+            'ChuShogiKaya.webp': 'Kaya wood',
+            'ChuShogiOak.webp': 'Oak',
+            'ChuShogiBlue.png': 'Blue',
+            'ChuShogiGray.png': 'Gray',
+        },
     },
     shogi10x10: {
         dimensions: { width: 10, height: 10 },
@@ -348,6 +363,30 @@ export const PIECE_FAMILIES: Record<string, PieceFamily> = {
         pieceCSS: ['sittuyins', 'sittuyinkagr', 'sittuyinkabr', 'sittuyinm', 'sittuyini', 'sittuyincb', 'disguised'],
     },
     asean: { pieceCSS: ['aseani', 'aseanm', 'aseanc', 'aseans', 'aseancb', 'disguised'], pieceNames: CHESS_NAMES },
+    chushogi: {
+        pieceCSS: [
+            'ryoko-1kanji',
+            'eigetsu-gyoryu',
+            'czech',
+            'international',
+            'international-bw',
+            'firi',
+            'alfaerie',
+            'greenwade',
+            'disguised',
+        ],
+        pieceCSSLabels: {
+            'ryoko-1kanji': 'Ryoko 1-Kanji',
+            'eigetsu-gyoryu': 'Eigetsu Gyoryu',
+            czech: 'Czech',
+            international: 'International',
+            'international-bw': 'International (black and white)',
+            firi: 'Firi',
+            alfaerie: 'Alfaerie',
+            greenwade: 'Greenwade',
+            disguised: 'Disguised',
+        },
+    },
     shogi: {
         pieceNames: SHOGI_NAMES,
         pieceCSS: [
@@ -512,8 +551,12 @@ export function canRateCustomStart(variant: Variant, fen: string): boolean {
     );
 }
 
-export function canRateStart(variant: Variant, fen: string): boolean {
-    return variant.ratingEnabled && canRateCustomStart(variant, fen);
+export function canRateStart(variant: Variant, fen: string, chess960 = false): boolean {
+    return (
+        variant.ratingEnabled &&
+        !(chess960 && devVariants.includes(variantKey(variant.name, true))) &&
+        canRateCustomStart(variant, fen)
+    );
 }
 
 export interface Variant {
@@ -526,6 +569,7 @@ export interface Variant {
     readonly tooltip: string;
     readonly chess960: boolean;
     readonly randomStart: boolean;
+    readonly doubleRandomVariant?: string;
     readonly aiDisabled: boolean;
     readonly replayOnly: boolean;
     readonly twoBoards: boolean;
@@ -641,6 +685,7 @@ export function variant(config: VariantConfig): Variant {
         },
         chess960: !!config.chess960,
         randomStart: !!config.randomStart,
+        doubleRandomVariant: config.doubleRandomVariant,
         aiDisabled: !!config.aiDisabled,
         replayOnly: !!config.replayOnly,
         twoBoards: !!config.twoBoards,
@@ -716,7 +761,7 @@ export function variant(config: VariantConfig): Variant {
             showDiff:
                 config.name === 'jieqi' ||
                 (!config.pocket?.captureToHand &&
-                    !['ataxx', 'fogofwar', 'horde'].includes(config.name) &&
+                    !['ataxx', 'fogofwar', 'fogofwardouble', 'horde'].includes(config.name) &&
                     pieceFamiliesWithMaterialDifferenceSupported.includes(config.pieceFamily)),
             initialDiff: calculateDiff(
                 config.startFen,
@@ -755,8 +800,12 @@ interface VariantConfig {
     startFen: string;
     // Whether it is possible to play a randomized starting position (default: false)
     chess960?: boolean;
-    // Community variants can always randomize new games without exposing a second variant key.
+    // Variants that are always randomized, so the lobby offers no 960 choice.
     randomStart?: boolean;
+    // Sibling variant giving this one a double Fischer random (independent
+    // per-side) start. The lobby offers it as an extra checkbox next to
+    // Chess960 rather than as its own entry, so the two stay together.
+    doubleRandomVariant?: string;
     // Whether Fairy-Stockfish AI is temporarily disabled for this catalogued variant
     aiDisabled?: boolean;
     // Historical rules may be loaded for display while play and search remain blocked.
@@ -1241,12 +1290,57 @@ export const VARIANTS: Record<string, Variant> = {
         displayName: _('fog of war'),
         tooltip: _('Players can only see the squares to which their pieces can legally move to.'),
         startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+        chess960: true,
+        doubleRandomVariant: 'fogofwardouble',
         hiddenInfo: true,
         hiddenInfoMode: 'fog',
         icon: '🌫',
+        icon960: '🌁',
         boardFamily: 'standard8x8',
         pieceFamily: 'standard',
         pieceRow: ['k', 'q', 'r', 'b', 'n', 'p'],
+        rules: { enPassant: true },
+    }),
+
+    fogofwardouble: variant({
+        name: 'fogofwardouble',
+        displayName: 'fog of war 960²',
+        displayName960: 'fog of war 960²',
+        tooltip:
+            'Fog of War where each side gets its own randomized back rank, so neither player knows the opponent’s starting setup.',
+        startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+        chess960: true,
+        randomStart: true,
+        ratingEnabled: false,
+        hiddenInfo: true,
+        hiddenInfoMode: 'fog',
+        icon: '🎲',
+        boardFamily: 'standard8x8',
+        pieceFamily: 'standard',
+        pieceRow: ['k', 'q', 'r', 'b', 'n', 'p'],
+        rules: { enPassant: true },
+    }),
+
+    laotzu: variant({
+        name: 'laotzu',
+        displayName: 'lao tzu',
+        displayName960: 'lao tzu',
+        tooltip:
+            'Fog of War with crazyhouse drops and a double Fischer random start. Captured pieces return to your hand, but may only be dropped on squares you can already see.',
+        startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR[] w KQkq - 0 1',
+        chess960: true,
+        randomStart: true,
+        ratingEnabled: false,
+        hiddenInfo: true,
+        hiddenInfoMode: 'fog',
+        icon: '☯',
+        boardFamily: 'standard8x8',
+        pieceFamily: 'standard',
+        pieceRow: ['k', 'q', 'r', 'b', 'n', 'p'],
+        pocket: {
+            roles: ['p', 'n', 'b', 'r', 'q'],
+            captureToHand: true,
+        },
         rules: { enPassant: true },
     }),
 
@@ -1350,6 +1444,48 @@ export const VARIANTS: Record<string, Variant> = {
         ui: { counting: 'asean' },
     }),
 
+    chushogi: variant({
+        name: 'chushogi',
+        displayName: _('Chu Shogi'),
+        tooltip: _('12×12 Shogi with lions and two-step captures.'),
+        startFen: CHUSHOGI_START,
+        icon: '🦁',
+        boardFamily: 'chushogi12x12',
+        pieceFamily: 'chushogi',
+        notation: cg.Notation.SHOGI_ARBNUM,
+        colors: { first: 'Black', second: 'White' },
+        pieceRow: [
+            'k',
+            'g',
+            's',
+            'c',
+            'f',
+            'l',
+            'a',
+            'p',
+            'i',
+            't',
+            'e',
+            'o',
+            'x',
+            'n',
+            'q',
+            'm',
+            'v',
+            'r',
+            'b',
+            'h',
+            'd',
+        ],
+        promotion: {
+            type: 'shogi',
+            roles: ['g', 's', 'c', 'f', 'l', 'a', 'p', 'i', 't', 'e', 'o', 'x', 'm', 'v', 'r', 'b', 'h', 'd'],
+        },
+        rules: { defaultTimeControl: 'byoyomi' },
+        ui: { pieceSound: 'shogi' },
+        aiDisabled: true,
+        ratingEnabled: false,
+    }),
     shogi: variant({
         name: 'shogi',
         displayName: _('shogi'),
@@ -2306,12 +2442,15 @@ export const enabledVariants = variants.filter(v => !disabledVariants.includes(v
 
 // variants having 0 puzzle so far
 export const noPuzzleVariants = [
+    'chushogi',
     'placement',
     'shoshogi',
     'gorogoroplus',
     'cannonshogi',
     'bughouse',
     'fogofwar',
+    'fogofwardouble',
+    'laotzu',
     'antichess',
     'horde',
     'supply',
@@ -2323,9 +2462,50 @@ export const noPuzzleVariants = [
 ];
 
 export const twoBoarsVariants = variants.filter(v => VARIANTS[v].twoBoards);
-export const unsupportedAiVariants = ['fogofwar', 'jieqi'];
+// Fairy-Stockfish cannot play these, but Random-Mover can, and both the lobby
+// and the server fall back to it, so they stay selectable in the AI dialog.
+export const randomMoverOnlyVariants = ['fogofwar', 'fogofwardouble', 'laotzu'];
+// Not offered against any AI at all.
+export const noAiVariants = ['jieqi'];
+export const unsupportedAiVariants = [...randomMoverOnlyVariants, ...noAiVariants];
 
-export const devVariants = ['borderlands', 'cwda', 'makbug', 'supply'];
+export function variantAllowsComputerAnalysis(name: string | undefined): boolean {
+    const variant = name === undefined ? undefined : VARIANTS[name];
+    return name !== 'chushogi' && !variant?.hiddenInfo && !variant?.replayOnly;
+}
+
+export const devVariants = [
+    'borderlands',
+    'chushogi',
+    'cwda',
+    'fogofwar960',
+    'fogofwardouble',
+    'laotzu',
+    'makbug',
+    'supply',
+];
+
+export function hideDevVariants(): void {
+    for (const group of Object.values(variantGroups)) {
+        group.variants = group.variants.filter(name => !devVariants.includes(name));
+    }
+    for (const name of devVariants) {
+        const index = enabledVariants.indexOf(name);
+        if (index !== -1) enabledVariants.splice(index, 1);
+    }
+    for (const variant of Object.values(VARIANTS)) {
+        const { name, doubleRandomVariant } = variant;
+        const hide960 = devVariants.includes(variantKey(name, true));
+        const hideDoubleRandom = doubleRandomVariant !== undefined && devVariants.includes(doubleRandomVariant);
+        if (hide960 || hideDoubleRandom) {
+            VARIANTS[name] = {
+                ...variant,
+                chess960: variant.chess960 && !hide960,
+                doubleRandomVariant: hideDoubleRandom ? undefined : doubleRandomVariant,
+            };
+        }
+    }
+}
 export const CATALOGUED_VARIANT_ICON = '☐';
 
 export interface CataloguedVariantClientDocument {
@@ -3014,7 +3194,7 @@ function cataloguedCompatiblePieceSource(
 
     const clientVariantName = cataloguedClientVariantName(meta);
     return Object.values(VARIANTS)
-        .filter(variant => !cataloguedVariantNames.has(variant.name))
+        .filter(variant => variant.name !== 'chushogi' && !cataloguedVariantNames.has(variant.name))
         .map(variant => {
             const roles = variantPieceLetters(variant);
             return { variant, roles, identities: variantPieceIdentities(variant, roles) };
@@ -3247,9 +3427,9 @@ export function disabledVariantsForCreateMode(
     // Two-board variants are only supported by the dedicated multi-seat lobby flow.
     // Hide them whenever the dialog is being used for invites, profile challenges,
     // bot/AI games, or hosting, where the generic single-board flow is used.
-    if (createMode === 'playAI') return [...new Set([...twoBoarsVariants, ...unsupportedAiVariants])];
+    if (createMode === 'playAI') return [...new Set([...twoBoarsVariants, ...noAiVariants])];
     if (createMode === 'playBOT') {
-        const disabled = new Set(twoBoarsVariants);
+        const disabled = new Set([...twoBoarsVariants, 'chushogi']);
         if (botSupportedVariants !== null) {
             Object.values(VARIANTS).forEach(variant => {
                 const supportsNormal = botSupportedVariants.has(variant.name);
@@ -3284,12 +3464,14 @@ export const variantGroups: { [key: string]: { variants: string[] } } = {
             'duck',
             'alice',
             'fogofwar',
+            'laotzu',
         ],
     },
     makruk: { variants: ['makruk', 'makbug', 'makpong', 'cambodian', 'sittuyin', 'asean'] },
     shogi: {
         variants: [
             'shogi',
+            'chushogi',
             'shoshogi',
             'minishogi',
             'kyotoshogi',
@@ -3470,7 +3652,7 @@ export function moddedVariant(
 }
 
 export function getLastMoveFen(variantName: string, lastMove: string, fen: string): [cg.Orig[] | undefined, string] {
-    return [uci2LastMove(lastMove), variantName === 'fogofwar' ? fogFen(fen) : fen];
+    return [uci2LastMove(lastMove), VARIANTS[variantName]?.hiddenInfoMode === 'fog' ? fogFen(fen) : fen];
 }
 
 // Replace all brick ("*") pieces to be promoted ("*~") to let them CSS style as fog instead of duck
