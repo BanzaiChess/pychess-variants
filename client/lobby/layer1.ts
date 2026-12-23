@@ -1,7 +1,7 @@
 import { h, VNode } from 'snabbdom';
 
 import { _ } from '../i18n';
-import { createModeStr, LobbyController } from '../lobby';
+import { LobbyController } from '../lobby';
 import { SITE_VARIANTS } from '../variants';
 import { layer2chess } from './layer2chess';
 import { layer2fairy } from './layer2fairy';
@@ -22,17 +22,8 @@ const categoryLayers: Record<string, (lobbyCtrl: LobbyController, containerId: s
 };
 
 export function variantPanels(lobbyCtrl: LobbyController): VNode {
-    // Banzai site: a single panel with the three ways to start a game
-    const actions: [string, () => void][] = [
-        [createModeStr('createGame'), () => lobbyCtrl.createGame('banzai')],
-        [createModeStr('playFriend'), () => lobbyCtrl.playFriend('banzai')],
-        [createModeStr('playAI'), () => lobbyCtrl.playAI('banzai')],
-    ];
-    if (SITE_VARIANTS.length === 1)
-        return h('div#panel-container.panel-container', [
-            h('h3', 'Banzai Chess'),
-            ...actions.map(([label, start]) => h('button', { on: { click: start } }, label)),
-        ]);
+    // Banzai site: the buttons on the right of the home page are enough
+    if (SITE_VARIANTS.length === 1) return h('div#panel-container.panel-container');
 
     if (lobbyCtrl.gameCategory !== 'all') {
         const layer2 = categoryLayers[lobbyCtrl.gameCategory];
