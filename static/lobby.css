@@ -400,6 +400,7 @@ button [class*=' icon-']::before {
 a#tv-game,
 under-lobby posts,
 div#streams,
+.lobby-ranking-panels,
 div.puzzle {
     display: none !important;
 }

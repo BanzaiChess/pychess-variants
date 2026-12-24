@@ -64,7 +64,8 @@ function mainMenu(anon: boolean) {
         h('button#btn-lang', { on: { click: showSubsettings } }, translatedLanguage),
         h('button#btn-sound', { on: { click: showSubsettings } }, _('Sound')),
         h('button#btn-background', { on: { click: showSubsettings } }, _('Background')),
-        h('button#btn-game-category', { on: { click: showSubsettings } }, translatedGameCategory),
+        // switched off: this site has a single game category
+        // h('button#btn-game-category', { on: { click: showSubsettings } }, translatedGameCategory),
         h('button#btn-board', { on: { click: showSubsettings } }, _('Board Settings')),
         h('button#btn-zen', { on: { click: showSubsettings } }, _('Zen Mode')),
     ];

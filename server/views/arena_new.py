@@ -13,6 +13,7 @@ from tournament.tournaments import (
 from tournament_director import is_tournament_director
 from typedefs import pychess_global_app_state_key as app_state_key
 from typing_defs import ViewContext
+from site_config import SITE_VARIANTS, is_site_variant
 from variants import VARIANTS
 
 from views import get_user_context
@@ -31,9 +32,17 @@ async def arena_new(request: web.Request) -> ViewContext:
         raise web.HTTPForbidden(text="You must be logged in with a regular account.")
 
     tournament_variants = {
-        key: variant for key, variant in VARIANTS.items() if not variant.two_boards
+        name + suffix: VARIANTS[name + suffix]
+        for name in SITE_VARIANTS
+        for suffix in ("", "960")
+        if name + suffix in VARIANTS
     }
-    catalogued_variants = public_catalogued_variants_for_forms(app_state)
+    # user-defined variants are switched off on this site
+    catalogued_variants = {
+        key: variant
+        for key, variant in public_catalogued_variants_for_forms(app_state).items()
+        if is_site_variant(key)
+    }
     favorite_names = user.catalogued_variant_favorites
     favorite_variants = {
         key: variant for key, variant in catalogued_variants.items() if key in favorite_names
@@ -58,6 +67,7 @@ async def arena_new(request: web.Request) -> ViewContext:
     selected_team_id = request.rel_url.query.get("team", "")
     if tournamentId is None:
         context["rated"] = True
+        context["variant"] = SITE_VARIANTS[0]
     else:
         tournament = app_state.tournaments.get(tournamentId)
         if tournament is None:

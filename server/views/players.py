@@ -3,7 +3,7 @@ from aiohttp import web
 from pychess_global_app_state_utils import get_app_state
 from settings import ADMINS
 from typing_defs import ViewContext
-from site_config import is_site_variant
+from site_config import NO_LEADERBOARD_VARIANTS, is_site_variant
 from variants import VARIANT_ICONS
 
 from views import get_user_context
@@ -35,6 +35,7 @@ async def players(request: web.Request) -> ViewContext:
             variant: dict(app_state.highscore[variant].items()[:10])
             for variant in app_state.highscore
             if is_site_variant(variant)
+            and variant.removesuffix("960") not in NO_LEADERBOARD_VARIANTS
             if variant in allowed_variants
         }
         context["highscore"] = highscore

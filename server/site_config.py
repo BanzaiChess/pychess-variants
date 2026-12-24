@@ -25,9 +25,14 @@ DISABLED_PATHS = (
     "/games/search",
     "/my-variants",
     "/patron",
+    "/tournaments/winners",
+    "/tournaments/shields",
 )
 
 LOGIN_PROVIDERS = ("lichess", "google")
+
+# Variants you can play that have no leaderboard on the Players page
+NO_LEADERBOARD_VARIANTS = ("chess",)
 
 # Pages with the variant name in the address
 _VARIANT_PAGES = ("analysis", "editor", "variants")
