@@ -382,6 +382,8 @@ window.PYCHESS_I18N = {
     "Internationalized sets are available by going to settings.": "在设置中可选择使用国际化棋子。",
     "Despite the simple appearance, there is still quite a bit of depth underlying this game.": "僅管遊戲看似簡單，仍有許多奧妙可以深究",
     "Reading the rules are a necessity to understand the movements before playing.": "在開始遊戲前，請先詳閱遊戲規則。",
+    "Castle": "易位",
+    "Push": "推动",
     "UsePluralFormIfNeeded\u0004Rated": "积分",
     "": {
         "language": "zh",

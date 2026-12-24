@@ -451,6 +451,8 @@ window.PYCHESS_I18N = {
     "Despite the simple appearance, there is still quite a bit of depth underlying this game.": "Nonostante l'apparenza semplice, si tratta di un gioco abbastanza complesso.",
     "Sets that show both sides are available by going to settings.": "Set che mostrano entrambi i lati sono disponibili nelle impostazioni.",
     "Reading the rules are a necessity to understand the movements before playing.": "Leggere le regole prima di giocare è fondamentale.",
+    "Castle": "Arrocco",
+    "Push": "Spinta",
     "UsePluralFormIfNeeded\u0004Rated": "Classificata",
     "": {
         "language": "it",

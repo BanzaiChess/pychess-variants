@@ -306,6 +306,8 @@ window.PYCHESS_I18N = {
     "Atomic Chess with random back row.": "Ajedrez Atómico con las piezas de la primer fila dispuestas de forma aleatoria.",
     "Move the king on top of the rook to castle.": "Mueve el rey encima de la torre para enrocar.",
     "You can play more at lichess.org.": "Puedes jugar más en lichess.org.",
+    "Castle": "Enroque",
+    "Push": "Empujar",
     "UsePluralFormIfNeeded\u0004Rated": "Por puntos",
     "": {
         "language": "es",

@@ -283,6 +283,8 @@ window.PYCHESS_I18N = {
     "Compact Xiangqi on a 7x7 board": "Xiangqi compacto nun taboleiro 7x7",
     "Asymmetric variant with one side having a super piece": "Variante asimétrica cunha super peza nun dos bandos",
     "Tip: ": "Consello:",
+    "Castle": "Enroque",
+    "Push": "Empurrar",
     "UsePluralFormIfNeeded\u0004Rated": "Por puntos",
     "": {
         "language": "gl_ES",

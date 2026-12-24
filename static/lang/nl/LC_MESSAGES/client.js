@@ -167,6 +167,8 @@ window.PYCHESS_I18N = {
     "in local browser": "in lokale browser",
     "Castling": "Rokeren",
     "PLAY WITH MACHINE": "SPEEL MET DE MACHINE",
+    "Castle": "Rokade",
+    "Push": "Duwen",
     "UsePluralFormIfNeeded\u0004Rated": "Met rating",
     "": {
         "language": "nl",

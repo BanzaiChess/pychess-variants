@@ -461,6 +461,8 @@ window.PYCHESS_I18N = {
     "Despite the simple appearance, there is still quite a bit of depth underlying this game.": "Trotz des einfachen Aussehens, besitzt dieses Spiel einiges an Tiefe.",
     "Sets that show both sides are available by going to settings.": "Figurensets die beide Seiten anzeigen sind verfügbar in den Einstellungen.",
     "Reading the rules are a necessity to understand the movements before playing.": "Es ist wichtig die Regeln vor dem Spielen zu lesen, um die Bewegungen der Figuren zu verstehen.",
+    "Castle": "Rochade",
+    "Push": "Schieben",
     "UsePluralFormIfNeeded\u0004Rated": "Gewertet",
     "": {
         "language": "de",

@@ -349,6 +349,8 @@ window.PYCHESS_I18N = {
     "Despite the simple appearance, there is still quite a bit of depth underlying this game.": "Mesmo tendo uma aparência simples, existe ainda alguma complexidade neste jogo.",
     "Sets that show both sides are available by going to settings.": "Gráficos que mostram ambas as partes estão disponíveis nas definições.",
     "Reading the rules are a necessity to understand the movements before playing.": "A leitura das regras é muito importante a fim de entender o movimento das peças.",
+    "Castle": "Roque",
+    "Push": "Empurrar",
     "UsePluralFormIfNeeded\u0004Rated": "Valendo Pontos",
     "": {
         "language": "pt",

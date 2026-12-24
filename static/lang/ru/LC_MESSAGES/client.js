@@ -573,6 +573,8 @@ window.PYCHESS_I18N = {
     "My bad": "Моя вина",
     "Nevermind": "Неважно",
     "Nice": "Хорошо",
+    "Castle": "Рокировка",
+    "Push": "Толчок",
     "UsePluralFormIfNeeded\u0004Rated": "Рейтинговые",
     "UsePluralFormIfNeeded\u0004Playing": "Играемые",
     "": {

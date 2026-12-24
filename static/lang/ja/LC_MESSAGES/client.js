@@ -403,6 +403,8 @@ window.PYCHESS_I18N = {
     "My bad": "ごめん",
     "Nevermind": "気にしないで",
     "Nice": "いいね",
+    "Castle": "キャスリング",
+    "Push": "押す",
     "UsePluralFormIfNeeded\u0004Rated": "レーティング対局",
     "UsePluralFormIfNeeded\u0004Playing": "対局中",
     "": {

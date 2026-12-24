@@ -5092,3 +5092,9 @@ msgstr ""
 #: ../client/two-board/round/roundControls.ts:219
 msgid "CANCEL REMATCH"
 msgstr ""
+
+msgid "Castle"
+msgstr "入堡"
+
+msgid "Push"
+msgstr "推動"
