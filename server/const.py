@@ -226,6 +226,8 @@ LOSERS = {
 DARK_FEN = "********/********/********/********/********/********/********/******** w - - 0 1"
 
 VARIANT_960_TO_PGN = {
+    "banzai": "Banzai960",
+    "zerogravity": "Zerogravity960",
     "bughouse": "Bughouse960",
     "chess": "Chess960",
     "capablanca": "Caparandom",
