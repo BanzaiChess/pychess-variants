@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from site_config import is_site_variant
 from dataclasses import dataclass
 from enum import Enum
 from typing import Literal
@@ -282,6 +283,8 @@ def get_playable_variant(
 ) -> ServerVariants | CataloguedServerVariant:
     """Resolve a variant for new games, including variants omitted from pickers."""
     variant = get_server_variant(uci_variant, chess960)
+    if not is_site_variant(uci_variant):
+        raise KeyError(variant.server_name)
     if PROD and variant in DEV_VARIANTS:
         raise KeyError(variant.server_name)
     return variant

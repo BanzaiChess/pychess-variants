@@ -21,6 +21,7 @@ from const import (
 if TYPE_CHECKING:
     from pychess_global_app_state import PychessGlobalAppState
 
+from site_config import is_site_variant
 from typing_defs import ScheduledTournamentCreateData
 from variants import GRANDS, get_server_variant
 
@@ -288,6 +289,8 @@ def new_scheduled_tournaments(
     from_now = dt.datetime(2024, 10, 28, tzinfo=dt.UTC)
 
     for plan in plans:
+        if not is_site_variant(plan.variant):
+            continue
         starts_at = dt.datetime(
             plan.date.year,
             plan.date.month,

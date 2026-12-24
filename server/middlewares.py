@@ -20,6 +20,8 @@ from users import NotInDbUsers
 
 from lang import LOCALE
 
+from site_config import is_disabled_path
+
 log = logging.getLogger(__name__)
 Handler = Callable[[web.Request], Awaitable[web.StreamResponse]]
 
@@ -75,6 +77,13 @@ def _should_trace_request(path: str, status: int, duration_ms: float) -> bool:
     if not REQUEST_TRACE_INCLUDE_LONG_LIVED and _is_long_lived_path(path):
         return False
     return random() < REQUEST_TRACE_SAMPLE_RATE
+
+
+@web.middleware
+async def disabled_pages(request: web.Request, handler: Handler) -> web.StreamResponse:
+    if is_disabled_path(request.path):
+        raise web.HTTPNotFound()
+    return await handler(request)
 
 
 @web.middleware

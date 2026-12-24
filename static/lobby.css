@@ -394,3 +394,12 @@ button.selectall {
 button [class*=' icon-']::before {
   margin-inline-end: 0.4em;
 }
+
+/* This site does not offer these: hidden, not removed, because the lobby code still fills them */
+.lobby-support-link,
+a#tv-game,
+under-lobby posts,
+div#streams,
+div.puzzle {
+    display: none !important;
+}

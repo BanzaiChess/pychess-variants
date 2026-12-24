@@ -10,7 +10,7 @@ function gameCategories() {
         all: gameCategoryLabel('all'),
     };
     for (const key in variantGroups) {
-        categories[key] = gameCategoryLabel(key);
+        if (variantGroups[key].variants.length > 0) categories[key] = gameCategoryLabel(key);
     }
     return categories;
 }

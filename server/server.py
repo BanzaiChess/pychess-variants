@@ -21,6 +21,7 @@ from db_wrapper import AsyncDBWrapper
 from event_loop_lag import EventLoopLagMonitor, loop_lag_context, loop_lag_monitor_key
 from middlewares import (
     cross_origin_policy_middleware,
+    disabled_pages,
     handle_404,
     redirect_to_https,
     request_timing_middleware,
@@ -189,6 +190,7 @@ def make_app(
 
         app.router.add_static("/static", "static", append_version=True)
         app.middlewares.append(handle_404)
+        app.middlewares.append(disabled_pages)
 
     with startup.phase("configure cors"):
         # Configure default CORS settings.

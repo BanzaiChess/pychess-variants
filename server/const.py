@@ -6,6 +6,7 @@ from enum import IntEnum, StrEnum, global_enum
 from typing import TypeAlias
 
 from settings import static_url
+from site_config import SITE_VARIANTS
 from variants import VARIANTS, CataloguedServerVariant, ServerVariants, get_server_variant
 
 POCKET_PATTERN = re.compile("\\[(.*)\\]")
@@ -341,24 +342,34 @@ GAME_CATEGORIES = (GAME_CATEGORY_ALL, *CATEGORIES.keys())
 
 CategoryVariantMap: TypeAlias = dict[str, ServerVariants | CataloguedServerVariant]
 
+# Only the variants of this site, in the order of SITE_VARIANTS
+_SITE: CategoryVariantMap = {
+    name + suffix: VARIANTS[name + suffix]
+    for name in SITE_VARIANTS
+    for suffix in ("", "960")
+    if name + suffix in VARIANTS
+}
+
 CATEGORY_VARIANTS: dict[str, CategoryVariantMap] = {
-    GAME_CATEGORY_ALL: dict(VARIANTS),
+    GAME_CATEGORY_ALL: _SITE,
 }
 CATEGORY_VARIANT_GROUPS = {
-    GAME_CATEGORY_ALL: VARIANT_GROUPS,
+    GAME_CATEGORY_ALL: {v: VARIANT_GROUPS[v] for v in _SITE},
 }
 CATEGORY_VARIANT_LISTS = {
-    GAME_CATEGORY_ALL: tuple(VARIANTS.keys()),
+    GAME_CATEGORY_ALL: tuple(_SITE),
 }
 CATEGORY_VARIANT_SETS = {
-    GAME_CATEGORY_ALL: frozenset(VARIANTS.keys()),
+    GAME_CATEGORY_ALL: frozenset(_SITE),
 }
 CATEGORY_VARIANT_CODES = {
-    GAME_CATEGORY_ALL: frozenset(variant.code for variant in VARIANTS.values()),
+    GAME_CATEGORY_ALL: frozenset(variant.code for variant in _SITE.values()),
 }
 
 for category, category_variants in CATEGORIES.items():
-    variants: CategoryVariantMap = {v: VARIANTS[v] for v in category_variants if v in VARIANTS}
+    variants: CategoryVariantMap = {v: _SITE[v] for v in category_variants if v in _SITE}
+    if not variants:
+        continue
     CATEGORY_VARIANTS[category] = variants
     CATEGORY_VARIANT_GROUPS[category] = {v: category for v in variants}
     CATEGORY_VARIANT_LISTS[category] = tuple(variants.keys())

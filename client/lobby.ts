@@ -24,6 +24,7 @@ import {
     splitVariantKey,
     Variant,
     variantGroups,
+    siteVariant,
     variantKey,
 } from './variants';
 import { timeControlStr, changeTabs, setAriaTabClick } from './view';
@@ -672,7 +673,7 @@ export class LobbyController {
     }
 
     renderSeekDialog() {
-        let vVariant = localStorage.seek_variant || 'banzai';
+        let vVariant = siteVariant(localStorage.seek_variant);
         if (!VARIANTS[vVariant]) vVariant = 'banzai';
         const disabledVariants = this.disabledVariants();
         const twoBoards = VARIANTS[vVariant].twoBoards;
@@ -1067,7 +1068,7 @@ export class LobbyController {
 
     renderVariantsDropDown(variantName: string = '', disabled: string[]) {
         // variantName and chess960 are set when this was called from the variant catalog (layer3.ts)
-        let vVariant = variantName || localStorage.seek_variant || 'banzai';
+        let vVariant = variantName || siteVariant(localStorage.seek_variant);
         if (!VARIANTS[vVariant] || disabled.includes(vVariant)) vVariant = '';
         const vChess960 = localStorage.seek_chess960 === 'true' || false;
         const e = document.getElementById('variant');
@@ -1087,7 +1088,7 @@ export class LobbyController {
     }
 
     createGame(variantName: string = '') {
-        const selectedVariant = variantName || localStorage.seek_variant || 'banzai';
+        const selectedVariant = variantName || siteVariant(localStorage.seek_variant);
         this.createMode = 'createGame';
         this.renderVariantsDropDown(variantName, this.disabledVariants());
         this.renderDialogHeader(createModeStr(this.createMode));
@@ -2384,36 +2385,18 @@ export function lobbyView(model: PyChessModel): VNode[] {
             h('div.lobby-links-block', [
                 h(
                     'a.reflist',
-                    { attrs: { href: 'https://discord.gg/aPs8RKr', rel: 'noopener', target: '_blank' } },
-                    'Discord',
-                ),
-                h(
-                    'a.reflist',
                     {
                         attrs: {
-                            href: 'https://github.com/pychess/pychess-variants',
+                            href: 'https://github.com/BanzaiChess/pychess-variants',
                             rel: 'noopener',
                             target: '_blank',
                         },
                     },
-                    'Github',
-                ),
-                h(
-                    'a.reflist',
-                    {
-                        attrs: {
-                            href: 'https://www.youtube.com/channel/UCj_r_FSVXQFLgZLwSeFBE8g',
-                            rel: 'noopener',
-                            target: '_blank',
-                        },
-                    },
-                    'YouTube',
+                    'Source code',
                 ),
                 h('div.internalLinks', [
                     h('a.reflist', { attrs: { href: '/faq' } }, _('FAQ')),
-                    h('a.reflist', { attrs: { href: '/stats' } }, _('Stats')),
                     h('a.reflist', { attrs: { href: '/about' } }, _('About')),
-                    h('a.reflist', { attrs: { href: '/friendly-sites' } }, _('Friendly sites')),
                     h('a.reflist', { attrs: { href: '/contact' } }, _('Contact')),
                     h('a.reflist', { attrs: { href: '/terms' } }, _('Terms')),
                     h('a.reflist', { attrs: { href: '/privacy' } }, _('Privacy')),

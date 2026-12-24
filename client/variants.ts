@@ -2504,6 +2504,23 @@ export const devVariants = [
     'supply',
 ];
 
+// What this site offers (same list as server/site_config.py). The rest is only switched off.
+export const SITE_VARIANTS: readonly string[] = ['banzai', 'zerogravity', 'chess'];
+
+export function siteVariant(name: string | undefined): string {
+    return name !== undefined && SITE_VARIANTS.includes(name) ? name : 'banzai';
+}
+
+// Groups are emptied, not deleted, because other code reads them by name.
+export function applySiteVariants(): void {
+    for (const group of Object.values(variantGroups)) {
+        group.variants = group.variants.filter(name => SITE_VARIANTS.includes(name));
+    }
+    for (let i = enabledVariants.length - 1; i >= 0; i--) {
+        if (!SITE_VARIANTS.includes(enabledVariants[i])) enabledVariants.splice(i, 1);
+    }
+}
+
 export function hideDevVariants(): void {
     for (const group of Object.values(variantGroups)) {
         group.variants = group.variants.filter(name => !devVariants.includes(name));
@@ -3587,6 +3604,7 @@ export function selectVariant(
     groupedOptions.push(
         ...Object.keys(variantGroups)
             .filter(g => gameCategory === 'all' || g === gameCategory)
+            .filter(g => variantGroups[g].variants.length > 0)
             .map(g => {
                 const group = variantGroups[g];
                 return h(

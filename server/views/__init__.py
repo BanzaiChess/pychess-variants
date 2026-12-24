@@ -190,7 +190,7 @@ async def get_user_context(
         return gettext(server_variant.translated_name)
 
     if game_category == GAME_CATEGORY_ALL:
-        menu_variant = "chess"
+        menu_variant = "banzai"
     else:
         menu_variant = category_variant_list[0] if category_variant_list else "chess"
 

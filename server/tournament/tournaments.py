@@ -54,6 +54,7 @@ from typing_defs import (
 )
 from user import User
 from utils import load_game, load_game_from_doc
+from site_config import is_site_variant
 from variants import (
     ALL_VARIANTS,
     C2V,
@@ -107,6 +108,8 @@ async def _resolve_tournament_variant(
 
     code = str(tournament_doc.get("v") or "")
     variant = C2V.get(code)
+    if variant is not None and not is_site_variant(variant):
+        return None
     if variant is not None:
         return variant
 

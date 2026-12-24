@@ -1,3 +1,4 @@
+import { variantGroups } from './variants';
 import { h, VNode } from 'snabbdom';
 
 import { _ } from './i18n';
@@ -119,6 +120,8 @@ function renderIntro(): void {
 }
 
 export function maybeShowGameCategoryIntro(): void {
+    // With a single category there is nothing to choose
+    if (Object.values(variantGroups).filter(group => group.variants.length > 0).length < 2) return;
     if (!shouldShowIntro()) return;
 
     let dialogElement = document.getElementById('game-category-intro');

@@ -50,6 +50,7 @@ import {
     allVariantsIni,
     variantConfigIni,
     hideDevVariants,
+    applySiteVariants,
     loadCataloguedVariantsFromJson,
     splitVariantKey,
     VARIANTS,
@@ -86,6 +87,7 @@ function initModel(el: HTMLElement) {
     loadCataloguedVariantsFromJson(el.getAttribute('data-catalogued-variants'));
 
     if (el.getAttribute('data-dev') !== 'True') hideDevVariants();
+    applySiteVariants();
 
     let ct = el.getAttribute('data-ct') ?? '';
     if (ct) ct = JSON.parse(ct);
