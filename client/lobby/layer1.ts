@@ -1,10 +1,8 @@
-import { h, VNode } from 'snabbdom';
+import { VNode } from 'snabbdom';
 
 import { LobbyController } from '../lobby';
-import { layer2chess } from './layer2chess';
+import { sandboxPanel } from './sandbox';
 
-export function variantPanels(lobbyCtrl: LobbyController): VNode {
-    return h('div#panel-container.panel-container', {
-        hook: { insert: () => layer2chess(lobbyCtrl, 'panel-container', false) },
-    });
+export function variantPanels(_lobbyCtrl: LobbyController): VNode {
+    return sandboxPanel();
 }

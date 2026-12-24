@@ -404,3 +404,72 @@ div#streams,
 div.puzzle {
     display: none !important;
 }
+
+/* Free board to try Banzai and Zero Gravity: board on two thirds, controls on the right */
+.banzai-sandbox {
+    grid-area: vpanel;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    margin-top: 1em;
+}
+.banzai-sandbox #mainboard {
+    min-width: 0;
+    width: 100%;
+}
+.banzai-sandbox #mainboard .cg-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin-bottom: 18px; /* room for the file letters */
+}
+.sandbox-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+.sandbox-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.sandbox-row button {
+    flex: 1;
+    padding: 0.45rem;
+    cursor: pointer;
+    color: var(--font-color);
+    background: transparent;
+    border: 1px solid #888;
+    border-radius: 3px;
+}
+.sandbox-row button:hover,
+.sandbox-row button.active {
+    background: #3692e7;
+    border-color: #3692e7;
+    color: white;
+}
+.sandbox-status {
+    margin: 0;
+}
+.sandbox-moves {
+    flex: 1 1 0;
+    min-height: 7em;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sandbox-moves li {
+    display: grid;
+    grid-template-columns: 2.5em 1fr 1fr;
+    padding: 2px 0;
+}
+@media (max-width: 799px) {
+    .banzai-sandbox {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
