@@ -155,7 +155,9 @@ class ServerVariants(Enum):
     LAOTZU960 = Variant("¤", "laotzu", _("Lao Tzu"), "☯", chess960=True, rating_enabled=False, hidden_info=True, hidden_info_mode="fog", drops_require_visibility=True)  # fmt: skip
 
     BANZAI = Variant("§", "banzai", "Banzai", "\ue9f0")
+    BANZAI960 = Variant("§", "banzai", "Banzai 960", "\ue9f0", chess960=True)
     ZEROGRAVITY = Variant("¶", "zerogravity", "Zero Gravity", "\ue9f1")
+    ZEROGRAVITY960 = Variant("¶", "zerogravity", "Zero Gravity 960", "\ue9f1", chess960=True)
 
     MAKRUK = Variant("m", "makruk", _("Makruk"), "Q")
     MAKRUKHOUSE = Variant("Ł", "makrukhouse", _("Makrukhouse"), "Q")

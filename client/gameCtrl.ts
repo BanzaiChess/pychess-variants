@@ -12,6 +12,7 @@ import { Step, MsgChat, MsgFullChat, MsgSpectators, MsgShutdown, MsgGameNotFound
 import { adjacent, uci2LastMove, moveDests, cg2uci, capturedRole, isPushMove, UCIMove } from './chess';
 import { InputType } from '@/input/input';
 import { GatingInput } from './input/gating';
+import { askCastleOrPush } from './input/castleOrPush';
 import { PromotionInput } from './input/promotion';
 import { DuckInput } from './input/duck';
 import { ArrowingInput } from './input/arrowing';
@@ -470,6 +471,7 @@ export abstract class GameController extends ChessgroundController implements Ch
         switch (lastInputType) {
             case undefined:
                 this.suffix = '';
+                if (this.castleOrPush(piece, orig, dest, meta)) break;
                 this.gating.start(piece, orig, dest, meta);
                 break;
             case 'gating':
@@ -493,6 +495,29 @@ export abstract class GameController extends ChessgroundController implements Ch
                 this.sendMove(orig, dest, this.suffix, meta);
                 break;
         }
+    }
+
+    // True if the move was a king push that needs its own handling (Banzai / Zero Gravity 960)
+    private castleOrPush(piece: cg.Piece, orig: cg.Orig, dest: cg.Key, meta: cg.MoveMetadata): boolean {
+        if (!this.chess960 || piece.role !== 'k-piece' || !['banzai', 'zerogravity'].includes(this.variant.name))
+            return false;
+        const move = cg2uci(orig + dest);
+        const legal: string[] = this.legalMoves();
+        if (!legal.includes(move + 's')) return false;
+        if (!legal.includes(move)) {
+            this.sendMove(orig, dest, 's', meta);
+            return true;
+        }
+        const fen = this.ffishBoard.fen();
+        meta.premove = false;
+        askCastleOrPush(
+            this.chessground.state.dom.elements.container,
+            suffix => {
+                if (this.ffishBoard.fen() === fen) this.sendMove(orig, dest, suffix, meta);
+            },
+            () => this.goPly(this.ply),
+        );
+        return true;
     }
 
     sendMove(orig: cg.Orig, dest: cg.Key, promo: string, meta?: cg.MoveMetadata) {

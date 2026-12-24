@@ -1452,8 +1452,7 @@ export class AnalysisController extends GameController {
         }
 
         if (line.startsWith('option name UCI_Variant')) {
-            // The browser engine is the official build: it does not know the Banzai push rule
-            if (!line.includes(this.engineVariant) || ['banzai', 'zerogravity'].includes(this.variant.name)) {
+            if (!line.includes(this.engineVariant)) {
                 console.log('This variant is NOT supported by Fairy-Stockfish!');
                 return;
             } else {

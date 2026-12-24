@@ -253,7 +253,9 @@ VARIANT_960_TO_PGN = {
 CATEGORIES = {
     "chess": (
         "banzai",
+        "banzai960",
         "zerogravity",
+        "zerogravity960",
         "chess",
         "chess960",
         "bughouse",
