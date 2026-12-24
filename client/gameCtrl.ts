@@ -510,6 +510,12 @@ export abstract class GameController extends ChessgroundController implements Ch
         }
         const fen = this.ffishBoard.fen();
         meta.premove = false;
+        // Chessground has already moved the pieces as if castling: put them back until the player chooses
+        const animated = this.chessground.state.animation.enabled;
+        this.chessground.state.animation.current = undefined;
+        this.chessground.set({ animation: { enabled: false } });
+        this.chessground.set({ fen: this.ffishBoard.fen(true) });
+        this.chessground.set({ animation: { enabled: animated } });
         askCastleOrPush(
             this.chessground.state.dom.elements.container,
             suffix => {
