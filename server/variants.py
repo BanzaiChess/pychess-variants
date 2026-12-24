@@ -135,7 +135,7 @@ class ServerVariants(Enum):
     FOGOFWAR = Variant("Q", "fogofwar", _("Fog of War"), "🌫", hidden_info=True, hidden_info_mode="fog")  # fmt: skip
 
     BANZAI = Variant("¤", "banzai", "Banzai", "\ue9f0")
-    ZEROGRAVITY = Variant("¶", "zerogravity", "Zero Gravity", "M")
+    ZEROGRAVITY = Variant("¶", "zerogravity", "Zero Gravity", "\ue9f1")
 
     MAKRUK = Variant("m", "makruk", _("Makruk"), "Q")
     MAKRUKHOUSE = Variant("Ł", "makrukhouse", _("Makrukhouse"), "Q")

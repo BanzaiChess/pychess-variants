@@ -1035,7 +1035,7 @@ export const VARIANTS: Record<string, Variant> = {
         keepCase: true,
         tooltip: _('A piece can push a whole chain of friendly pieces one square further.'),
         startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
-        icon: 'M',
+        icon: '\ue9f1',
         boardFamily: 'standard8x8',
         pieceFamily: 'standard',
         pieceRow: ['k', 'q', 'r', 'b', 'n', 'p'],
