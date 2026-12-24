@@ -14,7 +14,6 @@ import {
     isPushMove,
 } from '@/chess';
 import type { DrawShape } from 'chessgroundx/draw';
-import { ChuShogiClientBoard } from '@/chushogi';
 import { patch, bind } from '@/document';
 import { GameController } from '@/gameCtrl';
 import { ExtraInput } from './input';
@@ -101,10 +100,7 @@ export class PromotionInput extends ExtraInput {
         // Immediately after our own move, the engine still awaits the server acknowledgement.
         if (board.turn() === (queued.piece.color === 'white')) return;
 
-        const preview =
-            board instanceof ChuShogiClientBoard
-                ? new ChuShogiClientBoard(board.fen())
-                : new this.ctrl.ffish.Board(this.ctrl.engineVariant, board.fen(true), this.ctrl.chess960);
+        const preview = new this.ctrl.ffish.Board(this.ctrl.engineVariant, board.fen(true), this.ctrl.chess960);
         const suffixes = new Set<PromotionSuffix>();
         try {
             // Look one opponent turn ahead. This keeps regions, optional promotions,
@@ -246,7 +242,7 @@ export class PromotionInput extends ExtraInput {
             this.drawNoPromo();
             // Banzai: in a push the chosen piece replaces the pushed pawn, not the piece that moved
             const { orig, dest } = this.data;
-            const push = this.ctrl.variant.name === 'banzai' && isPushMove(this.ctrl.ffishBoard.fen(), orig, dest);
+            const push = ['banzai', 'zerogravity'].includes(this.ctrl.variant.name) && isPushMove(this.ctrl.ffishBoard.fen(), orig, dest);
             if (!push) this.promote(dest, role);
             if (util.isDropOrig(this.data.orig)) this.dropNext(role);
             else this.next(suffix);

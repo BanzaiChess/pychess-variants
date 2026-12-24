@@ -245,14 +245,12 @@ VARIANT_960_TO_PGN = {
     "makruk": "Makruk",
     "placement": "Placement",
     "grand": "Grand",
-    "fogofwar": "Fog of War 960",
-    "fogofwardouble": "Fog of War 960²",
-    "laotzu": "Lao Tzu",
 }
 
 CATEGORIES = {
     "chess": (
         "banzai",
+        "zerogravity",
         "chess",
         "chess960",
         "bughouse",
@@ -275,9 +273,6 @@ CATEGORIES = {
         "duck",
         "alice",
         "fogofwar",
-        "fogofwar960",
-        "fogofwardouble960",
-        "laotzu960",
     ),
     "fairy": (
         "shatranj",
@@ -312,7 +307,6 @@ CATEGORIES = {
     "makruk": ("makruk", "makbug", "makpong", "cambodian", "sittuyin", "asean"),
     "shogi": (
         "shogi",
-        "chushogi",
         "shoshogi",
         "yokai",
         "minishogi",

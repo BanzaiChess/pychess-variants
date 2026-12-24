@@ -1,5 +1,5 @@
 FROM emscripten/emsdk:3.1.10 AS ffish
-ARG FAIRY_BRANCH=banzai-aggiornato
+ARG FAIRY_BRANCH=zero-gravity
 RUN git clone --depth 1 -b $FAIRY_BRANCH https://github.com/BanzaiChess/Fairy-Stockfish.git /fairy
 WORKDIR /fairy/src
 RUN make -f Makefile_js build es6=yes
@@ -32,7 +32,7 @@ COPY pyproject.toml /app/
 WORKDIR /app
 
 RUN pip install .
-ARG FAIRY_BRANCH=banzai-aggiornato
+ARG FAIRY_BRANCH=zero-gravity
 RUN pip install --force-reinstall --no-deps "git+https://github.com/BanzaiChess/Fairy-Stockfish.git@$FAIRY_BRANCH"
 
 COPY lang /app/lang/

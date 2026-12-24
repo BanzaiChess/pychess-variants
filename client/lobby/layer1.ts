@@ -2,7 +2,6 @@ import { h, VNode } from 'snabbdom';
 
 import { _ } from '../i18n';
 import { LobbyController } from '../lobby';
-import { SITE_VARIANTS } from '../variants';
 import { layer2chess } from './layer2chess';
 import { layer2fairy } from './layer2fairy';
 import { layer2army } from './layer2army';
@@ -22,9 +21,6 @@ const categoryLayers: Record<string, (lobbyCtrl: LobbyController, containerId: s
 };
 
 export function variantPanels(lobbyCtrl: LobbyController): VNode {
-    // Banzai site: the buttons on the right of the home page are enough
-    if (SITE_VARIANTS.length === 1) return h('div#panel-container.panel-container');
-
     if (lobbyCtrl.gameCategory !== 'all') {
         const layer2 = categoryLayers[lobbyCtrl.gameCategory];
         if (layer2) {

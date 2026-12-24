@@ -20,9 +20,6 @@ HiddenInfoMode = Literal["none", "fog", "covered_pieces"]
 CATALOGUED_VARIANT_ICON = "☐"
 REVERSI_VARIANTS = frozenset({"flipello", "flipello10", "flipersi"})
 JANGGI_VARIANTS = frozenset({"janggi", "janggitraditional", "janggimodern", "janggicasual"})
-UNSUPPORTED_FSF_SEARCH_VARIANTS = frozenset(
-    {"fogofwar", "fogofwardouble", "laotzu", "jieqi", "chushogi"}
-)
 
 
 @dataclass
@@ -38,7 +35,6 @@ class Variant:
     rating_enabled: bool = True
     hidden_info: bool = False
     hidden_info_mode: HiddenInfoMode = "none"
-    drops_require_visibility: bool = False
     base_variant: str = ""
     show_promoted: bool = False
     legal_moves_need_history: bool = False
@@ -70,9 +66,6 @@ class CataloguedServerVariant:
     rating_enabled: bool = False
     hidden_info: bool = False
     hidden_info_mode: HiddenInfoMode = "none"
-    # Uploaded variants cannot opt into this, but Game reads it off whichever
-    # variant kind it holds, so the attribute has to exist on both.
-    drops_require_visibility: bool = False
     base_variant: str = ""
     show_promoted: bool = False
     legal_moves_need_history: bool = False
@@ -95,7 +88,12 @@ class ServerVariants(Enum):
     def __init__(self, variant: Variant) -> None:
         self.code = variant.code
         self.uci_variant = variant.uci_variant
-        self.display_name = variant.display_name.upper()
+        # Banzai is a proper name: not shown in capitals
+        self.display_name = (
+            variant.display_name
+            if variant.uci_variant in ("banzai", "zerogravity")
+            else variant.display_name.upper()
+        )
         self.translated_name = variant.display_name
         self.icon = variant.icon
         self.chess960 = variant.chess960
@@ -105,7 +103,6 @@ class ServerVariants(Enum):
         self.rating_enabled = variant.rating_enabled
         self.hidden_info = variant.hidden_info
         self.hidden_info_mode = variant.hidden_info_mode
-        self.drops_require_visibility = variant.drops_require_visibility
         self.base_variant = variant.base_variant
         self.show_promoted = variant.show_promoted
         self.legal_moves_need_history = variant.legal_moves_need_history
@@ -136,20 +133,9 @@ class ServerVariants(Enum):
     DUCK = Variant("U", "duck", _("Duck Chess"), "🦆", move_encoding=encode_move_duck, move_decoding=decode_move_duck)  # fmt: skip
     ALICE = Variant("Y", "alice", _("Alice Chess"), "👧")
     FOGOFWAR = Variant("Q", "fogofwar", _("Fog of War"), "🌫", hidden_info=True, hidden_info_mode="fog")  # fmt: skip
-    FOGOFWAR960 = Variant("Q", "fogofwar", _("Fog of War 960"), "🌁", chess960=True, rating_enabled=False, hidden_info=True, hidden_info_mode="fog")  # fmt: skip
-    # Double Fischer random: each side draws its own back rank. Needs its own
-    # uci_variant because server_name only distinguishes a plain and a "960"
-    # form per variant. The plain form exists only to pair with the 960 one
-    # and is hidden from the lobby through NO_VARIANTS.
-    FOGOFWARDOUBLE = Variant("‡", "fogofwardouble", _("Fog of War 960²"), "🎲", rating_enabled=False, hidden_info=True, hidden_info_mode="fog")  # fmt: skip
-    FOGOFWARDOUBLE960 = Variant("‡", "fogofwardouble", _("Fog of War 960²"), "🎲", chess960=True, rating_enabled=False, hidden_info=True, hidden_info_mode="fog")  # fmt: skip
-    # Fog of war + crazyhouse drops + double Fischer random, where a drop is
-    # only legal onto a square already visible through ordinary moves. Always
-    # randomized, so only the 960 form is offered (see NO_VARIANTS).
-    LAOTZU = Variant("¤", "laotzu", _("Lao Tzu"), "☯", rating_enabled=False, hidden_info=True, hidden_info_mode="fog", drops_require_visibility=True)  # fmt: skip
-    LAOTZU960 = Variant("¤", "laotzu", _("Lao Tzu"), "☯", chess960=True, rating_enabled=False, hidden_info=True, hidden_info_mode="fog", drops_require_visibility=True)  # fmt: skip
 
-    BANZAI = Variant("¤", "banzai", _("Banzai Chess"), "M")
+    BANZAI = Variant("¤", "banzai", "Banzai", "\ue9f0")
+    ZEROGRAVITY = Variant("¶", "zerogravity", "Zero Gravity", "M")
 
     MAKRUK = Variant("m", "makruk", _("Makruk"), "Q")
     MAKRUKHOUSE = Variant("Ł", "makrukhouse", _("Makrukhouse"), "Q")
@@ -159,7 +145,6 @@ class ServerVariants(Enum):
     SITTUYIN = Variant("y", "sittuyin", _("Sittuyin"), ":")
     ASEAN = Variant("S", "asean", _("ASEAN"), "♻")
 
-    CHUSHOGI = Variant("🦁", "chushogi", _("Chu Shogi"), "🦁", byo=True, rating_enabled=False, legal_moves_need_history=True, move_encoding=encode_move_extended, move_decoding=decode_move_extended)  # fmt: skip
     SHOGI = Variant("g", "shogi", _("Shogi"), "K", byo=True)
     SHOSHOGI = Variant("?", "shoshogi", _("Sho Shogi"), "🍹", byo=True)
     MINISHOGI = Variant("a", "minishogi", _("Minishogi"), "6")
@@ -236,9 +221,6 @@ NO_VARIANTS: tuple[ServerVariants, ...] = (
     ServerVariants.SHINOBI,
     ServerVariants.MAKRUKHOUSE,
     ServerVariants.XIANGQIHOUSE,
-    # Only the 960 form is offered; see FOGOFWARDOUBLE / LAOTZU.
-    ServerVariants.FOGOFWARDOUBLE,
-    ServerVariants.LAOTZU,
 )
 
 TWO_BOARD_VARIANTS: tuple[ServerVariants, ...] = tuple(
@@ -252,6 +234,10 @@ ALL_VARIANTS: dict[str, ServerVariants | CataloguedServerVariant] = {
 
 CATALOGUED_VARIANTS: dict[str, CataloguedServerVariant] = {}
 
+VARIANTS: dict[str, ServerVariants] = {
+    variant.server_name: variant for variant in ServerVariants if variant not in NO_VARIANTS
+}
+
 VARIANT_ICONS: dict[str, str] = {variant.server_name: variant.icon for variant in ServerVariants}
 
 
@@ -260,30 +246,12 @@ DEV_VARIANTS: tuple[ServerVariants, ...] = (
     ServerVariants.SUPPLY,
     ServerVariants.BORDERLANDS,
     ServerVariants.CWDA,
-    ServerVariants.CHUSHOGI,
-    ServerVariants.FOGOFWAR960,
-    ServerVariants.FOGOFWARDOUBLE,
-    ServerVariants.FOGOFWARDOUBLE960,
-    ServerVariants.LAOTZU,
-    ServerVariants.LAOTZU960,
 )
 
-
-def get_playable_variant(
-    uci_variant: str, chess960: bool | None
-) -> ServerVariants | CataloguedServerVariant:
-    """Resolve a variant for new games, including variants omitted from pickers."""
-    variant = get_server_variant(uci_variant, chess960)
-    if PROD and variant in DEV_VARIANTS:
-        raise KeyError(variant.server_name)
-    return variant
-
-
-VARIANTS: dict[str, ServerVariants] = {
-    variant.server_name: variant
-    for variant in ServerVariants
-    if variant not in NO_VARIANTS and (not PROD or variant not in DEV_VARIANTS)
-}
+# Remove DEV variants on prod site until they stabilize
+if PROD:
+    for variant in DEV_VARIANTS:
+        del VARIANTS[variant.server_name]
 
 # Two-board and explicitly casual-only variants have no ratings.
 RATED_VARIANTS: tuple[str, ...] = tuple(

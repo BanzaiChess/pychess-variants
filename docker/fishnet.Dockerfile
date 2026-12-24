@@ -1,6 +1,6 @@
 # Computer opponent: fairyfishnet + the Banzai build of Fairy-Stockfish
 FROM python:3.12 AS engine
-ARG FAIRY_BRANCH=banzai-aggiornato
+ARG FAIRY_BRANCH=zero-gravity
 RUN git clone --depth 1 -b $FAIRY_BRANCH https://github.com/BanzaiChess/Fairy-Stockfish.git /fairy
 WORKDIR /fairy/src
 RUN make -j2 build ARCH=x86-64-modern largeboards=yes && cp stockfish /usr/local/bin/banzai-stockfish
