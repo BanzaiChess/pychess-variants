@@ -36,7 +36,7 @@ import { ChessgroundKeyboard } from './accessibility/chessgroundKeyboard';
 import { KeyboardMove } from './accessibility/keyboardMove';
 import type { KeyboardMoveCommands } from './accessibility/keyboardMoveCommands';
 import { placeAfter, showPosition } from './accessibility/accessibility';
-import { result } from './result';
+import { gameResultText } from './result';
 
 export abstract class GameController extends ChessgroundController implements ChatController {
     sock: WebsocketHeartbeatJs;
@@ -77,6 +77,10 @@ export abstract class GameController extends ChessgroundController implements Ch
     turnColor: cg.Color;
     suffix: string;
 
+    // Set from the board message for variants whose legality the client
+    // cannot derive from the (masked) FEN it receives. See setDests().
+    serverLegalMoves?: string[];
+
     setupFen: string;
 
     premove?: { orig: cg.Orig; dest: cg.Key; metadata?: cg.SetPremoveMetadata };
@@ -89,6 +93,7 @@ export abstract class GameController extends ChessgroundController implements Ch
     pgn: string;
     ply: number;
     result: string;
+    endReason?: string;
 
     // UI state
     vplayer0: VNode;
@@ -383,16 +388,28 @@ export abstract class GameController extends ChessgroundController implements Ch
             : this.chessground.state.orientation !== this.mycolor;
     }
 
+    // Under fog the client sees a masked FEN, which cannot express that an
+    // apparently empty square is not a legal drop target. When the server
+    // sent its own list for this position, it is authoritative. Showing
+    // destinations and validating a submission must use the same list, or
+    // the round can discard a move it just offered.
+    currentLegalMoves(): string[] {
+        return (
+            this.serverLegalMoves ??
+            this.ffishBoard
+                .legalMoves()
+                .split(' ')
+                .filter(o => o)
+        );
+    }
+
     setDests() {
         if (this.variant.replayOnly) {
             this.chessground.set({ movable: { color: undefined, dests: new Map() } });
             return;
         }
         // console.log("gameCtrl.setDests()");
-        const legalMoves = this.ffishBoard
-            .legalMoves()
-            .split(' ')
-            .filter(o => o);
+        const legalMoves = this.currentLegalMoves();
         const fakeDrops = this.variant.name === 'ataxx';
         const pieces = this.chessground.state.boardState.pieces;
         const dests = moveDests(legalMoves as UCIMove[], fakeDrops, pieces, this.turnColor);
@@ -633,7 +650,7 @@ export abstract class GameController extends ChessgroundController implements Ch
 
     // A page without a game (a bare analysis board) has no status to report.
     updateBoardSummary(lastMove: string | undefined): void {
-        if (this.gameId) this.boardSummary.setStatus(result(this.variant, this.status, this.result));
+        if (this.gameId) this.boardSummary.setStatus(gameResultText(this));
         showPosition(this, lastMove);
     }
 
