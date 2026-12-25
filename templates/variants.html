@@ -8,10 +8,9 @@
         <a class="icon" data-icon="" href="{{ home }}/variants/terminology">{% trans %}Terminology{% endtrans %}</a>
     </li>
     {#- switched off: community variants -#}
-    <li>
-        <a class="icon" data-icon="♙" href="{{ home }}/authors">{% trans %}Variant authors{% endtrans %}</a>
-    </li>
-    {% for key in variants %}
+    {#- switched off: <li><a class="icon" data-icon="♙" href="{{ home }}/authors">{% trans %}Variant authors{% endtrans %}</a></li> -#}
+    {#- Classic chess is not listed here. Its page stays reachable from the links elsewhere on the site. #}
+    {% for key in variants if key not in ("chess", "chess960") %}
     <li>
         <a class="icon {{ groups[key] }}" data-icon="{{ icons[key] }}" href="{{ home }}/variants/{{ key }}">{{ variant_display_name(key) }}</a>
     </li>

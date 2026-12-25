@@ -396,10 +396,7 @@ export function profileView(model: PyChessModel) {
             ),
         ]),
     );
-    tabs.push(
-        h('div.sub-ratings', [
-        ]),
-    );
+    // No empty placeholder for switched off tabs: the ones pushed above share the width equally
 
     return [
         h('div.filter-tabs', tabs),
