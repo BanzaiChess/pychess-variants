@@ -398,7 +398,6 @@ export function profileView(model: PyChessModel) {
     );
     tabs.push(
         h('div.sub-ratings', [
-            h('a', { attrs: { href: '/@/' + profileId + '/import' + variantQ }, class: { active: rated === '2' } }, _('Imported')),
         ]),
     );
 

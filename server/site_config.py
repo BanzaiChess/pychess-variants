@@ -12,7 +12,6 @@ DISABLED_PATHS = (
     "/study",
     "/wsstudy",
     "/practice",
-    "/tv",
     "/video",
     "/videos",
     "/team",
@@ -28,7 +27,12 @@ DISABLED_PATHS = (
     "/tournaments/winners",
     "/tournaments/shields",
     "/account/bot",
+    "/account/engines",
+    "/api/external-engine",
 )
+
+# No automatic tournaments: the calendar only shows the ones created by hand
+SCHEDULED_TOURNAMENTS = False
 
 LOGIN_PROVIDERS = ("lichess", "google")
 

@@ -541,6 +541,7 @@ div.puzzle {
         box-sizing: border-box;
         left: 0;
         width: 100%;
+        bottom: 0.7rem; /* last line level with the bottom of the lobby table */
         padding-left: 0.75rem;
         transform: translateX(calc(-300% - 6vmin));
     }

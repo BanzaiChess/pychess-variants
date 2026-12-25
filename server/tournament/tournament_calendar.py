@@ -9,11 +9,12 @@ from aiohttp_swagger3 import swagger_doc
 from const import CATEGORY_VARIANT_SETS
 from json_utils import json_response
 from preferences import effective_game_category
+from site_config import SCHEDULED_TOURNAMENTS
 from pychess_global_app_state_utils import get_app_state
 from typing_defs import ScheduledTournamentCreateData, TournamentCalendarEvent
 
 from tournament.scheduler import new_scheduled_tournaments
-from tournament.tournaments import get_scheduled_tournaments
+from tournament.tournaments import _resolve_tournament_variant, get_scheduled_tournaments
 
 ScheduledEntry = tuple[str, str, bool, dt.datetime, int]
 EventData = TournamentCalendarEvent
@@ -62,12 +63,33 @@ def event(data: ScheduledEntry, created_tournaments: dict[ScheduledEntry, str]) 
     return event_data
 
 
+async def created_events(app_state) -> list[EventData]:
+    """The tournaments that really exist in the database."""
+    events: list[EventData] = []
+    async for doc in app_state.db.tournament.find({}).sort("startsAt", -1).limit(500):
+        variant = await _resolve_tournament_variant(app_state, doc)
+        if variant is None or doc.get("startsAt") is None:
+            continue
+        events.append(
+            {
+                "title": variant + ("960" if doc.get("z") else ""),
+                "start": doc["startsAt"],
+                "end": doc["startsAt"] + dt.timedelta(minutes=doc.get("minutes", 0)),
+                "classNames": doc.get("fr", ""),
+                "url": "/tournament/%s" % doc["_id"],
+            }
+        )
+    return events
+
+
 @swagger_doc("docs/api/tournament_calendar.yaml")
 async def tournament_calendar(request: web.Request) -> web.Response:
     app_state = get_app_state(request.app)
 
     events: list[EventData]
-    if app_state.tourney_calendar is not None:
+    if not SCHEDULED_TOURNAMENTS:
+        events = await created_events(app_state)
+    elif app_state.tourney_calendar is not None:
         events = app_state.tourney_calendar
     else:
         scheduled_tournaments = await get_scheduled_tournaments(get_app_state(request.app))

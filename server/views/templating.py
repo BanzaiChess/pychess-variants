@@ -52,7 +52,7 @@ def configure_template_environment(
     env.globals["local_static"] = local_static_url
     env.globals["js"] = "/static/pychess-variants.js%s" % SOURCE_VERSION
     env.globals["dev"] = dev
-    env.globals["app_name"] = "PyChess"
+    env.globals["app_name"] = "Banzai Chess"
     env.globals["languages"] = LANGUAGES
     env.globals["asseturl"] = STATIC_ROOT
     env.globals["nnue_download_root"] = NNUE_DOWNLOAD_ROOT

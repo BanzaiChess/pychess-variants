@@ -12,6 +12,9 @@ import { analysisContext, type AnalysisContext } from './analysisContext';
 import { renderAnalysisPage } from './analysisPage';
 import { studyTreeFromAnalysisTree } from '../study/studyTree';
 import { chooseStudy } from '../study/addToStudy';
+
+// switched off: studies
+const STUDIES_ENABLED: boolean = false;
 import { extractPgnTags } from '../pgn';
 
 export { analysisTools, gauge, renderAnalysisPage } from './analysisPage';
@@ -226,7 +229,7 @@ export function analysisUnderboard(
                 ]),
                 h('div.pgn-toolbar', [
                     h('div#copyfen'),
-                    addToStudy && !isOngoingGame && model.anon !== 'True'
+                    STUDIES_ENABLED && addToStudy && !isOngoingGame && model.anon !== 'True'
                         ? h(
                               'button.i-pgn.analysis-add-to-study',
                               {

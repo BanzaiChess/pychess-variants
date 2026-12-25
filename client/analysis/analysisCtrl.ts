@@ -779,7 +779,10 @@ export class AnalysisController extends GameController {
     }
 
     canUseExternalEngine(): boolean {
+        // switched off: external engines
+        const enabled: boolean = false;
         return (
+            enabled &&
             !this.destroyed &&
             !this.anon &&
             this.externalAllowed &&

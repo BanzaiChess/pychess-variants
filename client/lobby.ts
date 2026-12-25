@@ -69,7 +69,7 @@ import { createWebsocket } from '@/socket/webSocketUtils';
 import { displayUsername, isAnonUsername } from './user';
 import { confirmDialog } from './confirmDialog';
 import { alertDialog } from './alertDialog';
-import { fetchTimeline, LiveTimelinePanel, timelineEntriesFromModel, timelinePanel } from './timeline';
+import { fetchTimeline, LiveTimelinePanel } from './timeline';
 
 const autoPairingTCs: [number, number, number][] = [
     [1, 0, 0],
@@ -2142,7 +2142,6 @@ export function lobbyView(model: PyChessModel): VNode[] {
     const blogs = blogsRaw.filter((post: Post) => matchesGameCategory(post.category, gameCategory));
     const username = model.username;
     const anonUser = model['anon'] === 'True';
-    const timelineEntries = timelineEntriesFromModel(model);
     const allowedVariants = allowedVariantsForCategory(gameCategory);
     const allCorrGames = JSON.parse(model.corrGames);
     const corrGames = (
@@ -2343,8 +2342,6 @@ export function lobbyView(model: PyChessModel): VNode[] {
             srHeading('h2', _("What's up")),
             h('div#streams'),
             h('div#spotlights'),
-            srHeading('h3', _('Timeline')),
-            timelinePanel(timelineEntries, anonUser),
         ]),
         h('div.seeks', [srHeading('h2', _('Challenges')), ...containers]),
         // The buttons that start a game, plus the online counters. "New game" is what the region is

@@ -11,11 +11,6 @@
     {% elif rated == 2 %}{% set tab_seg = '/import' %}
     {% elif rated == -1 %}{% set tab_seg = '/me' %}{% endif %}
     <ul class="perfs">
-    <div class="sub-ratings">
-        <a class="info0 all-variants{% if not variant %} active{% endif %}" href="{{ home }}/@/{{ profile | urlencode }}{{ tab_seg }}"{% if not variant %} aria-current="page"{% endif %}>
-            <div class="info2"><span>{{ _('All variants') }}</span></div>
-        </a>
-    </div>
     {% for key in ratings %}
     <div class="sub-ratings">
     <a class="info0 icon {% if ratings[key][1] == 0 %} empty {% endif %} {% if variant == key %} active {% endif %}" data-icon="{{ icons[key] }}" href="{% if tab_seg %}{{ home }}/@/{{ profile }}{{ tab_seg }}?variant={{ key }}{% else %}{{ home }}/@/{{ profile }}/perf/{{ key }}{% endif %}">
@@ -59,24 +54,15 @@
             {% if profile_system or profile_study_count or (profile_title != "BOT") %}
             <div class="profile-number-menu">
                 {% if not profile_system %}
-                {% if profile_title != "BOT" %}
-                <a class="nm-item" href="{{ home }}/@/{{ profile | urlencode }}/tournaments"><strong>{{ '%g' | format(profile_tournament_points | default(0)) }}</strong> {% trans %}Tournament points{% endtrans %}</a>
-                {% endif %}
                 {% if (not anon) and (profile_title != "BOT") and profile_simul_count %}
                 <a class="nm-item" href="{{ home }}/@/{{ profile }}/simuls" title="{% trans %}Hosted simuls{% endtrans %}"><strong>{{ profile_simul_count }}</strong> {% trans %}Simuls{% endtrans %}</a>
                 {% endif %}
                 {% if profile_study_count %}
                 <a class="nm-item" href="{{ home }}/study/by/{{ profile | urlencode }}"><strong>{{ profile_study_count }}</strong> {% trans %}Studies{% endtrans %}</a>
                 {% endif %}
-                {% if profile_title != "BOT" %}
-                <a class="nm-item" href="{{ home }}/variants/community?author={{ profile | urlencode }}"><strong>{{ profile_variant_count }}</strong> {% trans %}Variants{% endtrans %}</a>
-                {% endif %}
                 {% endif %}
                 {% if profile_forum_posts %}
                 <a class="nm-item" href="{{ home }}/forum/search?text={{ ('user:' ~ profile) | urlencode }}"><strong>{{ profile_forum_posts }}</strong> {% trans %}Forum posts{% endtrans %}</a>
-                {% endif %}
-                {% if profile_system or ((not anon) and (profile_title != "BOT")) %}
-                <a class="nm-item" href="/blogs/@/{{ profile }}"><strong>{{ ublog_post_count }}</strong> {% trans %}Blog posts{% endtrans %}</a>
                 {% endif %}
             </div>
             {% endif %}
@@ -119,7 +105,6 @@
             {% endif %}
 
             {% if (not anon) and (profile_title != "BOT") %}
-            <a class="icon icon-cloud-upload" href="/paste" title="{% trans %}Import game{% endtrans %}">{% trans %}Import{% endtrans %}</a>
             {% if can_export_games %}
             <a class="icon icon-download" href="/api/games/user/{{ profile }}/pgn" download="{{ profile }}.pgn" title="{% trans %}Export games{% endtrans %}">{% trans %}Export{% endtrans %}</a>
             {% endif %}

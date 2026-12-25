@@ -80,6 +80,7 @@ from simul.simul import Simul
 from simul.simuls import load_active_simuls
 from startup_timer import StartupTimer
 from timeline import Timeline
+from site_config import SCHEDULED_TOURNAMENTS
 from tournament.scheduler import (
     MONTHLY_VARIANTS,
     NEW_MONTHLY_VARIANTS,
@@ -479,6 +480,11 @@ class PychessGlobalAppState:
                     {"profilePointsPending": True}, {"_id": 1}
                 ):
                     await refresh_tournament_points(self, pending["_id"])
+                if not SCHEDULED_TOURNAMENTS:
+                    # remove automatic tournaments that have not started yet
+                    await self.db.tournament.delete_many(
+                        {"createdBy": "PyChess", "status": T_CREATED, "fr": {"$nin": ["", None]}}
+                    )
                 cursor = self.db.tournament.find(
                     {"$or": [{"status": T_STARTED}, {"status": T_CREATED}]}
                 )
@@ -492,7 +498,7 @@ class PychessGlobalAppState:
                 self.tournaments_loaded.set()
 
             with startup.phase("create missing scheduled tournaments"):
-                if not is_test_run():
+                if SCHEDULED_TOURNAMENTS and not is_test_run():
                     already_scheduled = await get_scheduled_tournaments(self)
                     new_tournaments_data = new_scheduled_tournaments(already_scheduled)
                     await create_scheduled_tournaments(self, new_tournaments_data)
