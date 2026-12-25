@@ -197,7 +197,7 @@ async def test_practice_index_redirects_to_menu_variant_and_filters_curriculum(
     chess_response = await client.get("/practice/chess")
     assert chess_response.status == 200
     html = await chess_response.text()
-    assert "Practice • PyChess" in html
+    assert "Practice • Banzai Chess" in html
     assert "Pawn endgames" in html
     assert "Pawn Endgames" in html
     assert "Opposition" not in html
@@ -374,7 +374,7 @@ async def test_practice_learner_route_redirects_to_first_chapter_and_returns_iso
     learner_page = await client.get("/practice/chess/prac0001/chap0001")
     assert learner_page.status == 200
     learner_html = await learner_page.text()
-    assert "Pawn Endgames • Practice • PyChess" in learner_html
+    assert "Pawn Endgames • Practice • Banzai Chess" in learner_html
 
     chapter = await client.get(
         "/practice/chess/prac0001/chap0001", headers={"Accept": "application/json"}

@@ -228,7 +228,7 @@ async def get_user_context(
         "corr_browser_enabled": user.corr_browser_enabled,
         "rr_push_enabled": user.rr_push_enabled,
         "menu_variant": menu_variant,
-        "title": "%s • PyChess" % view.capitalize(),
+        "title": "%s • Banzai Chess" % view.capitalize(),
         "view": view,
         "view_css": ("round" if view == "tv" else view) + ".css",
         "anon": user.anon,
