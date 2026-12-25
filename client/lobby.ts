@@ -274,7 +274,7 @@ export class LobbyController {
 
         setAriaTabClick('lobby_tab');
 
-        const tabId = localStorage.lobby_tab ?? 'tab-1';
+        const tabId = localStorage.lobby_tab ?? 'tab-0'; // first visit: the free board
         let initialEl = document.getElementById(tabId) as HTMLElement;
         if (initialEl === null) initialEl = document.getElementById('tab-1') as HTMLElement;
         initialEl.setAttribute('aria-selected', 'true');
@@ -515,6 +515,9 @@ export class LobbyController {
             const corrTab = document.getElementById('tab-2') as HTMLInputElement;
             changeTabs('lobby_tab', corrTab);
             // TODO: use meaningful names!!!
+        } else if (this.createMode === 'createGame') {
+            // the new challenge is listed in the lobby tab, so show it
+            changeTabs('lobby_tab', document.getElementById('tab-1') as HTMLElement);
         }
         // A double Fischer random start lives in a sibling variant, so picking
         // it changes which variant we seek rather than adding a third state to
@@ -2195,6 +2198,14 @@ export function lobbyView(model: PyChessModel): VNode[] {
     }
 
     let tabs = [];
+    // the free board for trying the push rules
+    tabs.push(
+        h(
+            'button.site-tab',
+            { attrs: { role: 'tab', 'aria-selected': false, 'aria-controls': 'panel-0', id: 'tab-0', type: 'button' } },
+            'Try it',
+        ),
+    );
     tabs.push(
         h(
             'button.site-tab',
@@ -2249,6 +2260,13 @@ export function lobbyView(model: PyChessModel): VNode[] {
 
     let containers = [];
     containers.push(h('div', { attrs: { role: 'tablist' } }, tabs));
+    containers.push(
+        h(
+            'div.try-container',
+            { attrs: { id: 'panel-0', role: 'tabpanel', tabindex: '-1', 'aria-labelledby': 'tab-0' } },
+            [h('div#variants-catalog')],
+        ),
+    );
     containers.push(
         h(
             'div.seek-container',
@@ -2329,8 +2347,6 @@ export function lobbyView(model: PyChessModel): VNode[] {
             timelinePanel(timelineEntries, anonUser),
         ]),
         h('div.seeks', [srHeading('h2', _('Challenges')), ...containers]),
-        srHeading('h2', _('Variants')),
-        h('div#variants-catalog'),
         // The buttons that start a game, plus the online counters. "New game" is what the region is
         // FOR; the counters are incidental to it.
         h('aside.sidebar-second', { attrs: { 'aria-label': _('Create a game') } }, [

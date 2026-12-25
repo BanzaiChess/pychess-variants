@@ -522,9 +522,14 @@ div.puzzle {
     }
 }
 
-/* The board is taller than the fixed 380px row that the variant tiles had */
+/* "Try it" tab: as tall as the board, not the fixed height of the challenge lists */
+.lobby div#panel-0[role='tabpanel'] {
+    height: auto;
+    overflow: visible;
+}
+/* the rows follow their content, so the board is never squeezed */
 @media (min-width: 800px) {
     .lobby {
-        grid-template-rows: fit-content(0) auto fit-content(0);
+        grid-template-rows: auto auto fit-content(0);
     }
 }
