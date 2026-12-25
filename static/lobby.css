@@ -415,17 +415,16 @@ div.puzzle {
     margin-top: 1em;
 }
 .banzai-sandbox #mainboard {
+    grid-area: 1 / 1; /* site.css puts every #mainboard in the "board" area of the game page */
     min-width: 0;
     width: 100%;
 }
 .banzai-sandbox #mainboard .cg-wrap {
-    position: relative;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
+    width: 100%; /* the height comes from the cg-512 class of the site */
     margin-bottom: 18px; /* room for the file letters */
 }
 .sandbox-panel {
+    grid-area: 1 / 2;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -471,5 +470,14 @@ div.puzzle {
 @media (max-width: 799px) {
     .banzai-sandbox {
         grid-template-columns: minmax(0, 1fr);
+    }
+    .banzai-sandbox .sandbox-panel {
+        grid-area: 2 / 1;
+    }
+}
+/* The board is taller than the fixed 380px row that the variant tiles had */
+@media (min-width: 800px) {
+    .lobby {
+        grid-template-rows: fit-content(0) auto fit-content(0);
     }
 }

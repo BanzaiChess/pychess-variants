@@ -60,6 +60,7 @@ class Sandbox {
                 events: { after: (orig: cg.Orig, dest: cg.Key) => this.onMove(orig, dest) },
             },
         });
+        panelElement.textContent = ''; // remove "Loading…", snabbdom would keep it
         this.panel = panelElement;
         this.update();
     }
