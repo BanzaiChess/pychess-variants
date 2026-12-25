@@ -19,6 +19,8 @@
         <link rel="stylesheet" href={{ static("blog-cards.css") }}>
         <link rel="stylesheet" href={{ static("flatpickr.css") }}>
         <link rel="stylesheet" href={{ static("reconnecting.css") }}>
+        {#- Tools menu width. Inline, so that a cached stylesheet cannot keep it narrow #}
+        <style>@media (min-width: 800px) { #site-nav #nav-tools { width: 12rem !important; min-width: 12rem !important; } }</style>
         <link rel="stylesheet" href={{ static("two-boards/properties.css") }}>
         <link rel="stylesheet" href={{ static("two-boards/page-shell.css") }}>
         <link rel="stylesheet" href={{ static("two-boards/layout/shared.css") }}>

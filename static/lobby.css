@@ -405,13 +405,14 @@ div.puzzle {
     display: none !important;
 }
 
-/* Free board to try Banzai and Zero Gravity: board on two thirds, controls on the right */
+/* Free board to try Banzai and Zero Gravity: board on two thirds, a card with the controls on the right */
 .banzai-sandbox {
     grid-area: vpanel;
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 12px;
-    align-items: stretch;
+    column-gap: 30px; /* room for the rank numbers, which sit outside the board */
+    row-gap: 14px;
     margin-top: 1em;
 }
 .banzai-sandbox #mainboard {
@@ -422,37 +423,64 @@ div.puzzle {
 .banzai-sandbox #mainboard .cg-wrap {
     width: 100%; /* the height comes from the cg-512 class of the site */
     margin-bottom: 18px; /* room for the file letters */
+    box-shadow: var(--base-shadow);
 }
 .sandbox-panel {
     grid-area: 1 / 2;
     display: flex;
     flex-direction: column;
-    gap: 8px;
     min-height: 0;
+    margin-bottom: 18px; /* same height as the board */
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-color0);
+    box-shadow: var(--base-shadow);
 }
 .sandbox-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
+    align-items: stretch;
 }
 .sandbox-row button {
     flex: 1;
-    padding: 0.45rem;
+    padding: 0.7rem 0.3rem;
     cursor: pointer;
     color: var(--font-color);
     background: transparent;
-    border: 1px solid #888;
-    border-radius: 3px;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
 }
-.sandbox-row button:hover,
-.sandbox-row button.active {
+.sandbox-row button + button {
+    border-left: 1px solid var(--border-color);
+}
+.sandbox-row button:hover {
+    background: color-mix(in srgb, #3692e7 18%, transparent);
+}
+/* variant tabs */
+.sandbox-panel > .sandbox-row:first-child {
+    border-bottom: 1px solid var(--border-color);
+}
+.sandbox-panel > .sandbox-row button.active {
     background: #3692e7;
-    border-color: #3692e7;
-    color: white;
+    color: #fff;
+    font-weight: bold;
+}
+/* take back and restart */
+.sandbox-panel > .sandbox-row:last-child {
+    border-top: 1px solid var(--border-color);
 }
 .sandbox-status {
     margin: 0;
+    padding: 0.6rem 0.8rem;
+    font-weight: bold;
+    border-bottom: 1px solid var(--border-color);
+}
+.sandbox-panel > .sandbox-row:not(:first-child):not(:last-child) {
+    flex-wrap: wrap;
+    padding: 0.4rem 0.8rem;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-color);
 }
 .sandbox-moves {
     flex: 1 1 0;
@@ -464,17 +492,36 @@ div.puzzle {
 }
 .sandbox-moves li {
     display: grid;
-    grid-template-columns: 2.5em 1fr 1fr;
-    padding: 2px 0;
+    grid-template-columns: 2.8em 1fr 1fr;
+    border-bottom: 1px solid var(--border-color);
+}
+.sandbox-moves li span {
+    padding: 0.35rem 0.5rem;
+}
+.sandbox-moves li span.num {
+    text-align: center;
+    opacity: 0.7;
+    background: color-mix(in srgb, var(--font-color) 8%, transparent);
 }
 @media (max-width: 799px) {
     .banzai-sandbox {
         grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        padding: 0 14px; /* keep the board away from the edges of the screen */
+    }
+    .banzai-sandbox #mainboard .cg-wrap {
+        margin-bottom: 0; /* no coordinates on small screens */
     }
     .banzai-sandbox .sandbox-panel {
         grid-area: 2 / 1;
+        margin-bottom: 0;
+    }
+    .sandbox-moves {
+        flex: none;
+        height: 10em;
     }
 }
+
 /* The board is taller than the fixed 380px row that the variant tiles had */
 @media (min-width: 800px) {
     .lobby {
