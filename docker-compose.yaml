@@ -31,8 +31,13 @@ services:
     restart: always
     ports:
       - 8080:8080
+    # Without "-a": visitors are ordinary anonymous users, not Test- accounts.
+    command: ["python", "server/server.py"]
     environment:
       - MONGO_HOST=mongodb://${MONGO_ADMIN_USER:-admin}:${MONGO_ADMIN_PASS:-pass}@mongodb:27017
+      - PROD=true
+      # Public address of the site, needed for login and links
+      - URI=${URI:-http://127.0.0.1:8080}
       # Key of the computer opponent. Set your own FISHNET_KEY before publishing the site.
       - FISHNET_KEYS={"${FISHNET_KEY:-banzaiLocalKey}":"banzai-worker"}
     depends_on:

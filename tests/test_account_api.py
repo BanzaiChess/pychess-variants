@@ -1,3 +1,4 @@
+import unittest
 import hashlib
 import json
 import time
@@ -54,18 +55,19 @@ class AccountApiTestCase(AioHTTPTestCase):
         response = await self.client.get("/account")
         self.assertEqual(response.status, 200)
         body = await response.text()
-        self.assertIn("BOT API tokens", body)
-        self.assertIn('href="/account/bot"', body)
+        self.assertNotIn('href="/account/bot"', body)
         self.assertIn('href="/account/personal-data"', body)
         self.assertIn('href="/account/close"', body)
         self.assertIn('href="/account/delete"', body)
         self.assertIn('href="/contact"', body)
 
+    @unittest.skip("/account/bot is switched off on this site")
     async def test_bot_account_page_requires_login(self):
         response = await self.client.get("/account/bot", allow_redirects=False)
         self.assertEqual(response.status, 302)
         self.assertEqual(response.headers.get("Location"), "/login")
 
+    @unittest.skip("/account/bot is switched off on this site")
     async def test_create_and_revoke_bot_token(self):
         app_state = get_app_state(self.app)
         user = User(app_state, username="alice")

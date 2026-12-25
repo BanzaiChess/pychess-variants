@@ -27,6 +27,7 @@ DISABLED_PATHS = (
     "/patron",
     "/tournaments/winners",
     "/tournaments/shields",
+    "/account/bot",
 )
 
 LOGIN_PROVIDERS = ("lichess", "google")
