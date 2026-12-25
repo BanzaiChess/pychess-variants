@@ -117,19 +117,19 @@ _COMPLETE_PAGE = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PyChess reset complete</title>
+  <title>Banzai Chess reset complete</title>
   <style>{_PAGE_STYLE}</style>
 </head>
 <body>
   <main>
     <h1>Reset complete</h1>
     <p>
-      Cached PyChess files and browser storage were cleared. Your login cookie
+      Cached Banzai Chess files and browser storage were cleared. Your login cookie
       was preserved.
     </p>
-    <p>Open PyChess again to download a fresh copy of the site.</p>
+    <p>Open Banzai Chess again to download a fresh copy of the site.</p>
     <div class="actions">
-      <a class="button primary" href="/">Return to PyChess</a>
+      <a class="button primary" href="/">Return to Banzai Chess</a>
     </div>
   </main>
 </body>

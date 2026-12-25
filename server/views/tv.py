@@ -23,12 +23,15 @@ async def tv(request: web.Request) -> ViewContext:
 
     ply = request.rel_url.query.get("ply")
 
+    # Nothing to show yet: go to the list of current games instead of an error page
     if gameId is None:
-        raise web.HTTPNotFound()
+        raise web.HTTPFound("/games")
 
     game = await load_game(app_state, gameId, cache_finished=False)
     if game is None:
-        raise web.HTTPNotFound()
+        if profileId is None:
+            app_state.tv = None  # look for another game next time
+        raise web.HTTPFound("/games")
 
     add_game_context(game, ply, user, context)
     await add_catalogued_variant_context(app_state, user, context, game.variant, game=game)

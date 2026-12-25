@@ -5,13 +5,13 @@
         <aside></aside>
         <div class="guide legal-doc account-action">
             <section class="account-action__panel">
-                <h1>{% trans %}Sign in with PyChess{% endtrans %}</h1>
+                <h1>{% trans %}Sign in with Banzai Chess{% endtrans %}</h1>
                 {% if consent %}
                 <p class="account-action__lead">
-                    {% trans domain=destination %}The site {{ domain }} is requesting your PyChess account ID and public username.{% endtrans %}
+                    {% trans domain=destination %}The site {{ domain }} is requesting your Banzai Chess account ID and public username.{% endtrans %}
                 </p>
                 {% if anon %}
-                <p>{% trans %}Sign in to PyChess to continue.{% endtrans %}</p>
+                <p>{% trans %}Sign in to Banzai Chess to continue.{% endtrans %}</p>
                 <div class="account-action__actions">
                     {% for provider in providers %}
                     <a class="account-action__button account-action__button--secondary"
@@ -36,7 +36,7 @@
                 </form>
                 {% else %}
                 <p>{% trans %}This sign-in request has expired. Start a new sign-in from the requesting site.{% endtrans %}</p>
-                <a href="/">{% trans %}Return to PyChess{% endtrans %}</a>
+                <a href="/">{% trans %}Return to Banzai Chess{% endtrans %}</a>
                 {% endif %}
             </section>
         </div>
