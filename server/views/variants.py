@@ -36,7 +36,8 @@ async def variants(request: web.Request) -> ViewContext:
     user, context = await get_user_context(request, include_catalogued_variants=True)
 
     app_state = get_app_state(request.app)
-    variant = request.match_info.get("variant")
+    # The page without a variant opens on Banzai
+    variant = request.match_info.get("variant") or "banzai"
     catalogued_doc = None
     if (
         variant is not None

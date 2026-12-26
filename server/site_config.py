@@ -16,6 +16,7 @@ DISABLED_PATHS = (
     "/videos",
     "/team",
     "/variants/community",
+    "/variants/terminology",
     "/forum",
     "/blogs",
     "/paste",

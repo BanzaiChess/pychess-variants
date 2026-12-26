@@ -1741,7 +1741,7 @@ export class LobbyController {
                 this.autoPairingActions = patch(
                     this.autoPairingActions,
                     h('div.auto-pairing-actions', [
-                        h('span.standingby', _('Standing by for auto pairing...')),
+                        h('span.standingby', 'Auto match…'),
                         h('button.cancel', { on: { click: () => this.autoPairingCancel() } }, [
                             h('div.icon.icon-ban', _('CANCEL')),
                         ]),
@@ -2037,7 +2037,7 @@ export class LobbyController {
     private onMsgAutoPairingCounter(msg: MsgCounter) {
         // console.log("APcnt=", msg.cnt);
         const gameCount = document.getElementById('ap_cnt') as HTMLElement;
-        patch(gameCount, h('counter#ap_cnt', ngettext('%1 auto pairing', '%1 auto pairings', msg.cnt)));
+        patch(gameCount, h('counter#ap_cnt', `${msg.cnt} auto match`));
     }
 
     private onMsgStreams(msg: MsgStreams) {
@@ -2253,7 +2253,7 @@ export function lobbyView(model: PyChessModel): VNode[] {
                         type: 'button',
                     },
                 },
-                _('Auto pairing'),
+                'Auto match',
             ),
         );
     }
