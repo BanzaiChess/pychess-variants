@@ -12,6 +12,7 @@ from typing_defs import ViewContext
 from variants import VARIANT_ICONS, VARIANTS
 
 from lang import get_locale_ext
+from site_text import site_doc
 from views import add_catalogued_client_docs_context, get_user_context
 
 
@@ -92,6 +93,9 @@ async def variants(request: web.Request) -> ViewContext:
         item = "docs/terminology%s.html" % locale
     else:
         item = "docs/" + ("terminology" if variant is None else variant) + "%s.html" % locale
+    # the rules written for this site have their own list of languages
+    if variant is not None and variant.removesuffix("960") in ("banzai", "zerogravity"):
+        item = site_doc(variant, context)
     item_path = os.path.abspath(os.path.join("templates", item))
 
     # if there is no translated use the untranslated one

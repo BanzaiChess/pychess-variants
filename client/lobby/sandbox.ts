@@ -1,3 +1,4 @@
+import { t } from '../siteText';
 // A free board on the home page to try the push rules: no clock, no opponent, no engine analysis.
 import { h, VNode } from 'snabbdom';
 import ffishModule from 'ffish-es6';
@@ -133,10 +134,10 @@ class Sandbox {
     private status(): string {
         const white = this.board.turn();
         if (this.legalMoves().length === 0) {
-            if (!this.board.isCheck()) return 'Stalemate';
-            return `Checkmate: ${white ? 'Black' : 'White'} wins`;
+            if (!this.board.isCheck()) return t('Stalemate');
+            return t(white ? 'Checkmate: Black wins' : 'Checkmate: White wins');
         }
-        return `${white ? 'White' : 'Black'} to move`;
+        return t(white ? 'White to move' : 'Black to move');
     }
 
     private renderPanel() {
@@ -151,7 +152,7 @@ class Sandbox {
             );
         }
         const promotion = this.choices.map(uci =>
-            h('button', { on: { click: () => this.play(uci) } }, PIECE_NAMES[uci.slice(4)] ?? uci),
+            h('button', { on: { click: () => this.play(uci) } }, t(PIECE_NAMES[uci.slice(4)] ?? uci)),
         );
 
         this.panel = patch(
@@ -172,7 +173,7 @@ class Sandbox {
                     ),
                 ),
                 h('p.sandbox-status', this.status()),
-                this.choices.length > 0 ? h('div.sandbox-row', [h('span', 'Promote to:'), ...promotion]) : h('div'),
+                this.choices.length > 0 ? h('div.sandbox-row', [h('span', t('Promote to:')), ...promotion]) : h('div'),
                 h(
                     'ol.sandbox-moves',
                     {
@@ -186,8 +187,8 @@ class Sandbox {
                     rows,
                 ),
                 h('div.sandbox-row', [
-                    h('button', { on: { click: () => this.back() } }, 'Take back'),
-                    h('button', { on: { click: () => this.restart() } }, 'Restart'),
+                    h('button', { on: { click: () => this.back() } }, t('Take back')),
+                    h('button', { on: { click: () => this.restart() } }, t('Restart')),
                 ]),
             ]),
         );
@@ -214,7 +215,7 @@ export function sandboxPanel(): VNode {
             h(`selection#mainboard.${variant.boardFamily}.${variant.pieceFamily}.${variant.ui.boardMark}`, [
                 h(`div.cg-wrap.${variant.board.cg}`),
             ]),
-            h('div.sandbox-panel', 'Loading…'),
+            h('div.sandbox-panel', t('Loading…')),
         ],
     );
 }

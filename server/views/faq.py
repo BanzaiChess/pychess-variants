@@ -4,7 +4,7 @@ import aiohttp_jinja2
 from aiohttp import web
 from typing_defs import ViewContext
 
-from lang import get_locale_ext
+from site_text import site_doc
 from views import get_user_context
 
 
@@ -13,7 +13,7 @@ async def faq(request: web.Request) -> ViewContext:
     _user, context = await get_user_context(request)
 
     # try translated faq file first
-    item = "docs/faq%s.html" % get_locale_ext(context)
+    item = site_doc("faq", context)
     item_path = os.path.abspath(os.path.join("templates", item))
 
     # if there is no translated use the untranslated one

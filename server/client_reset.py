@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from aiohttp import web
 
+from site_text import request_language, translate_page
+
 _COMMON_HEADERS = {
     "Cache-Control": "no-store, no-cache, must-revalidate",
     "Pragma": "no-cache",
@@ -83,18 +85,18 @@ _CONFIRMATION_PAGE = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reset PyChess browser data</title>
+  <title>Reset Banzai Chess browser data</title>
   <style>{_PAGE_STYLE}</style>
 </head>
 <body>
   <main>
-    <h1>Reset PyChess browser data</h1>
+    <h1>Reset Banzai Chess browser data</h1>
     <p>
-      Use this when PyChess does not load correctly after an update, or when the
+      Use this when Banzai Chess does not load correctly after an update, or when the
       page remains blank or black.
     </p>
     <div class="notice">
-      This clears cached PyChess files and browser storage for this site. Your
+      This clears cached Banzai Chess files and browser storage for this site. Your
       login cookie is not cleared, so you should stay signed in.
     </div>
     <p>
@@ -103,7 +105,7 @@ _CONFIRMATION_PAGE = f"""<!doctype html>
     </p>
     <form method="post" action="/client-reset">
       <div class="actions">
-        <button type="submit">Reset PyChess</button>
+        <button type="submit">Reset Banzai Chess</button>
         <a class="button secondary" href="/">Cancel</a>
       </div>
     </form>
@@ -146,11 +148,11 @@ def _html_response(text: str) -> web.Response:
     )
 
 
-async def client_reset_page(_request: web.Request) -> web.Response:
-    return _html_response(_CONFIRMATION_PAGE)
+async def client_reset_page(request: web.Request) -> web.Response:
+    return _html_response(translate_page(_CONFIRMATION_PAGE, await request_language(request)))
 
 
-async def client_reset(_request: web.Request) -> web.Response:
-    response = _html_response(_COMPLETE_PAGE)
+async def client_reset(request: web.Request) -> web.Response:
+    response = _html_response(translate_page(_COMPLETE_PAGE, await request_language(request)))
     response.headers["Clear-Site-Data"] = '"cache", "storage"'
     return response

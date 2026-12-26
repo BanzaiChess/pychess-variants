@@ -1,3 +1,4 @@
+import { t } from './siteText';
 import { CHUSHOGI_START } from './chushogi';
 import { h, InsertHook, VNode } from 'snabbdom';
 
@@ -1070,7 +1071,7 @@ export const VARIANTS: Record<string, Variant> = {
         name: 'banzai',
         displayName: 'Banzai',
         keepCase: true, // proper name: not shown in capitals
-        tooltip: _('A piece can push a friendly piece one square further.'),
+        tooltip: t('A piece can push a friendly piece one square further.'),
         startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
         icon: '\ue9f0',
         chess960: true,
@@ -1084,7 +1085,7 @@ export const VARIANTS: Record<string, Variant> = {
         name: 'zerogravity',
         displayName: 'Zero Gravity',
         keepCase: true,
-        tooltip: _('A piece can push a whole chain of friendly pieces one square further.'),
+        tooltip: t('A piece can push a whole chain of friendly pieces one square further.'),
         startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
         icon: '\ue9f1',
         chess960: true,

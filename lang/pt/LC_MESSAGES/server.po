@@ -2548,3 +2548,18 @@ msgstr ""
 #: ../templates/catalogued/rule_summary.html:31
 msgid "Other technical options"
 msgstr ""
+
+msgid "Sign in with Banzai Chess"
+msgstr "Entrar com Banzai Chess"
+
+msgid "The site %(domain)s is requesting your Banzai Chess account ID and public username."
+msgstr "O site %(domain)s solicita o ID e o nome de usuário público da sua conta Banzai Chess."
+
+msgid "Sign in to Banzai Chess to continue."
+msgstr "Entre no Banzai Chess para continuar."
+
+msgid "Return to Banzai Chess"
+msgstr "Voltar ao Banzai Chess"
+
+msgid "Banzai Chess can be used with a screen reader and with the keyboard alone. You can play on the board with the arrow keys, or type your moves. This guide describes what works today."
+msgstr "O Banzai Chess pode ser usado com um leitor de tela e apenas com o teclado. Pode jogar no tabuleiro com as setas ou digitar os lances. Este guia descreve o que funciona hoje."

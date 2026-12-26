@@ -1,42 +1,44 @@
-# Informativa sulla privacy
+# Privacy policy
 
-_Ultimo aggiornamento: 25 dicembre 2026_
+_Last updated: 25 December 2026_
 
-## Titolare del trattamento
-[NOME E COGNOME O ASSOCIAZIONE], gestore di Banzai Chess. Contatto: banzaichess.info@gmail.com
+_This is a translation. If it differs from the Italian version, the Italian version prevails._
 
-## Quali dati trattiamo
-- **Account:** nome utente, servizio di accesso usato (lichess, lishogi, Discord o Google), identificativo fornito da quel servizio, eventuale titolo, preferenze. Non chiediamo l’email né una password.
-- **Attività:** partite, mosse, punteggi, tornei, profilo, chat, messaggi privati, segnalazioni e provvedimenti di moderazione.
-- **Dati tecnici:** indirizzo IP, informazioni sul browser, orari delle richieste, registri del server e di sicurezza.
-- **Notifiche:** se le attivi, i dati necessari a inviarle al tuo dispositivo.
+## Data controller
+[NOME E COGNOME O ASSOCIAZIONE], operator of Banzai Chess. Contact: banzaichess.info@gmail.com
 
-## Perché e su quale base
-- Per fornire il servizio che richiedi (accesso, partite, punteggi, chat).
-- Per legittimo interesse: sicurezza, prevenzione di abusi e imbrogli, correzione dei guasti, conservazione dell’archivio delle partite.
-- Per obblighi di legge.
-- Con il tuo consenso per eventuali trattamenti facoltativi.
+## What data we process
+- **Account:** username, login service used (lichess or Google), identifier provided by that service, title if any, preferences. We do not ask for your email or a password.
+- **Activity:** games, moves, ratings, tournaments, profile, chat, private messages, reports and moderation measures.
+- **Technical data:** IP address, browser information, request times, server and security logs.
+- **Notifications:** if you enable them, the data needed to send them to your device.
 
-## Cosa è pubblico
-Nome utente, profilo, partite, punteggi, tornei e chat pubbliche. I messaggi privati non sono cifrati da un capo all’altro e i moderatori possono leggerli se necessario per abusi, sicurezza o obblighi di legge.
+## Why and on what basis
+- To provide the service you ask for (login, games, ratings, chat).
+- Legitimate interest: security, prevention of abuse and cheating, fixing faults, keeping the game archive.
+- Legal obligations.
+- Your consent for any optional processing.
 
-## Cookie e memoria del browser
-Usiamo un cookie di sessione cifrato, un cookie contro gli abusi basato su caratteristiche del browser (`pcfp`), cookie e memoria locale per le preferenze. Non usiamo cookie pubblicitari.
+## What is public
+Username, profile, games, ratings, tournaments and public chats. Private messages are not end-to-end encrypted, and moderators may read them when necessary because of abuse, security or legal obligations.
 
-## Destinatari
-Il sito è ospitato su server gestiti direttamente, in [PAESE]. I servizi di accesso trattano i dati secondo le proprie informative. Alcune pagine caricano file da cdn.jsdelivr.net, che riceve il tuo indirizzo IP. Alcuni di questi fornitori possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR. Non vendiamo dati.
+## Cookies and browser storage
+We use an encrypted session cookie, an anti-abuse cookie based on browser characteristics (`pcfp`), and cookies and local storage for preferences. We do not use advertising cookies.
 
-## Conservazione
-- Account: finché resta attivo o finché ne chiedi la cancellazione.
-- Partite e attività pubbliche: a tempo indeterminato; dopo la cancellazione possono restare in forma anonima.
-- Registri tecnici: [NUMERO] giorni.
-- Messaggi privati e dati di moderazione: finché necessari alle finalità indicate.
+## Recipients
+The site is hosted on servers we manage directly, in [PAESE]. Login services process data under their own policies. Some pages load files from cdn.jsdelivr.net, which receives your IP address. Some of these providers may process data outside the European Economic Area, with the safeguards required by the GDPR. We do not sell data.
 
-## I tuoi diritti
-Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento. Puoi [esportare i tuoi dati](/account/personal-data), [chiudere l’account](/account/close) o scriverci. Puoi presentare reclamo al [Garante per la protezione dei dati personali](https://www.garanteprivacy.it).
+## Retention
+- Account: as long as it stays active or until you ask for its deletion.
+- Games and public activity: indefinitely; after deletion they may remain in anonymous form.
+- Technical logs: [NUMERO] days.
+- Private messages and moderation data: as long as needed for the purposes above.
 
-## Minori
-Dove il trattamento si basa sul consenso, chi ha meno di 14 anni ha bisogno dell’autorizzazione di un genitore o di chi ne fa le veci.
+## Your rights
+You may request access, rectification, erasure, restriction and portability, and object to processing. You can [export your data](/account/personal-data), [close your account](/account/close) or write to us. You may lodge a complaint with the [Italian Data Protection Authority](https://www.garanteprivacy.it).
 
-## Donazioni, pubblicità e statistiche
-Al momento non sono previste. Se le introdurremo, aggiorneremo prima questa pagina e chiederemo il consenso dove necessario.
+## Minors
+Where processing is based on consent, people under 14 need the permission of a parent or guardian.
+
+## Donations, advertising and statistics
+None are planned at present. If we introduce them, we will update this page first and ask for consent where necessary.

@@ -1,7 +1,7 @@
-# Contatti
+# Contact
 
-Scrivi a **banzaichess.info@gmail.com** per assistenza, domande, richieste sui tuoi dati, ricorsi contro la moderazione e problemi di sicurezza. Indica il tuo nome utente. Non inviare mai password o codici.
+Write to **banzaichess.info@gmail.com** for help, questions, requests about your data, moderation appeals and security problems. Include your username. Never send passwords or codes.
 
-- Per segnalare un giocatore usa il [modulo di segnalazione](/report).
-- Bug e proposte: [GitHub](https://github.com/BanzaiChess/pychess-variants/issues) (pagina pubblica: non inserire dati personali).
-- Non pubblicare i dettagli di una vulnerabilità: inviali solo per email.
+- To report a player use the [report form](/report).
+- Bugs and suggestions: [GitHub](https://github.com/BanzaiChess/pychess-variants/issues) (a public page: do not post personal data).
+- Do not publish the details of a vulnerability: send them by email only.

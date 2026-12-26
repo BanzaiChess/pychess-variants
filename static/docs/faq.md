@@ -1,30 +1,30 @@
-# Domande frequenti
+# Frequently asked questions
 
-## Il sito
+## The site
 
-### Che cos’è Banzai Chess?
-Un sito per giocare a Banzai e Zero Gravity, due varianti degli scacchi in cui i pezzi possono essere spinti. Si gioca contro altre persone o contro il computer e si possono analizzare le partite.
+### What is Banzai Chess?
+A site to play Banzai and Zero Gravity, two chess variants in which pieces can be pushed. You can play against other people or the computer, and analyse your games.
 
-### Su quale software si basa?
-Su [PyChess](https://github.com/pychess/pychess-variants) e [Fairy-Stockfish](https://github.com/fairy-stockfish/Fairy-Stockfish), progetti open source. Banzai Chess è un sito indipendente, non gestito da PyChess. Il codice modificato è qui: [sito](https://github.com/BanzaiChess/pychess-variants), [motore](https://github.com/BanzaiChess/Fairy-Stockfish).
+### What software is it based on?
+On [PyChess](https://github.com/pychess/pychess-variants) and [Fairy-Stockfish](https://github.com/fairy-stockfish/Fairy-Stockfish), both open source projects. Banzai Chess is an independent site, not run by PyChess. The modified code is here: [site](https://github.com/BanzaiChess/pychess-variants), [engine](https://github.com/BanzaiChess/Fairy-Stockfish).
 
-## Le varianti
+## The variants
 
-### Dove trovo le regole?
-Nelle pagine [Banzai](/variants/banzai) e [Zero Gravity](/variants/zerogravity).
+### Where can I find the rules?
+On the [Banzai](/variants/banzai) and [Zero Gravity](/variants/zerogravity) pages.
 
-### In cosa si differenziano?
-In Zero Gravity la spinta muove a catena più pezzi dello stesso colore, rimbalzi compresi.
+### How do they differ?
+In Zero Gravity a push moves a chain of several pieces of the same colour, bounces included.
 
 ## Account
 
-### Come mi registro?
-Si accede con un account esterno (lichess, lishogi, Discord o Google, se attivati). Non c’è una password di Banzai Chess.
+### How do I sign up?
+You log in with an external account (lichess or Google, if enabled). There is no Banzai Chess password.
 
-### Come chiudo o cancello l’account?
-Puoi chiuderlo da [questa pagina](/account/close). La cancellazione definitiva va richiesta scrivendo a banzaichess.info@gmail.com.
+### How do I close or delete my account?
+You can close it from [this page](/account/close). To have it permanently deleted, write to banzaichess.info@gmail.com.
 
-## Gioco corretto
+## Fair play
 
-### Posso usare un motore durante una partita?
-No, salvo dove il sito lo consente espressamente, per esempio nell’analisi a partita finita.
+### May I use an engine during a game?
+No, except where the site explicitly allows it, for example when analysing a finished game.

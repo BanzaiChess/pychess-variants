@@ -1,3 +1,4 @@
+import { t } from './siteText';
 import { WebsocketHeartbeatJs } from './socket/socket';
 
 import { h, VNode } from 'snabbdom';
@@ -2202,7 +2203,7 @@ export function lobbyView(model: PyChessModel): VNode[] {
         h(
             'button.site-tab',
             { attrs: { role: 'tab', 'aria-selected': false, 'aria-controls': 'panel-0', id: 'tab-0', type: 'button' } },
-            'Try it',
+            t('Try it'),
         ),
     );
     tabs.push(
@@ -2405,7 +2406,7 @@ export function lobbyView(model: PyChessModel): VNode[] {
                             target: '_blank',
                         },
                     },
-                    'Source code',
+                    t('Source code'),
                 ),
                 h('div.internalLinks', [
                     h('a.reflist', { attrs: { href: '/faq' } }, _('FAQ')),

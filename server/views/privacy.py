@@ -4,6 +4,7 @@ import aiohttp_jinja2
 from aiohttp import web
 from typing_defs import ViewContext
 
+from site_text import site_doc
 from views import get_user_context
 
 
@@ -11,7 +12,7 @@ from views import get_user_context
 async def privacy(request: web.Request) -> ViewContext:
     _user, context = await get_user_context(request)
 
-    item = "docs/privacy.html"
+    item = site_doc("privacy", context)
     item_path = os.path.abspath(os.path.join("templates", item))
     if not os.path.exists(item_path):
         raise web.HTTPNotFound()

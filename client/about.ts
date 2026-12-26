@@ -1,9 +1,17 @@
 import { h, VNode } from 'snabbdom';
 
 import { PyChessModel } from './types';
+import { t } from './siteText';
 
 function link(href: string, text: string): VNode {
     return h('a', { attrs: { href } }, text);
+}
+
+// A translated sentence with links: each {…} is replaced by the next link, whose text is inside the braces
+function sentence(english: string, ...hrefs: string[]): (VNode | string)[] {
+    return t(english)
+        .split(/[{}]/)
+        .map((part, i) => (i % 2 ? link(hrefs[(i - 1) / 2], part) : part));
 }
 
 export function aboutView(model: PyChessModel): VNode[] {
@@ -11,60 +19,43 @@ export function aboutView(model: PyChessModel): VNode[] {
         h('div.about', [
             h('img.center', { attrs: { src: `${model.assetURL}/favicon/favicon-96x96.png`, alt: '' } }),
             h('h1', { attrs: { align: 'center' } }, 'Banzai Chess'),
-            h('p', 'Banzai Chess è un sito gratuito per giocare a varianti degli scacchi in cui i pezzi si possono spingere.'),
+            h('p', t('Banzai Chess is a free site to play chess variants in which pieces can be pushed.')),
 
-            h('h2', 'Le varianti'),
-            h('p', [
-                link('/variants/banzai', 'Banzai'),
-                ': un pezzo può spingere un pezzo del proprio colore, spostandolo di una casa.',
-            ]),
-            h('p', [
-                link('/variants/zerogravity', 'Zero Gravity'),
-                ': la spinta muove a catena anche più pezzi dello stesso colore.',
-            ]),
-            h('p', [
-                'Si possono giocare anche gli ',
-                link('/variants/chess', 'scacchi classici'),
-                '. Tutte e tre le varianti sono disponibili anche con posizione iniziale Chess960.',
-            ]),
-            h('p', [
-                'Puoi giocare contro altre persone o contro il computer. Per provare le spinte senza creare una partita, apri la scheda “Try it” nella ',
-                link('/', 'home'),
-                '.',
-            ]),
+            h('h2', t('The variants')),
+            h('p', sentence('{Banzai}: a piece can push a piece of its own colour, moving it one square.', '/variants/banzai')),
+            h('p', sentence('{Zero Gravity}: the push also moves a chain of several pieces of the same colour.', '/variants/zerogravity')),
+            h('p', sentence('You can also play {classic chess}. All three variants are also available with a Chess960 starting position.', '/variants/chess')),
+            h('p', sentence('You can play against other people or the computer. To try the pushes without creating a game, open the “Try it” tab on the {home page}.', '/')),
 
-            h('h2', 'Software e crediti'),
-            h('p', [
-                'Banzai Chess si basa su ',
-                link('https://github.com/pychess/pychess-variants', 'PyChess'),
-                ', creato da gbtami e dagli altri collaboratori del progetto. È un sito indipendente, non gestito da PyChess.',
-            ]),
-            h('p', [
-                'Regole e computer usano una versione modificata di ',
-                link('https://github.com/fairy-stockfish/Fairy-Stockfish', 'Fairy-Stockfish'),
-                '. Il collegamento con il computer è affidato a ',
-                link('https://github.com/gbtami/fairyfishnet', 'fairyfishnet'),
-                ' e la scacchiera a ',
-                link('https://github.com/gbtami/chessgroundx', 'chessgroundx'),
-                '.',
-            ]),
-            h('p', [
-                'Il codice è disponibile: ',
-                link('https://github.com/BanzaiChess/pychess-variants/tree/Banzai-Rules', 'sito'),
-                ' (licenza AGPL-3.0) e ',
-                link('https://github.com/BanzaiChess/Fairy-Stockfish/tree/zero-gravity', 'motore'),
-                ' (licenza GPL-3.0).',
-            ]),
+            h('h2', t('Software and credits')),
+            h('p', sentence('Banzai Chess is based on {PyChess}, created by gbtami and the other contributors to the project. It is an independent site, not run by PyChess.', 'https://github.com/pychess/pychess-variants')),
+            h(
+                'p',
+                sentence(
+                    'Rules and computer use a modified version of {Fairy-Stockfish}. The connection to the computer is handled by {fairyfishnet} and the board by {chessgroundx}.',
+                    'https://github.com/fairy-stockfish/Fairy-Stockfish',
+                    'https://github.com/gbtami/fairyfishnet',
+                    'https://github.com/gbtami/chessgroundx',
+                ),
+            ),
+            h(
+                'p',
+                sentence(
+                    'The code is available: {site} (AGPL-3.0 licence) and {engine} (GPL-3.0 licence).',
+                    'https://github.com/BanzaiChess/pychess-variants/tree/Banzai-Rules',
+                    'https://github.com/BanzaiChess/Fairy-Stockfish/tree/zero-gravity',
+                ),
+            ),
 
-            h('h2', 'Informazioni'),
+            h('h2', t('Information')),
             h('p', [
-                link('/faq', 'Domande frequenti'),
+                link('/faq', t('Frequently asked questions')),
                 ' · ',
-                link('/contact', 'Contatti'),
+                link('/contact', t('Contact')),
                 ' · ',
-                link('/privacy', 'Privacy'),
+                link('/privacy', t('Privacy')),
                 ' · ',
-                link('/terms', 'Termini di servizio'),
+                link('/terms', t('Terms of service')),
             ]),
         ]),
     ];

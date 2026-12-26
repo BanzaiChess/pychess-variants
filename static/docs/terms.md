@@ -1,35 +1,37 @@
-# Termini di servizio
+# Terms of service
 
-_Ultimo aggiornamento: 25 dicembre 2026_
+_Last updated: 25 December 2026_
 
-Usando Banzai Chess, gestito da [NOME E COGNOME O ASSOCIAZIONE], accetti queste regole.
+_This is a translation. If it differs from the Italian version, the Italian version prevails._
 
-## Il servizio
-Gioco online di varianti degli scacchi, gratuito. Può cambiare, essere sospeso o chiudere.
+By using Banzai Chess, run by [NOME E COGNOME O ASSOCIAZIONE], you accept these rules.
+
+## The service
+Free online play of chess variants. It may change, be suspended or close down.
 
 ## Account
-Sei responsabile di ciò che avviene con il tuo account. Non impersonare altri e non usare account altrui.
+You are responsible for what happens with your account. Do not impersonate others or use other people’s accounts.
 
-## Gioco corretto
-Niente motori o aiuti esterni dove non sono consentiti, niente partite perse apposta, manipolazione dei punteggi o account multipli per imbrogliare.
+## Fair play
+No engines or outside help where they are not allowed, no deliberately lost games, rating manipulation or multiple accounts used to cheat.
 
-## Comportamento
-Sono vietati molestie, minacce, odio, spam, contenuti sessuali o illegali, violazioni dei diritti altrui e diffusione di dati personali.
+## Behaviour
+Harassment, threats, hate, spam, sexual or illegal content, violations of other people’s rights and sharing personal data are forbidden.
 
-## Sicurezza
-Non attaccare o sovraccaricare il sito, non raccogliere dati in modo automatico senza permesso, non sfruttare vulnerabilità.
+## Security
+Do not attack or overload the site, do not collect data automatically without permission, do not exploit vulnerabilities.
 
-## Moderazione
-Possiamo rimuovere contenuti e limitare, sospendere o chiudere account. Puoi contestare una decisione scrivendo a banzaichess.info@gmail.com.
+## Moderation
+We may remove content and restrict, suspend or close accounts. You can appeal against a decision by writing to banzaichess.info@gmail.com.
 
-## Partite e privacy
-Le partite sono pubbliche e possono restare in archivio. Vedi l’[informativa sulla privacy](/privacy).
+## Games and privacy
+Games are public and may remain in the archive. See the [privacy policy](/privacy).
 
-## Codice sorgente
-Il sito deriva da PyChess ed è distribuito con licenza AGPL-3.0. [Codice sorgente](https://github.com/BanzaiChess/pychess-variants).
+## Source code
+The site derives from PyChess and is distributed under the AGPL-3.0 licence. [Source code](https://github.com/BanzaiChess/pychess-variants).
 
-## Responsabilità
-Il servizio è offerto così com’è, senza garanzia di continuità o di conservazione dei dati. Restano ferme le responsabilità che la legge non permette di escludere.
+## Liability
+The service is provided as is, with no guarantee of continuity or of data preservation. Liability that the law does not allow to be excluded remains unaffected.
 
-## Modifiche e legge applicabile
-Le modifiche importanti saranno segnalate sul sito. Si applica la legge italiana, fatti salvi i diritti inderogabili degli utenti. Contatto: banzaichess.info@gmail.com
+## Changes and applicable law
+Important changes will be announced on the site. Italian law applies, without prejudice to users’ mandatory rights. Contact: banzaichess.info@gmail.com

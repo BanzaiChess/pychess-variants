@@ -19,7 +19,7 @@ In Zero Gravity la spinta muove a catena più pezzi dello stesso colore, rimbalz
 ## Account
 
 ### Come mi registro?
-Si accede con un account esterno (lichess, lishogi, Discord o Google, se attivati). Non c’è una password di Banzai Chess.
+Si accede con un account esterno (lichess o Google, se attivati). Non c’è una password di Banzai Chess.
 
 ### Come chiudo o cancello l’account?
 Puoi chiuderlo da [questa pagina](/account/close). La cancellazione definitiva va richiesta scrivendo a banzaichess.info@gmail.com.

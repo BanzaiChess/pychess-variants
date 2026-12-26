@@ -21,6 +21,7 @@ from users import NotInDbUsers
 from lang import LOCALE
 
 from site_config import is_disabled_path
+from site_text import request_language, translate_page
 
 log = logging.getLogger(__name__)
 Handler = Callable[[web.Request], Awaitable[web.StreamResponse]]
@@ -97,8 +98,9 @@ async def handle_404(request: web.Request, handler: Handler) -> web.StreamRespon
             if path.startswith("/api/") or (path.startswith("/@/") and path.endswith("/mini")):
                 return web.json_response({"error": "Not found"}, status=404)
             # Avoid rendering the whole site for nonexistent pages and scanner traffic.
+            language = await request_language(request)
             return web.Response(
-                text=(
+                text=translate_page(
                     '<!doctype html><html lang="en"><head>'
                     '<meta charset="utf-8"><meta name="viewport" '
                     'content="width=device-width,initial-scale=1">'
@@ -107,7 +109,8 @@ async def handle_404(request: web.Request, handler: Handler) -> web.StreamRespon
                     "margin:12vh auto;padding:0 1.5rem;color:#333}"
                     "h1{font-size:4rem;margin:0}a{color:#1769aa}</style>"
                     "</head><body><main><h1>404</h1><p>Page not found.</p>"
-                    '<p><a href="/">Return to Banzai Chess</a></p></main></body></html>'
+                    '<p><a href="/">Return to Banzai Chess</a></p></main></body></html>',
+                    language,
                 ),
                 status=404,
                 content_type="text/html",
