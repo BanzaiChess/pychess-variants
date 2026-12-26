@@ -381,7 +381,7 @@ msgstr ""
 
 #: ../server/team.py:79 ../templates/team-show.html:105
 msgid "Settings"
-msgstr ""
+msgstr "Configurações"
 
 #: ../server/team.py:79
 msgid "Change settings and descriptions"
@@ -851,7 +851,7 @@ msgstr ""
 #: ../templates/ublog_community.html:8 ../templates/ublog_index.html:8
 #: ../templates/ublog_post.html:8
 msgid "Community"
-msgstr ""
+msgstr "Comunidade"
 
 #: ../templates/blogs.html:17
 msgid "PyChess Blogs"
@@ -1166,7 +1166,7 @@ msgstr ""
 #: ../templates/team-declined-requests.html:12 ../templates/variants.html:32
 #: ../templates/variants.html:56
 msgid "Search"
-msgstr ""
+msgstr "Pesquisar"
 
 #: ../templates/game_search.html:174
 msgid "Clear"
@@ -1214,7 +1214,7 @@ msgstr "Observar partidas"
 
 #: ../templates/profile.html:52 ../templates/template.html:38
 msgid "Watch"
-msgstr ""
+msgstr "Assistir"
 
 #: ../templates/profile.html:68
 msgid "Challenge to a game"
@@ -2051,11 +2051,11 @@ msgstr ""
 #: ../templates/template.html:14 ../templates/variants.html:111
 #: ../templates/variants.html:195
 msgid "Play"
-msgstr ""
+msgstr "Jogar"
 
 #: ../templates/template.html:16
 msgid "Create a game"
-msgstr ""
+msgstr "Criar uma partida"
 
 #: ../templates/template.html:19
 msgid "Simultaneous exhibitions"
@@ -2067,7 +2067,7 @@ msgstr ""
 
 #: ../templates/template.html:30
 msgid "Learn"
-msgstr ""
+msgstr "Aprender"
 
 #: ../templates/template.html:33
 msgid "Authors"
@@ -2091,7 +2091,7 @@ msgstr ""
 
 #: ../templates/template.html:50
 msgid "Friends"
-msgstr ""
+msgstr "Amigos"
 
 #: ../templates/template.html:54
 msgid "Forum"
@@ -2107,7 +2107,7 @@ msgstr ""
 
 #: ../templates/template.html:60
 msgid "Tools"
-msgstr ""
+msgstr "Ferramentas"
 
 #: ../templates/template.html:62
 msgid "Editor"
@@ -2123,7 +2123,7 @@ msgstr ""
 
 #: ../templates/template.html:90
 msgid "Login"
-msgstr ""
+msgstr "Entrar"
 
 #: ../templates/tournaments.html:8
 msgid "Tournament calendar"
@@ -2563,3 +2563,24 @@ msgstr "Voltar ao Banzai Chess"
 
 msgid "Banzai Chess can be used with a screen reader and with the keyboard alone. You can play on the board with the arrow keys, or type your moves. This guide describes what works today."
 msgstr "O Banzai Chess pode ser usado com um leitor de tela e apenas com o teclado. Pode jogar no tabuleiro com as setas ou digitar os lances. Este guia descreve o que funciona hoje."
+
+msgid "Accessibility guide"
+msgstr "Guia de acessibilidade"
+
+msgid "Administration"
+msgstr "Administração"
+
+msgid "Challenges"
+msgstr "Desafios"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Notifications"
+msgstr "Notificações"
+
+msgid "Rules & Variants"
+msgstr "Regras e variantes"
+
+msgid "Skip to main content"
+msgstr "Ir para o conteúdo principal"

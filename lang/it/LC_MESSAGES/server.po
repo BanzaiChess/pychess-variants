@@ -381,7 +381,7 @@ msgstr ""
 
 #: ../server/team.py:79 ../templates/team-show.html:105
 msgid "Settings"
-msgstr ""
+msgstr "Impostazioni"
 
 #: ../server/team.py:79
 msgid "Change settings and descriptions"
@@ -1166,7 +1166,7 @@ msgstr ""
 #: ../templates/team-declined-requests.html:12 ../templates/variants.html:32
 #: ../templates/variants.html:56
 msgid "Search"
-msgstr ""
+msgstr "Cerca"
 
 #: ../templates/game_search.html:174
 msgid "Clear"
@@ -2067,7 +2067,7 @@ msgstr "Puzzles"
 
 #: ../templates/template.html:30
 msgid "Learn"
-msgstr ""
+msgstr "Impara"
 
 #: ../templates/template.html:33
 msgid "Authors"
@@ -2091,7 +2091,7 @@ msgstr "Libreria video"
 
 #: ../templates/template.html:50
 msgid "Friends"
-msgstr ""
+msgstr "Amici"
 
 #: ../templates/template.html:54
 msgid "Forum"
@@ -2123,7 +2123,7 @@ msgstr ""
 
 #: ../templates/template.html:90
 msgid "Login"
-msgstr ""
+msgstr "Accedi"
 
 #: ../templates/tournaments.html:8
 msgid "Tournament calendar"
@@ -2563,3 +2563,24 @@ msgstr "Torna a Banzai Chess"
 
 msgid "Banzai Chess can be used with a screen reader and with the keyboard alone. You can play on the board with the arrow keys, or type your moves. This guide describes what works today."
 msgstr "Banzai Chess si può usare con uno screen reader e con la sola tastiera. Puoi giocare sulla scacchiera con i tasti freccia o digitare le mosse. Questa guida descrive ciò che funziona oggi."
+
+msgid "Accessibility guide"
+msgstr "Guida all’accessibilità"
+
+msgid "Administration"
+msgstr "Amministrazione"
+
+msgid "Challenges"
+msgstr "Sfide"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Notifications"
+msgstr "Notifiche"
+
+msgid "Rules & Variants"
+msgstr "Regole e varianti"
+
+msgid "Skip to main content"
+msgstr "Vai al contenuto principale"

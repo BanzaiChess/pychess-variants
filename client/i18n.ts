@@ -1,6 +1,7 @@
 import { h, VNode } from 'snabbdom';
 
 import gettext from 'gettext.js';
+import { t } from './siteText';
 
 import { StringSettings } from './settings';
 import { radioList } from './view';
@@ -17,11 +18,19 @@ if (catalogue) {
         console.error('Could not load translations', error);
     }
 }
+// PyChess lacks some translations: use the Banzai Chess ones only when the catalogue has none
+function fallback(msgid: string, ...vars: any[]): string | undefined {
+    if (catalogue?.[msgid]) return undefined;
+    const text = t(msgid);
+    return text === msgid ? undefined : text.replace(/%(\d)/g, (match, i) => String(vars[i - 1] ?? match));
+}
 export function _(msgid: string, ...vars: any): string {
-    return i18n.gettext(msgid, vars);
+    return fallback(msgid, ...vars) ?? i18n.gettext(msgid, vars);
 }
 export function ngettext(msgid: string, plural: string, n: number) {
-    return i18n.ngettext(msgid, plural, n, n);
+    // the plural entry is stored under the singular msgid
+    const form = catalogue?.[msgid] ? undefined : fallback(n === 1 ? msgid : plural, n);
+    return form ?? i18n.ngettext(msgid, plural, n, n);
 }
 export function pgettext(msgctxt: string, msgid: string, ...vars: any) {
     return i18n.pgettext(msgctxt, msgid, vars);
