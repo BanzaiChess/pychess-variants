@@ -59,6 +59,17 @@ export class PromotionInput extends ExtraInput {
             return;
         }
 
+        // Banzai / Zero Gravity 960: the "s" suffix means "push", not a promotion.
+        // Leave the choice between castling and push to the game controller.
+        if (
+            ['banzai', 'zerogravity'].includes(this.ctrl.variant.name) &&
+            piece.role === 'k-piece' &&
+            this.ctrl.legalMoves().some(move => matchesMove(move, orig, dest) && move.endsWith('s'))
+        ) {
+            this.next('');
+            return;
+        }
+
         const choices = this.promotionChoices(piece, orig, dest);
         if (queued?.suffix !== undefined) {
             const role = (Object.keys(choices) as cg.Role[]).find(role => choices[role] === queued.suffix);
