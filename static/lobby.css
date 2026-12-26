@@ -541,12 +541,16 @@ div.puzzle {
         box-sizing: border-box;
         left: 0;
         width: 100%;
-        bottom: 0.7rem; /* last line level with the bottom of the lobby table */
+        bottom: 2vmin; /* last line level with the bottom of the centre section, whatever its height */
         padding-left: 0.75rem;
         transform: translateX(calc(-300% - 6vmin));
     }
     .lobby > .sidebar-first {
-        padding-bottom: 5em; /* so the timeline never runs under the counters */
+        padding-bottom: 6.5em; /* so the timeline never runs under the counters */
+    }
+    /* "Try it": the board ends a few pixels above its section */
+    .lobby:has(#tab-0[aria-selected='true']) .sidebar-second .lobby-count {
+        bottom: calc(2vmin + 21px);
     }
 }
 /* Phone and tablet: three equal columns, centred */
