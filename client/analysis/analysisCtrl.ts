@@ -1186,7 +1186,15 @@ export class AnalysisController extends GameController {
                         on: {
                             click: (e: Event) => {
                                 e.preventDefault();
-                                downloadPgnText('banzaichess_' + this.gameId);
+                                // Free analysis has no game id: use the variant and the local date and time
+                                const now = new Date();
+                                const stamp = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+                                    .toISOString()
+                                    .slice(0, 19)
+                                    .replace('T', '_')
+                                    .replace(/:/g, '-');
+                                const name = this.gameId || this.variant.name + (this.chess960 ? '960' : '') + '_' + stamp;
+                                downloadPgnText('banzaichess_' + name + '.pgn');
                             },
                         },
                     },
