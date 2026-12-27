@@ -1186,7 +1186,7 @@ export class AnalysisController extends GameController {
                         on: {
                             click: (e: Event) => {
                                 e.preventDefault();
-                                downloadPgnText('pychess-variants_' + this.gameId);
+                                downloadPgnText('banzaichess_' + this.gameId);
                             },
                         },
                     },

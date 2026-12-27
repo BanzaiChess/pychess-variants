@@ -400,7 +400,7 @@ async def account_personal_data_export(request: web.Request) -> web.StreamRespon
     response.content_type = "text/plain"
     response.charset = "utf-8"
     response.headers["Content-Disposition"] = (
-        f'attachment; filename="pychess_personal_data_{user.username}.txt"'
+        f'attachment; filename="banzaichess_personal_data_{user.username}.txt"'
     )
     await response.prepare(request)
 

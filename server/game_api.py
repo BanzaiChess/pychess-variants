@@ -948,7 +948,7 @@ async def export_tournament_trf(request: web.Request) -> web.StreamResponse:
 
     response = web.Response(text=trf_text, content_type="text/plain")
     response.headers["Content-Disposition"] = (
-        f'attachment; filename="pychess_tournament_{tournament_id}.trf"'
+        f'attachment; filename="banzaichess_tournament_{tournament_id}.trf"'
     )
     return response
 

@@ -64,7 +64,7 @@ async def main():
             print("failed/all:", failed, game_counter)
             pgn_text = "\n".join(game_list)
 
-            filename = "pgn_export/pychess_db_%s-%s.pgn.bz2" % (yearmonth[:4], yearmonth[4:])
+            filename = "pgn_export/banzaichess_db_%s-%s.pgn.bz2" % (yearmonth[:4], yearmonth[4:])
             with bz2.open(filename, "wt") as f:
                 f.write(pgn_text)
 

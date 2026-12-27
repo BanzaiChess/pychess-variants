@@ -34,6 +34,7 @@ function matchesMove(move: string, orig: cg.Orig, dest: cg.Key): boolean {
 }
 
 export class PromotionInput extends ExtraInput {
+    private anchor?: cg.Key; // where the promoting pawn ends up, when it is not the move destination
     private choices: PromotionChoices;
     private queued?: QueuedPromotion;
     private preview?: DrawShape;
@@ -52,6 +53,7 @@ export class PromotionInput extends ExtraInput {
         this.dismiss();
         meta = { ...meta, ctrlKey: meta.ctrlKey ?? queued?.meta?.ctrlKey };
         this.data = { piece, orig, dest, meta };
+        this.anchor = this.pushPromotionSquare(orig, dest);
 
         // in 960 castling case (king takes rook) dest piece may be undefined
         if (this.ctrl.chessground.state.boardState.pieces.get(dest) === undefined) {
@@ -87,6 +89,7 @@ export class PromotionInput extends ExtraInput {
 
     preparePremove(orig: cg.Orig, dest: cg.Key, meta?: cg.SetPremoveMetadata): void {
         this.dismiss();
+        this.anchor = undefined;
         const color = this.ctrl.chessground.state.movable.color;
         const piece = util.isDropOrig(orig)
             ? color === 'white' || color === 'black'
@@ -181,7 +184,7 @@ export class PromotionInput extends ExtraInput {
             const role = Object.keys(this.choices)[0] as cg.Role;
             this.finish(role);
         } else {
-            this.drawPromo(dest, color);
+            this.drawPromo(this.anchor ?? dest, color);
         }
     }
 
@@ -224,6 +227,30 @@ export class PromotionInput extends ExtraInput {
                 ]),
             );
         }
+    }
+
+    // Banzai / Zero Gravity: in a push the pawn that promotes is not the piece that moved.
+    // The push is tried with two different pieces: the square that differs is the promotion square.
+    private pushPromotionSquare(orig: cg.Orig, dest: cg.Key): cg.Key | undefined {
+        if (!['banzai', 'zerogravity'].includes(this.ctrl.variant.name)) return;
+        if (!isPushMove(this.ctrl.ffishBoard.fen(), orig, dest)) return;
+        const moves = this.ctrl
+            .legalMoves()
+            .filter(move => matchesMove(move, orig, dest) && /[qrbn]$/.test(move));
+        if (moves.length < 2) return;
+        const [a, b] = moves.slice(0, 2).map(move => {
+            this.ctrl.ffishBoard.push(move);
+            const ranks: string[] = this.ctrl.ffishBoard.fen().split(' ')[0].split('[')[0].split('/');
+            this.ctrl.ffishBoard.pop();
+            return ranks.map(rank =>
+                rank.replace(/~/g, '').replace(/\d+/g, n => ' '.repeat(Number(n))),
+            );
+        });
+        for (let row = 0; row < a.length; row++)
+            for (let file = 0; file < a[row].length; file++)
+                if (a[row][file] !== b[row][file])
+                    return util.pos2key([file, a.length - 1 - row]);
+        return;
     }
 
     private drawPromo(dest: cg.Key, color: cg.Color): void {

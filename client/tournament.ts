@@ -362,7 +362,7 @@ export class TournamentController implements ChatController {
                     {
                         attrs: {
                             href: '/games/export/tournament/' + this.tournamentId,
-                            download: 'pychess_tournament_' + this.tournamentId + '.pgn',
+                            download: 'banzaichess_tournament_' + this.tournamentId + '.pgn',
                         },
                     },
                     _('Download all games'),
@@ -374,7 +374,7 @@ export class TournamentController implements ChatController {
                     {
                         attrs: {
                             href: '/tournament/json/' + this.tournamentId,
-                            download: 'pychess_tournament_' + this.tournamentId + '.json',
+                            download: 'banzaichess_tournament_' + this.tournamentId + '.json',
                         },
                     },
                     _('Download all games in JSON'),
@@ -390,7 +390,7 @@ export class TournamentController implements ChatController {
                         {
                             attrs: {
                                 href: '/games/export/tournament/' + this.tournamentId + '/trf',
-                                download: 'pychess_tournament_' + this.tournamentId + '.trf',
+                                download: 'banzaichess_tournament_' + this.tournamentId + '.trf',
                             },
                         },
                         _('Download TRF pairing state'),

@@ -415,6 +415,6 @@ export function studyPgnFilename(studyName: string, chapterName?: string): strin
             .replace(/^_+|_+$/g, '')
             .slice(0, 80) || 'study';
     return chapterName
-        ? `pychess_study_${slug(studyName)}_${slug(chapterName)}.pgn`
-        : `pychess_study_${slug(studyName)}.pgn`;
+        ? `banzaichess_study_${slug(studyName)}_${slug(chapterName)}.pgn`
+        : `banzaichess_study_${slug(studyName)}.pgn`;
 }
