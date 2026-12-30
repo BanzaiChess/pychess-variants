@@ -31,7 +31,22 @@ DISABLED_PATHS = (
     "/account/bot",
     "/account/engines",
     "/api/external-engine",
+    "/api/forum",
+    "/api/catalogued-variants",
+    "/api/games/search",
+    "/wss",
+    # Access for programs: bots and outside applications
+    "/api/account",
+    "/api/bot",
+    "/api/oauth",
+    "/api/stream",
+    "/api/token",
+    "/oauth/consent",
+    "/twitch",
 )
+
+# Closed only as they are, because addresses in use start with them
+DISABLED_EXACT_PATHS = ("/api", "/oauth")
 
 # No automatic tournaments: the calendar only shows the ones created by hand
 SCHEDULED_TOURNAMENTS = False
@@ -54,12 +69,16 @@ def is_site_variant(name: str) -> bool:
 def is_disabled_path(path: str) -> bool:
     if any(path == p or path.startswith(p + "/") for p in DISABLED_PATHS):
         return True
+    if path in DISABLED_EXACT_PATHS:
+        return True
     parts = path.strip("/").split("/")
     if len(parts) < 2:
         return False
     if parts[0] in ("login", "oauth"):
-        # /oauth and /oauth/consent belong to the site's own OAuth server
-        return parts[1] != "consent" and parts[1] not in LOGIN_PROVIDERS
+        return parts[1] not in LOGIN_PROVIDERS
+    if parts[:2] == ["api", "challenge"]:
+        # Players only use /api/challenge/seek/{seekId}/{action}, the rest is for bots
+        return not (len(parts) == 5 and parts[2] == "seek")
     if parts[0] in _VARIANT_PAGES:
         return not (is_site_variant(parts[1]) or parts[1] in _VARIANT_PAGE_EXTRAS)
     return False
