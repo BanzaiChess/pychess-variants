@@ -10,6 +10,7 @@ from const import (
     CATEGORY_VARIANT_LISTS,
     CATEGORY_VARIANT_SETS,
     GAME_CATEGORY_ALL,
+    SYSTEM_USER,
 )
 from fairy import FairyBoard
 from glicko2.glicko2 import MU, PHI, SIGMA, Rating, gl2
@@ -193,7 +194,7 @@ async def get_daily_puzzle(request):
         await drop_stale_daily_puzzle_keys(app_state, cached_puzzle_id)
 
     if puzzle is None:
-        user = app_state.users["PyChess"]
+        user = app_state.users[SYSTEM_USER]
 
         # skip previous daily puzzles
         category_puzzle_ids = {

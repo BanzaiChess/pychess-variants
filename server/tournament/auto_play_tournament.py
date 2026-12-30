@@ -9,6 +9,7 @@ from const import (
     RR,
     STARTED,
     SWISS,
+    SYSTEM_USER,
     TEST_PREFIX,
     VARIANTEND,
 )
@@ -82,7 +83,7 @@ async def create_auto_play_tournament(app):
         base=1,
         before_start=0.5,
         minutes=10,
-        created_by="PyChess",
+        created_by=SYSTEM_USER,
         rounds=5,
         round_interval=10,
     )

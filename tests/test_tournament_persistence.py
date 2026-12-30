@@ -5,7 +5,17 @@ from time import monotonic
 from unittest.mock import AsyncMock, patch
 
 from aiohttp import web
-from const import BYEGAME, FLAG, RATED, SHIELD, T_ABORTED, T_FINISHED, T_STARTED, TEST_PREFIX
+from const import (
+    BYEGAME,
+    FLAG,
+    RATED,
+    SHIELD,
+    SYSTEM_USER,
+    T_ABORTED,
+    T_FINISHED,
+    T_STARTED,
+    TEST_PREFIX,
+)
 from fairy.cwda import CWDA_START_FENS
 from glicko2.glicko2 import new_default_perf_map
 from newid import id8
@@ -159,7 +169,7 @@ class TournamentPersistenceTestCase(TournamentTestCase):
         before_ids = set(app_state.tournaments)
         await create_or_update_tournament(
             app_state,
-            "PyChess",
+            SYSTEM_USER,
             self._community_arena_form(),
         )
         tid = (set(app_state.tournaments) - before_ids).pop()
@@ -499,7 +509,7 @@ class TournamentPersistenceTestCase(TournamentTestCase):
             app_state,
             id8(),
             name="Weekly Chess Arena",
-            created_by="PyChess",
+            created_by=SYSTEM_USER,
             frequency=SHIELD,
             starts_at=protected_start,
             minutes=90,
@@ -943,7 +953,7 @@ class TournamentPersistenceTestCase(TournamentTestCase):
             app_state,
             id8(),
             name="Future PyChess Arena",
-            created_by="PyChess",
+            created_by=SYSTEM_USER,
             frequency=SHIELD,
             starts_at=future_start,
             minutes=90,
