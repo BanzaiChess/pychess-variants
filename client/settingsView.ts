@@ -6,6 +6,7 @@ import { boardSettings } from './boardSettings';
 import { selectVariant } from './variants';
 import { patch, getDocumentData } from './document';
 import { _, translatedGameCategory, translatedLanguage, languageSettings } from './i18n';
+import { t } from './siteText';
 import { volumeSettings, soundThemeSettings } from './sound';
 import { zenModeSettings } from './zen';
 import { confirmDialog } from './confirmDialog';
@@ -180,7 +181,7 @@ function notificationSettingsView() {
                 'corr-push-enabled',
                 getDocumentData('corr-push-enabled') !== 'False',
                 _('Correspondence move push notifications'),
-                _('Receive background notifications even when no Pychess tab is open.'),
+                t('Receive background notifications even when no Banzai Chess tab is open.'),
                 input => setCorrPushEnabled(input.checked),
             ),
             notificationToggle(

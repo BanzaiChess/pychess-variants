@@ -558,7 +558,7 @@ export class RoundControllerBughouse extends TwoBoardController implements ChatC
         const bplayerA = this.seats.byBoardAndColor('a', 'black').player.username;
         const opp_name = this.username === wplayerA ? bplayerA : wplayerA;
         const logoUrl = `${this.home}/static/favicon/android-icon-192x192.png`;
-        notify('pychess.org', { body: `${opp_name}\n${msg}`, icon: logoUrl });
+        notify('Banzai Chess', { body: `${opp_name}\n${msg}`, icon: logoUrl });
     };
 
     onMsgGameStart = (msg: MsgGameStart) => {

@@ -100,7 +100,7 @@ describe('tournament start browser notification coordination', () => {
         jest.advanceTimersByTime(10);
 
         expect(MockNotification.instances).toHaveLength(1);
-        expect(MockNotification.instances[0].title).toBe('pychess.org');
+        expect(MockNotification.instances[0].title).toBe('Banzai Chess');
         expect(MockNotification.instances[0].options?.body).toBe('The tournament is starting!');
     });
 

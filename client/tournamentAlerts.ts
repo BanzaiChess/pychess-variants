@@ -41,7 +41,7 @@ export function notifyTournamentStarting(body: string): void {
             if (now - lastNotified < NOTIFICATION_DEDUP_MS) return;
             storageSet(JUST_NOTIFIED_KEY, String(now));
 
-            const notification = new Notification('pychess.org', {
+            const notification = new Notification('Banzai Chess', {
                 body,
                 icon: '/static/favicon/android-icon-192x192.png',
             });
