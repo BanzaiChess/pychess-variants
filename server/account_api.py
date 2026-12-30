@@ -7,6 +7,7 @@ from typing import Any
 
 import aiohttp_session
 import msgspec
+from admin import is_protected_username
 from aiohttp import web
 from bot_accounts import (
     ENGINE_TOKEN_SCOPES,
@@ -477,6 +478,10 @@ async def account_close_post(request: web.Request) -> web.StreamResponse:
     }
     if confirm_username != user.username or not understand:
         raise web.HTTPBadRequest(text="Username confirmation and acknowledgement are required.")
+
+    if is_protected_username(user.username):
+        # A stolen session must not lock the administrators out: remove them from ADMINS first
+        raise web.HTTPForbidden(text="An administrator account cannot be closed.")
 
     user_doc: UserDocument | None = await app_state.db.user.find_one(
         {"_id": user.username}, {"reopenedAt": 1}
