@@ -14,6 +14,7 @@ from const import (
     MONTHLY,
     SCHEDULE_MAX_DAYS,
     SHIELD,
+    SYSTEM_USER,
     WEEKLY,
     YEARLY,
 )
@@ -332,7 +333,7 @@ def new_scheduled_tournaments(
             new_tournaments_data.append(
                 {
                     "name": name,
-                    "createdBy": "PyChess",
+                    "createdBy": SYSTEM_USER,
                     "frequency": plan.freq,
                     "variant": plan.variant,
                     "chess960": plan.is960,

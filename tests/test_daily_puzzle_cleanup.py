@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock, patch
 import puzzle as puzzle_module
 from aiohttp import web
 from aiohttp.test_utils import AioHTTPTestCase
-from const import GAME_CATEGORY_ALL
+from const import GAME_CATEGORY_ALL, SYSTEM_USER
 from mongomock_motor import AsyncMongoMockClient
 from pychess_global_app_state_utils import get_app_state
 from user import User
@@ -137,7 +137,7 @@ class ConcurrentDailyPuzzleCleanupTestCase(unittest.IsolatedAsyncioTestCase):
         app_state = SimpleNamespace(
             db=db,
             daily_puzzle_ids={f"{_today()}:all": "a0001"},
-            users={"PyChess": User.__new__(User)},
+            users={SYSTEM_USER: User.__new__(User)},
         )
         key = f"{_today()}:all"
 

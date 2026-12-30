@@ -483,7 +483,7 @@ class PychessGlobalAppState:
                 if not SCHEDULED_TOURNAMENTS:
                     # remove automatic tournaments that have not started yet
                     await self.db.tournament.delete_many(
-                        {"createdBy": "PyChess", "status": T_CREATED, "fr": {"$nin": ["", None]}}
+                        {"createdBy": SYSTEM_USER, "status": T_CREATED, "fr": {"$nin": ["", None]}}
                     )
                 cursor = self.db.tournament.find(
                     {"$or": [{"status": T_STARTED}, {"status": T_CREATED}]}

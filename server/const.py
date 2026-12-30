@@ -17,7 +17,7 @@ TEST_PREFIX = "Test" + DASH
 
 NONE_USER = "None" + DASH + "User"
 HTTP_ANON_USER = ANON_PREFIX + "HTTP"
-SYSTEM_USER = "PyChess"
+SYSTEM_USER = "BanzaiChess"
 
 # Stand-in for a deleted account in games and tournaments. "!" is not allowed in real usernames.
 ERASED_USER_PREFIX = "!erased-"
@@ -35,6 +35,10 @@ RESERVED_USERS = (
     "Alice-Stockfish",
     "Invite-friend",
     SYSTEM_USER,
+    # Names that could be mistaken for the site
+    "Banzai-Chess",
+    "Banzai_Chess",
+    "PyChess",
     NONE_USER,
     HTTP_ANON_USER,
 )
