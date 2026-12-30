@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import os
 import string
+from urllib.parse import urlsplit
 
 import msgspec
 from ingress import PrivilegedNames
@@ -57,6 +58,15 @@ ADMINS = PrivilegedNames(os.getenv("ADMINS", "").split(","), enforced=PROD)
 TOURNAMENT_DIRECTORS = PrivilegedNames(
     os.getenv("TOURNAMENT_DIRECTORS", "").split(","), enforced=PROD
 )
+if (
+    (ADMINS.all_names or TOURNAMENT_DIRECTORS.all_names)
+    and not PROD
+    and urlsplit(URI).hostname not in ("127.0.0.1", "localhost", "::1")
+):
+    raise RuntimeError(
+        "ADMINS and TOURNAMENT_DIRECTORS need PROD=true on a public site: "
+        "without it their powers would be valid from the Internet too"
+    )
 
 STATIC_ROOT = os.getenv("STATIC_ROOT", "/static")
 NNUE_DOWNLOAD_ROOT = os.getenv("NNUE_DOWNLOAD_ROOT", "").rstrip("/")
@@ -70,10 +80,10 @@ PUSH_VAPID_PUBLIC_KEY = os.getenv("PUSH_VAPID_PUBLIC_KEY", "")
 PUSH_VAPID_PRIVATE_KEY = os.getenv("PUSH_VAPID_PRIVATE_KEY", "")
 PUSH_VAPID_SUBJECT = os.getenv("PUSH_VAPID_SUBJECT", "mailto:admin@pychess.org")
 
-ALLOWED_ORIGINS = os.getenv(
-    "ALLOWED_ORIGINS",
-    "https://www.pychess.org,https://cdn.jsdelivr.net,https://variantslove.netlify.app",
-).split(",")
+# Other sites whose pages may read ours in the visitor's browser: none by default
+ALLOWED_ORIGINS = [
+    origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "").split(",") if origin.strip()
+]
 
 SOURCE_VERSION = os.getenv("SOURCE_VERSION", "")
 if SOURCE_VERSION != "":
