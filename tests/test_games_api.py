@@ -666,6 +666,54 @@ class ExportPGNTestCase(AioHTTPTestCase):
 
         self.assertEqual("g5\ng4\n", body)
 
+    async def insert_monthly_games(self) -> None:
+        dates = {
+            "before": (STARTED + 1, datetime(2026, 11, 30, 23, 59, 59, tzinfo=UTC)),
+            "first": (STARTED + 1, datetime(2026, 12, 1, tzinfo=UTC)),
+            "ongoing": (STARTED, datetime(2026, 12, 15, tzinfo=UTC)),
+            "last": (STARTED + 1, datetime(2026, 12, 31, 23, 59, 59, tzinfo=UTC)),
+            "after": (STARTED + 1, datetime(2027, 1, 1, tzinfo=UTC)),
+        }
+        await get_app_state(self.app).db.game.insert_many(
+            [
+                {"_id": name, "us": ["testuser", "otheruser"], "v": "n", "s": status, "d": date}
+                for name, (status, date) in dates.items()
+            ]
+        )
+
+    async def test_monthly_export_has_only_finished_games_of_that_month(self):
+        await self.insert_monthly_games()
+        self.set_session_user("testuser")
+
+        with (
+            patch("game_api.ADMINS", ["testuser"]),
+            patch("game_api.pgn", side_effect=lambda doc: f"{doc['_id']}\n"),
+        ):
+            response = await self.client.get("/games/export/monthly/202612")
+            self.assertEqual(response.status, 200)
+            body = await response.text()
+
+        self.assertEqual({"first", "last"}, set(body.split()))
+
+    async def test_monthly_export_rejects_invalid_month(self):
+        self.set_session_user("testuser")
+
+        with patch("game_api.ADMINS", ["testuser"]):
+            for yearmonth in ("202613", "202600", "000001"):
+                with self.subTest(yearmonth=yearmonth):
+                    response = await self.client.get(f"/games/export/monthly/{yearmonth}")
+                    self.assertEqual(response.status, 400)
+
+    async def test_monthly_export_is_empty_for_non_admins(self):
+        await self.insert_monthly_games()
+        self.set_session_user("otheruser")
+
+        with patch("game_api.ADMINS", ["testuser"]), patch("game_api.pgn") as pgn_mock:
+            response = await self.client.get("/games/export/monthly/202612")
+
+        self.assertEqual(await response.text(), "")
+        pgn_mock.assert_not_called()
+
 
 class UserGamesQueryParamsTestCase(AioHTTPTestCase):
     async def startup(self, app):
