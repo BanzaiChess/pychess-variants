@@ -1,13 +1,15 @@
 # Termini di servizio
 
-_Ultimo aggiornamento: 25 dicembre 2026_
+_Ultimo aggiornamento: 30 dicembre 2026_
 
-Usando Banzai Chess, gestito da [NOME E COGNOME O ASSOCIAZIONE], accetti queste regole.
+Usando Banzai Chess, gestito da Vincenzo Rapisardi, accetti queste regole.
 
 ## Il servizio
 Gioco online di varianti degli scacchi, gratuito. Può cambiare, essere sospeso o chiudere.
 
 ## Account
+Per creare un account devi avere almeno 14 anni, o l’età superiore prevista nel tuo paese per dare da solo il consenso ai servizi online. Possiamo chiudere gli account di chi è più giovane.
+
 Sei responsabile di ciò che avviene con il tuo account. Non impersonare altri e non usare account altrui.
 
 ## Gioco corretto

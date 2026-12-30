@@ -1,15 +1,17 @@
 # Términos del servicio
 
-_Última actualización: 25 de diciembre de 2026_
+_Última actualización: 30 de diciembre de 2026_
 
 _Esto es una traducción. En caso de diferencias prevalece la versión italiana._
 
-Al usar Banzai Chess, gestionado por [NOME E COGNOME O ASSOCIAZIONE], aceptas estas reglas.
+Al usar Banzai Chess, gestionado por Vincenzo Rapisardi, aceptas estas reglas.
 
 ## El servicio
 Juego en línea gratuito de variantes del ajedrez. Puede cambiar, suspenderse o cerrar.
 
 ## Cuenta
+Para crear una cuenta debes tener al menos 14 años, o la edad superior prevista en tu país para dar por ti mismo el consentimiento a los servicios en línea. Podemos cerrar las cuentas de personas más jóvenes.
+
 Eres responsable de lo que ocurra con tu cuenta. No suplantes a otras personas ni uses cuentas ajenas.
 
 ## Juego limpio

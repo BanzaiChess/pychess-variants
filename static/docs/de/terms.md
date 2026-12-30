@@ -1,15 +1,17 @@
 # Nutzungsbedingungen
 
-_Letzte Aktualisierung: 25. Dezember 2026_
+_Letzte Aktualisierung: 30. Dezember 2026_
 
 _Dies ist eine Übersetzung. Bei Abweichungen gilt die italienische Fassung._
 
-Mit der Nutzung von Banzai Chess, betrieben von [NOME E COGNOME O ASSOCIAZIONE], akzeptierst du diese Regeln.
+Mit der Nutzung von Banzai Chess, betrieben von Vincenzo Rapisardi, akzeptierst du diese Regeln.
 
 ## Der Dienst
 Kostenloses Online-Spiel von Schachvarianten. Er kann sich ändern, ausgesetzt oder eingestellt werden.
 
 ## Konto
+Um ein Konto anzulegen, musst du mindestens 14 Jahre alt sein oder das höhere Alter erreicht haben, das in deinem Land für die eigenständige Einwilligung in Online-Dienste gilt. Konten jüngerer Personen können wir schließen.
+
 Du bist für alles verantwortlich, was mit deinem Konto geschieht. Gib dich nicht als andere aus und nutze keine fremden Konten.
 
 ## Faires Spiel
