@@ -20,3 +20,7 @@ Les règles de [Banzai](/variants/banzai) s’appliquent, mais une poussée peut
 ## Promotion
 
 * Chaque pion poussé par la chaîne sur la dernière rangée est promu, tous dans la même pièce : tour, fou ou cavalier, jamais dame.
+
+## Nulle par la règle des 50 coups
+
+Le décompte repart à zéro après une capture, un coup de pion ou une promotion. Si c’est une autre pièce qui pousse le pion, sans le promouvoir, le décompte continue.

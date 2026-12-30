@@ -33,6 +33,10 @@ Se aplican todas las leyes del ajedrez de la FIDE, además del **empujón**.
 * Un peón empujado a la última fila corona **torre, alfil o caballo**, nunca dama.
 * Un peón que llega a la última fila con una jugada normal corona como en el ajedrez, incluida la dama.
 
+### Tablas por la regla de los 50 movimientos
+
+La cuenta vuelve a empezar con una captura, una jugada de peón o una coronación. Si es otra pieza la que empuja el peón, sin que corone, la cuenta continúa.
+
 ## Notación
 
 Un empujón se anota como una jugada normal: por ejemplo `Ke2`.

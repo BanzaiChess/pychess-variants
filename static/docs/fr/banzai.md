@@ -33,6 +33,10 @@ Toutes les règles des échecs de la FIDE s’appliquent, avec en plus la **pous
 * Un pion poussé sur la dernière rangée est promu en **tour, fou ou cavalier**, jamais en dame.
 * Un pion qui atteint la dernière rangée par un coup normal est promu comme aux échecs, dame comprise.
 
+### Nulle par la règle des 50 coups
+
+Le décompte repart à zéro après une capture, un coup de pion ou une promotion. Si c’est une autre pièce qui pousse le pion, sans le promouvoir, le décompte continue.
+
 ## Notation
 
 Une poussée s’écrit comme un coup ordinaire : par exemple `Ke2`.

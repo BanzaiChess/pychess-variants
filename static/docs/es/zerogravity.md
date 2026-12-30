@@ -20,3 +20,7 @@ Se aplican las reglas de [Banzai](/variants/banzai), pero un empujón puede move
 ## Coronación
 
 * Todos los peones que la cadena empuja a la última fila coronan, todos en la misma pieza: torre, alfil o caballo, nunca dama.
+
+## Tablas por la regla de los 50 movimientos
+
+La cuenta vuelve a empezar con una captura, una jugada de peón o una coronación. Si es otra pieza la que empuja el peón, sin que corone, la cuenta continúa.

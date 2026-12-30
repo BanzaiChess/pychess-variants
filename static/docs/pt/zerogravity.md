@@ -20,3 +20,7 @@ Valem as regras do [Banzai](/variants/banzai), mas um empurrão pode mover uma c
 ## Promoção
 
 * Todos os peões que a cadeia empurra para a última fileira são promovidos, todos à mesma peça: torre, bispo ou cavalo, nunca dama.
+
+## Empate pela regra dos 50 lances
+
+A contagem recomeça com uma captura, um lance de peão ou uma promoção. Se for outra peça a empurrar o peão, sem o promover, a contagem continua.

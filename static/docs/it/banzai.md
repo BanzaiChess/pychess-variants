@@ -33,6 +33,10 @@ Valgono tutte le regole degli scacchi FIDE, più la **spinta**.
 * Un pedone spinto sull’ultima traversa viene promosso a **torre, alfiere o cavallo**, mai a donna.
 * Un pedone che raggiunge l’ultima traversa con una mossa normale viene promosso come negli scacchi, donna compresa.
 
+### Patta per 50 mosse
+
+Il conteggio riparte con una cattura, con una mossa di pedone o con una promozione. Se è un altro pezzo a spingere il pedone, senza promuoverlo, il conteggio continua.
+
 ## Notazione
 
 La spinta si scrive come una mossa normale: per esempio `Ke2`.

@@ -907,13 +907,16 @@ async def export_monthly_pgn(request: web.Request) -> web.StreamResponse:
     if yearmonth is None:
         return web.Response(text="")
 
-    log.debug("yearmonth: %r %r", yearmonth[:4], yearmonth[4:])
+    year, month = int(yearmonth[:4]), int(yearmonth[4:])
+    try:
+        month_start = datetime(year, month, 1, tzinfo=UTC)
+        next_month = datetime(year + month // 12, month % 12 + 1, 1, tzinfo=UTC)
+    except ValueError:
+        return web.Response(text="", status=400)
+
     filter_cond = {
-        "$and": [
-            {"$expr": {"s": {"$gt": STARTED}}},  # prevent leaking ongoing fogofwar game info
-            {"$expr": {"$eq": [{"$year": "$d"}, int(yearmonth[:4])]}},
-            {"$expr": {"$eq": [{"$month": "$d"}, int(yearmonth[4:])]}},
-        ]
+        "s": {"$gt": STARTED},  # prevent leaking ongoing fogofwar game info
+        "d": {"$gte": month_start, "$lt": next_month},
     }
     cursor = app_state.db.game.find(filter_cond)
     return await _stream_pgn_cursor(
