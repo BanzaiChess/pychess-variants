@@ -74,15 +74,6 @@ import { timelinePageView } from './timeline';
 import { initAdminSystemMessages } from './adminSystemMessages';
 import { hydrateHeaderPanel, registerHeaderDropdown } from './headerPanel';
 
-// redirect to correct URL except Heroku preview/dev apps
-if (
-    window.location.href.includes('heroku') &&
-    !window.location.href.includes('-pr-') &&
-    !window.location.href.includes('-dev-')
-) {
-    window.location.assign('https://www.pychess.org/');
-}
-
 function initModel(el: HTMLElement) {
     loadCataloguedVariantsFromJson(el.getAttribute('data-catalogued-variants'));
 

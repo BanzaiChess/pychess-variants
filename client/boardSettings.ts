@@ -69,7 +69,7 @@ function pieceCSSOptions(pieceFamily: keyof typeof PIECE_FAMILIES | string, vari
     const excluded = new Set(variant?.pieceCSSExclude ?? []);
     return PIECE_FAMILIES[pieceFamily].pieceCSS
         .map((css, idx) => ({ css, idx }))
-        .filter(({ css }) => css !== 'letters' && css !== 'invisible' && !excluded.has(css));
+        .filter(({ css }) => css && css !== 'letters' && css !== 'invisible' && !excluded.has(css));
 }
 
 function isCataloguedPreviewStyle(pieceFamily: string, css: string): boolean {

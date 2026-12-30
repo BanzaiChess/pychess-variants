@@ -19,6 +19,16 @@ NONE_USER = "None" + DASH + "User"
 HTTP_ANON_USER = ANON_PREFIX + "HTTP"
 SYSTEM_USER = "PyChess"
 
+# Stand-in for a deleted account in games and tournaments. "!" is not allowed in real usernames.
+ERASED_USER_PREFIX = "!erased-"
+ERASED_USER_LABEL = "Deleted user"
+
+
+def player_label(username: str) -> str:
+    """Return the name to show where the client cannot translate the stand-in."""
+    return ERASED_USER_LABEL if username.startswith(ERASED_USER_PREFIX) else username
+
+
 RESERVED_USERS = (
     "Random-Mover",
     "Fairy-Stockfish",

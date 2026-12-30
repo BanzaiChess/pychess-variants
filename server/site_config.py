@@ -25,6 +25,7 @@ DISABLED_PATHS = (
     "/games/search",
     "/my-variants",
     "/patron",
+    "/features",
     "/authors",
     "/tournaments/winners",
     "/tournaments/shields",

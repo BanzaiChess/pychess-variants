@@ -78,7 +78,7 @@ DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "")
 
 PUSH_VAPID_PUBLIC_KEY = os.getenv("PUSH_VAPID_PUBLIC_KEY", "")
 PUSH_VAPID_PRIVATE_KEY = os.getenv("PUSH_VAPID_PRIVATE_KEY", "")
-PUSH_VAPID_SUBJECT = os.getenv("PUSH_VAPID_SUBJECT", "mailto:admin@pychess.org")
+PUSH_VAPID_SUBJECT = os.getenv("PUSH_VAPID_SUBJECT", URI)
 
 # Other sites whose pages may read ours in the visitor's browser: none by default
 ALLOWED_ORIGINS = [

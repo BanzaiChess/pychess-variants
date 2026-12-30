@@ -1,8 +1,8 @@
 from datetime import UTC, datetime
 
-from const import SWISS, T_ABORTED, T_CREATED, T_STARTED
+from const import ERASED_USER_PREFIX, SWISS, T_ABORTED, T_CREATED, T_STARTED
 from pychess_global_app_state_utils import get_app_state
-from tournament.gdpr import TOURNAMENT_ERASED_USER_PREFIX, erase_user_from_tournaments
+from tournament.gdpr import erase_user_from_tournaments
 from tournament.rr import RRTournament
 from tournament.rr.arrangements import (
     ARR_STATUS_CHALLENGED,
@@ -83,7 +83,7 @@ class TournamentGdprTestCase(TournamentTestCase):
         player_doc = await app_state.db.tournament_player.find_one({"_id": "player-a"})
         self.assertIsNotNone(player_doc)
         ghost = player_doc["uid"]
-        self.assertTrue(ghost.startswith(TOURNAMENT_ERASED_USER_PREFIX))
+        self.assertTrue(ghost.startswith(ERASED_USER_PREFIX))
         self.assertNotEqual(alice.username, ghost)
 
         pairing_doc = await app_state.db.tournament_pairing.find_one({"_id": game.id})
@@ -252,7 +252,7 @@ class TournamentGdprTestCase(TournamentTestCase):
 
         tournament_doc = await app_state.db.tournament.find_one({"_id": "future-gdpr"})
         self.assertEqual(T_ABORTED, tournament_doc["status"])
-        self.assertTrue(tournament_doc["createdBy"].startswith(TOURNAMENT_ERASED_USER_PREFIX))
+        self.assertTrue(tournament_doc["createdBy"].startswith(ERASED_USER_PREFIX))
         self.assertEqual(1, tournament_doc["nbPlayers"])
         self.assertEqual([], tournament_doc.get("rrPendingPlayers", []))
         self.assertIsNone(await app_state.db.tournament_player.find_one({"_id": "future-a"}))

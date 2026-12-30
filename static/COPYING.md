@@ -23,7 +23,6 @@ See the LICENSE file in the root directory for a copy of the _GNU Affero General
 Files | Author(s) | License | Notes
 --- | --- | --- | ---
 static/images/pieces/alfaerie/* | David Howe, H.G.Muller, Greg Strong | ??? | From [The Chess Variant Pages](https://www.chessvariants.com/graphics.dir/svg/alfaerie/)
-static/images/pieces/alpha/* | Eric Bentzen | "free for personal non commercial use" | From [enpassant.dk](http://www.enpassant.dk/chess/fonteng.htm)
 static/images/pieces/ataxx/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | cat.svg and dog.svg license unknown
 static/images/pieces/atopdown/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
 static/images/pieces/chak/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
@@ -93,15 +92,9 @@ static/images/emoji/* | Lichess contributors | [AGPLv3+](https://www.gnu.org/lic
 static/study-flair/emoji.json | Unicode, Inc. | [Unicode License v3](study-flair/LICENSE.txt) | Emoji sequences and names from Unicode 17.0
 static/images/Santa_hat.svg | [openclipart](https://openclipart.org/detail/190172/santa-hat) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 static/fonts/pychess.* and icomoon.io/pychess-variants.json | Lichess contributors and pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | PyChess icon font contains the Lichess Wings glyph (licon U+E06C)
-static/images/puzzles.jpg | [puzzles.one](https://puzzles.one/) | | From puzzles.one website
-static/images/one-flew-over-the-cuckoos-nest.jpg | | | Movie poster
-static/images/Darth-Vader-Comic.jpg | | | Comic book cover
 static/images/Kuniyoshi_Utagawa_The_actor_17.jpg | [Utagawa Kuniyoshi](https://commons.wikimedia.org/wiki/File:Kuniyoshi_Utagawa,_The_actor_17.jpg) | Public Domain |
 static/images/pexels-renato-conti-2677849.jpg | [Renato Conti](https://www.pexels.com/photo/a-man-playing-chess-2677849/) | [Pexels License](https://www.pexels.com/license/) |
 static/images/man-design-thinking.453x512.png | [Streamline](https://www.streamlinehq.com/illustrations/download/design-thinking--15612) | [Streamline Free License](https://help.streamlinehq.com/en/articles/5354376-streamline-free-license#h_9d89c26ef0) | [Free illustrations from Streamline](https://www.streamlinehq.com/illustrations)
-static/images/spartan-kick.jpg | | | Movie scene
-static/images/zen.png | | Unknown |
-static/images/zen2.png | | Unknown |
 static/images/*.png | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | For other png files
 static/images/*.svg | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | For other svg files
 static/images/*.jpg | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | For other jpg files

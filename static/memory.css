@@ -43,8 +43,6 @@ div.memory {
   display: flex;
   flex-wrap: wrap;
   perspective: 1000px;
-  background: url(images/zen.png);
-  background-size: cover;
   border-radius: 3px;
 }
 

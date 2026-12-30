@@ -334,7 +334,7 @@ export const PIECE_FAMILIES: Record<string, PieceFamily> = {
         pieceCSS: [
             'standard',
             'green',
-            'alpha',
+            '', // Was 'alpha', free only for personal use. Choices are saved by position: keep the slot
             'chess_kaneo',
             'santa',
             'maestro',

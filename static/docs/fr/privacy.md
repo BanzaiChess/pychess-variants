@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-_Dernière mise à jour : 30 décembre 2026_
+_Dernière mise à jour : 31 décembre 2026_
 
 _Ceci est une traduction. En cas de divergence, la version italienne prévaut._
 
@@ -38,7 +38,8 @@ Certains de ces prestataires peuvent traiter des données hors de l’Espace éc
 
 ## Conservation
 - Compte : tant qu’il reste actif ou jusqu’à ce que vous demandiez sa suppression.
-- Parties et résultats des tournois : sans limite de durée. Après la suppression du compte, les parties restent dans les archives sous le nom d’utilisateur, sans lien avec les données de connexion.
+- Parties et résultats de tournois : sans limite de durée. Si votre compte est supprimé, votre nom d’utilisateur est retiré des parties, des tournois et des classements : « Utilisateur supprimé » apparaît à sa place.
+- Nom d’utilisateur d’un compte supprimé : il reste réservé, sans autres données de connexion, afin que personne ne puisse le réutiliser à votre place. Il peut aussi subsister dans les conversations privées d’autres utilisateurs et dans les registres de modération.
 - Journaux techniques : 30 jours.
 - Codes anti-abus : tant que le compte existe ; 180 jours s’ils sont liés à un blocage.
 - Messages privés et données de modération : tant qu’ils sont nécessaires aux finalités indiquées. Si votre compte est supprimé, le texte des messages que vous avez envoyés est effacé.

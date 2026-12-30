@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from const import (
     ANON_PREFIX,
     BLOCK,
+    ERASED_USER_PREFIX,
     FOLLOW,
     MAX_USER_BLOCK,
     NONE_USER,
@@ -173,6 +174,10 @@ class Users(UserDict[str, User]):
             user = User(self.app_state, username=username, anon=True)
             self.app_state.users[username] = user
             return user
+
+        if username.startswith(ERASED_USER_PREFIX):
+            # Not cached: there is one for every game of every deleted account
+            return User(self.app_state, username=username, anon=True, enabled=False)
 
         load_task = self.load_tasks.get(username)
         if load_task is None:
