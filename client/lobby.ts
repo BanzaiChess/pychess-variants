@@ -2401,7 +2401,7 @@ export function lobbyView(model: PyChessModel): VNode[] {
                     'a.reflist',
                     {
                         attrs: {
-                            href: 'https://github.com/BanzaiChess/pychess-variants',
+                            href: 'https://github.com/BanzaiChess/pychess-variants/tree/sicurezza-admin',
                             rel: 'noopener',
                             target: '_blank',
                         },

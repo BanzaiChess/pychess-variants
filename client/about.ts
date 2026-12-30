@@ -42,7 +42,7 @@ export function aboutView(model: PyChessModel): VNode[] {
                 'p',
                 sentence(
                     'The code is available: {site} (AGPL-3.0 licence) and {engine} (GPL-3.0 licence).',
-                    'https://github.com/BanzaiChess/pychess-variants/tree/Banzai-Rules',
+                    'https://github.com/BanzaiChess/pychess-variants/tree/sicurezza-admin',
                     'https://github.com/BanzaiChess/Fairy-Stockfish/tree/zero-gravity',
                 ),
             ),
