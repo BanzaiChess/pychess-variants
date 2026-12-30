@@ -48,6 +48,9 @@ DISABLED_PATHS = (
 # Closed only as they are, because addresses in use start with them
 DISABLED_EXACT_PATHS = ("/api", "/oauth")
 
+# nginx closes /api/{name} for these outside the private address
+PRIVATE_API_NAMES = ("admin", "mod", "reports")
+
 # No automatic tournaments: the calendar only shows the ones created by hand
 SCHEDULED_TOURNAMENTS = False
 
@@ -64,6 +67,12 @@ _VARIANT_PAGE_EXTRAS = ("terminology",)
 
 def is_site_variant(name: str) -> bool:
     return name.removesuffix("960") in SITE_VARIANTS
+
+
+def is_closed_name(username: str) -> bool:
+    """Names nobody could block or follow, because /api/{name}/block is closed."""
+    name = username.lower()
+    return name in PRIVATE_API_NAMES or is_disabled_path(f"/api/{name}/block")
 
 
 def is_disabled_path(path: str) -> bool:

@@ -38,6 +38,7 @@ from session_security import (
     revoke_user_sessions,
 )
 from settings import URI
+from site_config import is_closed_name
 from site_uri import site_uri
 from typedefs import REQUEST_NEW_SESSION_KEY
 from typing_defs import UserDocument
@@ -461,7 +462,7 @@ async def check_username_availability(request: web.Request) -> web.StreamRespons
             {"available": False, "error": "Username can only contain letters, numbers, _ and -"}
         )
 
-    if reserved(username):
+    if reserved(username) or is_closed_name(username):
         return json_response({"available": False, "error": "Username is reserved"})
 
     app_state = get_app_state(request.app)
@@ -502,7 +503,7 @@ async def confirm_username(request: web.Request) -> web.StreamResponse:
             {"error": "Username can only contain letters, numbers, _ and -"}, status=400
         )
 
-    if reserved(username):
+    if reserved(username) or is_closed_name(username):
         return json_response({"error": "Username is reserved"}, status=400)
 
     app_state = get_app_state(request.app)
