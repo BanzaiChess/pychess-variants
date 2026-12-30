@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-_Letzte Aktualisierung: 30. Dezember 2026_
+_Letzte Aktualisierung: 31. Dezember 2026_
 
 _Dies ist eine Übersetzung. Bei Abweichungen gilt die italienische Fassung._
 
@@ -38,7 +38,8 @@ Einige dieser Anbieter können Daten außerhalb des Europäischen Wirtschaftsrau
 
 ## Speicherdauer
 - Konto: solange es aktiv ist oder bis du seine Löschung verlangst.
-- Partien und Turnierergebnisse: unbegrenzt. Nach der Löschung des Kontos bleiben die Partien unter dem Benutzernamen im Archiv, ohne Verbindung zu den Anmeldedaten.
+- Partien und Turnierergebnisse: unbegrenzt. Wird dein Konto gelöscht, wird dein Benutzername aus Partien, Turnieren und Ranglisten entfernt; stattdessen erscheint „Gelöschter Benutzer“.
+- Benutzername eines gelöschten Kontos: Er bleibt ohne weitere Anmeldedaten reserviert, damit ihn niemand an deiner Stelle wiederverwenden kann. Er kann auch in privaten Unterhaltungen anderer Nutzer und in Moderationsprotokollen verbleiben.
 - Technische Protokolle: 30 Tage.
 - Codes gegen Missbrauch: solange das Konto besteht; 180 Tage, wenn sie mit einer Sperre verbunden sind.
 - Private Nachrichten und Moderationsdaten: solange sie für die genannten Zwecke nötig sind. Wird dein Konto gelöscht, wird der Text der von dir gesendeten Nachrichten entfernt.

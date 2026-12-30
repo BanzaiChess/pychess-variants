@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated: 30 December 2026_
+_Last updated: 31 December 2026_
 
 _This is a translation. If it differs from the Italian version, the Italian version prevails._
 
@@ -38,7 +38,8 @@ Some of these providers may process data outside the European Economic Area, wit
 
 ## Retention
 - Account: as long as it stays active or until you ask for its deletion.
-- Games and tournament scores: indefinitely. After the account is deleted, games stay in the archive under the username, no longer linked to the login data.
+- Games and tournament scores: indefinitely. If your account is deleted, your username is removed from games, tournaments and leaderboards and replaced with “Deleted user”.
+- Username of a deleted account: it stays reserved, with no other login data, so that nobody can reuse it in your place. It may also remain in other users’ private conversations and in moderation records.
 - Technical logs: 30 days.
 - Anti-abuse codes: as long as the account exists; 180 days if linked to a ban.
 - Private messages and moderation data: as long as needed for the purposes above. If your account is deleted, the text of the messages you sent is removed.

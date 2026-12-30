@@ -24,6 +24,7 @@ from const import (
     T_STARTED,
     UNKNOWNFINISH,
     VARIANT_960_TO_PGN,
+    player_label,
 )
 from convert import grand2zero, mirror5, mirror9, zero2grand
 from fairy import (
@@ -1531,11 +1532,11 @@ def pgn(doc):
     setup_fen = fen if variant != "crazyhouse" else fen.replace("[]", "")
 
     return '[Event "{}"]\n[Site "{}"]\n[Date "{}"]\n[Round "-"]\n[White "{}"]\n[Black "{}"]\n[Result "{}"]\n[TimeControl "{}+{}"]\n[WhiteElo "{}"]\n[BlackElo "{}"]\n[Variant "{}"]\n{fen}{setup}\n{} {}\n'.format(
-        "PyChess " + ("rated" if "y" in doc and doc["y"] == 1 else "casual") + " game",
+        "Banzai Chess " + ("rated" if "y" in doc and doc["y"] == 1 else "casual") + " game",
         URI + "/" + doc["_id"],
         doc["d"].strftime("%Y.%m.%d"),
-        doc["us"][0],
-        doc["us"][1],
+        player_label(doc["us"][0]),
+        player_label(doc["us"][1]),
         C2R[doc["r"]],
         int(doc["b"] * 60),
         doc["i"],

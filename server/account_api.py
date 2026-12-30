@@ -16,6 +16,7 @@ from bot_accounts import (
 )
 from forum.constants import ERASED_POST_TEXT, ERASED_POST_USER, KEY_TO_REACTION
 from forum.storage import recompute_categ_summary, recompute_topic_summary
+from game_erasure import erase_user_from_games, resign_running_games
 from login import logout
 from oauth.consent import consent_url
 from pychess_global_app_state_utils import get_app_state
@@ -302,6 +303,7 @@ async def _scrub_delete_owned_data(app_state: Any, user: Any, now: datetime) -> 
     await _scrub_authored_chat_history(app_state, user.username)
     await erase_user_from_tournaments(app_state, user.username)
     await erase_user_from_simuls(app_state, user.username)
+    await erase_user_from_games(app_state, user.username)
     await erase_user_from_studies(app_state, user.username)
 
     await db.inbox_msg.update_many(
@@ -511,6 +513,8 @@ async def erase_account(app_state: Any, user: Any) -> None:
     belong to the admin API; logout revokes the target, never the admin's session.
     """
     now = datetime.now(UTC)
+    # First, because a finished game still updates the account's ratings and counters
+    await resign_running_games(app_state, user)
     await app_state.db.user.update_one(
         {"_id": user.username},
         [

@@ -10,6 +10,7 @@ from account_api import erase_account
 from admin import unban
 from aiohttp.test_utils import AioHTTPTestCase
 from bot_accounts import BOT_TOKEN_SCOPE, create_bot_token
+from const import MATE
 from forum.constants import ERASED_POST_TEXT, ERASED_POST_USER
 from mongomock_motor import AsyncMongoMockClient
 from pychess_global_app_state_utils import get_app_state
@@ -903,6 +904,8 @@ class AccountApiTestCase(AioHTTPTestCase):
         )
         app_state.games["g1"] = SimpleNamespace(
             corr=True,
+            status=MATE,
+            all_players=[],
             messages=[
                 {"type": "roundchat", "user": "alice", "message": "cached alice game"},
                 {"type": "roundchat", "user": "bob", "message": "cached bob game"},

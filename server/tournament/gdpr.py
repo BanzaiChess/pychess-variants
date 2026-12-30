@@ -4,7 +4,7 @@ import hashlib
 import hmac
 from typing import TYPE_CHECKING, Any, cast
 
-from const import T_ABORTED, T_CREATED
+from const import ERASED_USER_PREFIX, T_ABORTED, T_CREATED
 from settings import SECRET_KEY
 from user import User
 
@@ -21,14 +21,11 @@ if TYPE_CHECKING:
     from pychess_global_app_state import PychessGlobalAppState
 
 
-TOURNAMENT_ERASED_USER_PREFIX = "!erased-"
-
-
 def tournament_erased_user(tournament_id: str, username: str) -> str:
     """Return a stable, non-loginable ghost unique to this user/tournament pair."""
     message = f"tournament-gdpr:{tournament_id}:{username}".encode()
     digest = hmac.new(SECRET_KEY, message, hashlib.sha256).hexdigest()[:12]
-    return f"{TOURNAMENT_ERASED_USER_PREFIX}{digest}"
+    return f"{ERASED_USER_PREFIX}{digest}"
 
 
 def _rr_arrangement_id(tournament_id: str, white: str, black: str) -> str:

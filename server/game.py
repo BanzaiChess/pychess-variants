@@ -39,6 +39,7 @@ from const import (
     STARTED,
     VARIANT_960_TO_PGN,
     VARIANTEND,
+    player_label,
 )
 from convert import grand2zero, mirror5, mirror9, uci2usi
 from draw import reject_draw
@@ -245,8 +246,8 @@ class Game:
 
         self.browser_title: str = "%s • %s vs %s" % (
             self.server_variant.display_name.title(),
-            self.wplayer.username,
-            self.bplayer.username,
+            player_label(self.wplayer.username),
+            player_label(self.bplayer.username),
         )
 
         # Casual-only variants have no ratings or leaderboards, so avoid
@@ -1701,13 +1702,13 @@ class Game:
         )
         tc = "-" if self.base + self.inc == 0 else "%s+%s" % (int(self.base * 60), self.inc)
         return '[Event "{}"]\n[Site "{}"]\n[Date "{}"]\n[Round "-"]\n[White "{}"]\n[Black "{}"]\n[Result "{}"]\n[TimeControl "{}"]\n[WhiteElo "{}"]\n[BlackElo "{}"]\n[Variant "{}"]\n{fen}{setup}\n{} {}\n'.format(
-            "PyChess "
+            "Banzai Chess "
             + ("rated" if self.rated == RATED else "casual" if self.rated == CASUAL else "imported")
             + " game",
             URI + "/" + self.id,
             self.date.strftime("%Y.%m.%d"),
-            self.wplayer.username,
-            self.bplayer.username,
+            player_label(self.wplayer.username),
+            player_label(self.bplayer.username),
             self.result,
             tc,
             self.wrating,

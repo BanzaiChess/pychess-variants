@@ -1,6 +1,6 @@
 # Política de privacidad
 
-_Última actualización: 30 de diciembre de 2026_
+_Última actualización: 31 de diciembre de 2026_
 
 _Esto es una traducción. En caso de diferencias prevalece la versión italiana._
 
@@ -38,7 +38,8 @@ Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Eu
 
 ## Conservación
 - Cuenta: mientras siga activa o hasta que pidas eliminarla.
-- Partidas y resultados de torneos: indefinidamente. Tras eliminar la cuenta, las partidas permanecen en el archivo con el nombre de usuario, ya sin vínculo con los datos de acceso.
+- Partidas y resultados de torneos: indefinidamente. Si se elimina tu cuenta, tu nombre de usuario se quita de las partidas, los torneos y las clasificaciones: en su lugar aparece «Usuario eliminado».
+- Nombre de usuario de una cuenta eliminada: queda reservado, sin otros datos de acceso, para que nadie pueda reutilizarlo en tu lugar. También puede permanecer en las conversaciones privadas de otros usuarios y en los registros de moderación.
 - Registros técnicos: 30 días.
 - Códigos contra abusos: mientras exista la cuenta; 180 días si están vinculados a un bloqueo.
 - Mensajes privados y datos de moderación: mientras sean necesarios para los fines indicados. Si se elimina tu cuenta, se borra el texto de los mensajes que enviaste.

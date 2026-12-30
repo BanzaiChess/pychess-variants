@@ -3,6 +3,8 @@
 
 const TEXTS: Record<string, Record<string, string>> = {
     it: {
+        "Receive background notifications even when no Banzai Chess tab is open.": "Ricevi notifiche in background anche quando nessuna scheda di Banzai Chess è aperta.",
+        "Deleted user": "Utente cancellato",
         "Try it": "Prova",
         "Take back": "Indietro",
         "Restart": "Ricomincia",
@@ -63,6 +65,8 @@ const TEXTS: Record<string, Record<string, string>> = {
         "What's up": "Novità",
     },
     es: {
+        "Receive background notifications even when no Banzai Chess tab is open.": "Recibe notificaciones en segundo plano aunque no haya ninguna pestaña de Banzai Chess abierta.",
+        "Deleted user": "Usuario eliminado",
         "Try it": "Probar",
         "Take back": "Deshacer",
         "Restart": "Reiniciar",
@@ -123,6 +127,8 @@ const TEXTS: Record<string, Record<string, string>> = {
         "What's up": "Novedades",
     },
     fr: {
+        "Receive background notifications even when no Banzai Chess tab is open.": "Recevez des notifications en arrière-plan même si aucun onglet Banzai Chess n’est ouvert.",
+        "Deleted user": "Utilisateur supprimé",
         "Try it": "Essayer",
         "Take back": "Annuler le coup",
         "Restart": "Recommencer",
@@ -183,6 +189,8 @@ const TEXTS: Record<string, Record<string, string>> = {
         "What's up": "Quoi de neuf",
     },
     de: {
+        "Receive background notifications even when no Banzai Chess tab is open.": "Erhalte Benachrichtigungen im Hintergrund, auch wenn kein Banzai-Chess-Tab geöffnet ist.",
+        "Deleted user": "Gelöschter Benutzer",
         "Try it": "Ausprobieren",
         "Take back": "Zurücknehmen",
         "Restart": "Neu starten",
@@ -243,6 +251,8 @@ const TEXTS: Record<string, Record<string, string>> = {
         "What's up": "Neuigkeiten",
     },
     pt: {
+        "Receive background notifications even when no Banzai Chess tab is open.": "Receba notificações em segundo plano mesmo sem nenhuma aba do Banzai Chess aberta.",
+        "Deleted user": "Usuário excluído",
         "Try it": "Experimentar",
         "Take back": "Voltar",
         "Restart": "Recomeçar",
@@ -303,6 +313,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "What's up": "Novidades",
     },
     nl: {
+        "Deleted user": "Verwijderde gebruiker",
         "Try it": "Probeer",
         "Take back": "Zet terug",
         "Restart": "Opnieuw beginnen",
@@ -320,6 +331,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Broncode",
     },
     pl: {
+        "Deleted user": "Usunięty użytkownik",
         "Try it": "Wypróbuj",
         "Take back": "Cofnij ruch",
         "Restart": "Od nowa",
@@ -337,6 +349,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Kod źródłowy",
     },
     ru: {
+        "Deleted user": "Удалённый пользователь",
         "Try it": "Попробовать",
         "Take back": "Вернуть ход",
         "Restart": "Начать заново",
@@ -354,6 +367,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Исходный код",
     },
     uk: {
+        "Deleted user": "Видалений користувач",
         "Try it": "Спробувати",
         "Take back": "Повернути хід",
         "Restart": "Почати спочатку",
@@ -371,6 +385,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Вихідний код",
     },
     be: {
+        "Deleted user": "Выдалены карыстальнік",
         "Try it": "Паспрабаваць",
         "Take back": "Вярнуць ход",
         "Restart": "Пачаць нанова",
@@ -388,6 +403,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Зыходны код",
     },
     sv: {
+        "Deleted user": "Raderad användare",
         "Try it": "Testa",
         "Take back": "Ta tillbaka",
         "Restart": "Börja om",
@@ -405,6 +421,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Källkod",
     },
     hu: {
+        "Deleted user": "Törölt felhasználó",
         "Try it": "Próbáld ki",
         "Take back": "Visszavonás",
         "Restart": "Újrakezdés",
@@ -422,6 +439,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Forráskód",
     },
     hr: {
+        "Deleted user": "Izbrisani korisnik",
         "Try it": "Isprobaj",
         "Take back": "Vrati potez",
         "Restart": "Ispočetka",
@@ -439,6 +457,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Izvorni kod",
     },
     sk: {
+        "Deleted user": "Odstránený používateľ",
         "Try it": "Vyskúšať",
         "Take back": "Vrátiť ťah",
         "Restart": "Začať odznova",
@@ -456,6 +475,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Zdrojový kód",
     },
     tr: {
+        "Deleted user": "Silinmiş kullanıcı",
         "Try it": "Deneyin",
         "Take back": "Hamleyi geri al",
         "Restart": "Yeniden başla",
@@ -473,6 +493,7 @@ const TEXTS: Record<string, Record<string, string>> = {
         "Source code": "Kaynak kodu",
     },
     gl: {
+        "Deleted user": "Usuario eliminado",
         "Try it": "Probar",
         "Take back": "Desfacer",
         "Restart": "Reiniciar",
