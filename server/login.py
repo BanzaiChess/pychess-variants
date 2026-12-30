@@ -14,6 +14,7 @@ import aiohttp_session
 from aiohttp import web
 from broadcast import round_broadcast
 from const import STARTED, reserved
+from ingress import INTERNAL, current_ingress
 from json_utils import json_response
 from newid import new_id
 from oauth.config import oauth_config
@@ -37,6 +38,7 @@ from session_security import (
     revoke_user_sessions,
 )
 from settings import URI
+from site_uri import site_uri
 from typedefs import REQUEST_NEW_SESSION_KEY
 from typing_defs import UserDocument
 from user_stats import DEFAULT_USER_COUNT
@@ -104,7 +106,7 @@ def oauth_authorization_redirect(
         "state": state,
         "client_id": config["client_id"],
         "response_type": "code",
-        "redirect_uri": URI + "/oauth/%s" % provider,
+        "redirect_uri": site_uri() + "/oauth/%s" % provider,
         "code_challenge": get_code_challenge(code_verifier),
         "code_challenge_method": "S256",
         "scope": config["scope"],
@@ -117,11 +119,13 @@ def oauth_authorization_redirect(
 
 async def oauth(request: web.Request) -> web.StreamResponse:
     """Get oauth token with PKCE"""
+    if current_ingress() == INTERNAL:
+        return public_login()
 
     provider = request.match_info.get("provider")
     if TYPE_CHECKING:
         assert provider is not None
-    redirect_uri = URI + "/oauth/%s" % provider
+    redirect_uri = site_uri() + "/oauth/%s" % provider
 
     config = oauth_config.get(provider)
     if config is None:
@@ -203,12 +207,21 @@ async def oauth(request: web.Request) -> web.StreamResponse:
                 return web.HTTPFound("/")
 
 
+def public_login() -> web.HTTPFound:
+    """The providers only return to the public site, so the login has to start there."""
+    return web.HTTPFound(URI + "/#login")
+
+
 async def login_choice(_request: web.Request) -> web.StreamResponse:
     """Open the provider chooser for provider-neutral login links."""
+    if current_ingress() == INTERNAL:
+        return public_login()
     return web.HTTPFound("/#login")
 
 
 async def login(request: web.Request) -> web.StreamResponse:
+    if current_ingress() == INTERNAL:
+        return public_login()
     session = await aiohttp_session.get_session(request)
 
     provider = request.match_info.get("provider")

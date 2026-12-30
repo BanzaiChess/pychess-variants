@@ -15,6 +15,7 @@ from settings import (
     local_static_url,
     static_url,
 )
+from site_uri import site_uri_context
 
 from lang import LOCALE
 
@@ -27,6 +28,7 @@ def setup_templates(app: web.Application) -> None:
         extensions=["jinja2.ext.i18n"],
         loader=jinja2.FileSystemLoader("templates"),
         autoescape=jinja2.select_autoescape(["html"]),
+        context_processors=[aiohttp_jinja2.request_processor, site_uri_context],
     )
 
 

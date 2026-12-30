@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from urllib.parse import urlparse
 
-from settings import URI
+from site_uri import site_uri
 
 
 def safe_redirect_path(referer: str | None, fallback: str = "/") -> str:
@@ -11,7 +11,7 @@ def safe_redirect_path(referer: str | None, fallback: str = "/") -> str:
 
     parsed = urlparse(referer)
     if parsed.scheme or parsed.netloc:
-        base = urlparse(URI)
+        base = urlparse(site_uri())
         if parsed.scheme != base.scheme or parsed.netloc != base.netloc:
             return fallback
 

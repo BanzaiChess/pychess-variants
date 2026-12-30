@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 import aiohttp_session
 from aiohttp import web
 
-from settings import URI
+from site_uri import site_uri
 
 CSRF_FORM_FIELD = "_csrf_token"
 CSRF_HEADER = "X-CSRF-Token"
@@ -72,8 +72,8 @@ def _same_origin(request: web.Request, value: str | None) -> bool:
     if supplied is None:
         return False
     # Behind a proxy (e.g. Cloud Shell) the Host header is not the public one,
-    # so the configured public address (URI) is accepted too.
-    return supplied == expected or supplied == _normalized_origin(URI)
+    # so the configured address of the site is accepted too.
+    return supplied == expected or supplied == _normalized_origin(site_uri())
 
 
 def _same_origin_referer(request: web.Request, value: str | None) -> bool:

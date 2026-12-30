@@ -9,6 +9,8 @@ from ingress import PrivilegedNames
 
 LOCALHOST = "http://127.0.0.1:8080"
 URI = os.getenv("URI", LOCALHOST)
+# Private address of the site, the only one where administrators have their powers
+ADMIN_URI = os.getenv("ADMIN_URI", "").rstrip("/")
 
 PROD = os.getenv("PROD") == "true"
 DEV = not PROD
