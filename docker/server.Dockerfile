@@ -19,7 +19,7 @@ COPY static /app/static/
 
 COPY --from=ffish /fairy/tests/js/ffish.js /fairy/tests/js/ffish.wasm /app/node_modules/ffish-es6/
 RUN sh ./cp2static.sh
-RUN yarn dev
+RUN yarn prod
 
 COPY templates /app/templates/
 RUN yarn md
