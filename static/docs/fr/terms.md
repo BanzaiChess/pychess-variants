@@ -1,15 +1,17 @@
 # Conditions d’utilisation
 
-_Dernière mise à jour : 25 décembre 2026_
+_Dernière mise à jour : 30 décembre 2026_
 
 _Ceci est une traduction. En cas de divergence, la version italienne prévaut._
 
-En utilisant Banzai Chess, géré par [NOME E COGNOME O ASSOCIAZIONE], vous acceptez ces règles.
+En utilisant Banzai Chess, géré par Vincenzo Rapisardi, vous acceptez ces règles.
 
 ## Le service
 Jeu en ligne gratuit de variantes des échecs. Il peut évoluer, être suspendu ou fermer.
 
 ## Compte
+Pour créer un compte, vous devez avoir au moins 14 ans, ou l’âge supérieur prévu dans votre pays pour consentir seul aux services en ligne. Nous pouvons fermer les comptes des personnes plus jeunes.
+
 Vous êtes responsable de ce qui se passe avec votre compte. N’usurpez pas l’identité d’autrui et n’utilisez pas le compte d’autrui.
 
 ## Jeu loyal

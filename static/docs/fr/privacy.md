@@ -1,44 +1,54 @@
 # Politique de confidentialité
 
-_Dernière mise à jour : 25 décembre 2026_
+_Dernière mise à jour : 30 décembre 2026_
 
 _Ceci est une traduction. En cas de divergence, la version italienne prévaut._
 
 ## Responsable du traitement
-[NOME E COGNOME O ASSOCIAZIONE], exploitant de Banzai Chess. Contact : banzaichess.info@gmail.com
+Vincenzo Rapisardi, exploitant de Banzai Chess. Contact : banzaichess.info@gmail.com
 
 ## Quelles données nous traitons
 - **Compte :** nom d’utilisateur, service de connexion utilisé (lichess ou Google), identifiant fourni par ce service, titre éventuel, préférences. Nous ne demandons ni e-mail ni mot de passe.
 - **Activité :** parties, coups, classements, tournois, profil, chat, messages privés, signalements et mesures de modération.
 - **Données techniques :** adresse IP, informations sur le navigateur, heures des requêtes, journaux du serveur et de sécurité.
+- **Codes anti-abus :** codes chiffrés obtenus à partir de l’adresse IP et de caractéristiques du navigateur, enregistrés dans le compte pour reconnaître les personnes qui créent de nouveaux comptes après un blocage.
 - **Notifications :** si vous les activez, les données nécessaires pour les envoyer à votre appareil.
 
 ## Pourquoi et sur quelle base
-- Pour fournir le service demandé (connexion, parties, classements, chat).
-- Intérêt légitime : sécurité, prévention des abus et de la triche, correction des pannes, conservation des archives de parties.
-- Obligations légales.
-- Votre consentement pour d’éventuels traitements facultatifs.
+- **Exécution du contrat** (les conditions d’utilisation) : connexion, parties, classements, tournois, chat et messages.
+- **Intérêt légitime :** sécurité, prévention des abus et de la triche, correction des pannes, conservation des archives de parties.
+- **Obligations légales.**
+- **Consentement :** notifications et éventuels traitements facultatifs. Vous pouvez le retirer à tout moment.
+
+Sans les données du compte et les données techniques, nous ne pouvons pas fournir le service. Un contrôle automatique peut fermer un compte qui vient d’être créé s’il semble lié à un compte bloqué : vous pouvez demander qu’une personne réexamine la décision.
 
 ## Ce qui est public
 Nom d’utilisateur, profil, parties, classements, tournois et chats publics. Les messages privés ne sont pas chiffrés de bout en bout et les modérateurs peuvent les lire si nécessaire en cas d’abus, pour la sécurité ou en vertu d’obligations légales.
 
 ## Cookies et stockage du navigateur
-Nous utilisons un cookie de session chiffré, un cookie anti-abus fondé sur des caractéristiques du navigateur (`pcfp`), ainsi que des cookies et le stockage local pour les préférences. Nous n’utilisons pas de cookies publicitaires.
+Nous utilisons un cookie de session chiffré, qui dure environ un an ; un cookie anti-abus fondé sur des caractéristiques du navigateur (`pcfp`), qui dure 30 jours ; ainsi que des cookies et le stockage local pour les préférences. Nous n’utilisons pas de cookies publicitaires.
 
 ## Destinataires
-Le site est hébergé sur des serveurs gérés directement, en [PAESE]. Les services de connexion traitent les données selon leurs propres politiques. Certaines pages chargent des fichiers depuis cdn.jsdelivr.net, qui reçoit votre adresse IP. Certains de ces prestataires peuvent traiter des données hors de l’Espace économique européen, avec les garanties prévues par le RGPD. Nous ne vendons pas de données.
+- **Centre de données :** le serveur se trouve en Italie, dans un centre de données géré par un tiers.
+- **Cloudflare :** le trafic du site passe par son réseau, qui reçoit votre adresse IP et les données des requêtes.
+- **Lichess ou Google :** si vous les utilisez pour vous connecter, ils traitent les données selon leurs propres politiques.
+- **cdn.jsdelivr.net :** certaines pages chargent des fichiers depuis ce service, qui reçoit votre adresse IP.
+
+Certains de ces prestataires peuvent traiter des données hors de l’Espace économique européen, avec les garanties prévues par le RGPD. Nous ne vendons pas de données.
 
 ## Conservation
 - Compte : tant qu’il reste actif ou jusqu’à ce que vous demandiez sa suppression.
-- Parties et activité publique : sans limite de durée ; après suppression, elles peuvent subsister sous forme anonyme.
-- Journaux techniques : [NUMERO] jours.
-- Messages privés et données de modération : tant qu’ils sont nécessaires aux finalités indiquées.
+- Parties et résultats des tournois : sans limite de durée. Après la suppression du compte, les parties restent dans les archives sous le nom d’utilisateur, sans lien avec les données de connexion.
+- Journaux techniques : 30 jours.
+- Codes anti-abus : tant que le compte existe ; 180 jours s’ils sont liés à un blocage.
+- Messages privés et données de modération : tant qu’ils sont nécessaires aux finalités indiquées. Si votre compte est supprimé, le texte des messages que vous avez envoyés est effacé.
+- Sauvegardes : les données supprimées peuvent y rester jusqu’à 14 jours.
 
 ## Vos droits
-Vous pouvez demander l’accès, la rectification, l’effacement, la limitation et la portabilité, et vous opposer au traitement. Vous pouvez [exporter vos données](/account/personal-data), [fermer votre compte](/account/close) ou nous écrire. Vous pouvez introduire une réclamation auprès de l’[autorité italienne de protection des données](https://www.garanteprivacy.it).
+Vous pouvez demander l’accès, la rectification, l’effacement, la limitation et la portabilité, et vous opposer au traitement. Vous pouvez [exporter vos données](/account/personal-data) et [fermer votre compte](/account/close) vous-même. Fermer le compte n’efface pas les données : pour l’**effacement**, écrivez à banzaichess.info@gmail.com en indiquant votre nom d’utilisateur. Nous répondons en principe dans un délai d’un mois. Vous pouvez introduire une réclamation auprès de l’[autorité italienne de protection des données](https://www.garanteprivacy.it).
 
 ## Mineurs
-Lorsque le traitement repose sur le consentement, les moins de 14 ans ont besoin de l’autorisation d’un parent ou tuteur.
+Pour créer un compte, vous devez avoir au moins 14 ans, ou l’âge supérieur prévu dans votre pays pour consentir seul aux services en ligne. Si nous découvrons qu’un compte appartient à une personne plus jeune, nous le fermons et supprimons ses données.
 
 ## Dons, publicité et statistiques
 Rien n’est prévu pour le moment. Si nous en introduisons, nous mettrons d’abord cette page à jour et demanderons le consentement si nécessaire.

@@ -1,15 +1,17 @@
 # Termos de serviço
 
-_Última atualização: 25 de dezembro de 2026_
+_Última atualização: 30 de dezembro de 2026_
 
 _Esta é uma tradução. Em caso de diferenças, prevalece a versão italiana._
 
-Ao usar o Banzai Chess, administrado por [NOME E COGNOME O ASSOCIAZIONE], aceita estas regras.
+Ao usar o Banzai Chess, administrado por Vincenzo Rapisardi, aceita estas regras.
 
 ## O serviço
 Jogo online gratuito de variantes do xadrez. Pode mudar, ser suspenso ou encerrar.
 
 ## Conta
+Para criar uma conta deve ter pelo menos 14 anos, ou a idade superior prevista no seu país para dar sozinho o consentimento aos serviços online. Podemos fechar as contas de pessoas mais novas.
+
 É responsável pelo que acontecer com a sua conta. Não se faça passar por outras pessoas nem use contas alheias.
 
 ## Jogo limpo

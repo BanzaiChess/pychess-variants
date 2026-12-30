@@ -1,15 +1,17 @@
 # Terms of service
 
-_Last updated: 25 December 2026_
+_Last updated: 30 December 2026_
 
 _This is a translation. If it differs from the Italian version, the Italian version prevails._
 
-By using Banzai Chess, run by [NOME E COGNOME O ASSOCIAZIONE], you accept these rules.
+By using Banzai Chess, run by Vincenzo Rapisardi, you accept these rules.
 
 ## The service
 Free online play of chess variants. It may change, be suspended or close down.
 
 ## Account
+To create an account you must be at least 14, or the higher age set in your country for consenting to online services on your own. We may close the accounts of anyone younger.
+
 You are responsible for what happens with your account. Do not impersonate others or use other people’s accounts.
 
 ## Fair play

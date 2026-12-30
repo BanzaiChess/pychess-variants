@@ -1,44 +1,54 @@
 # Privacy policy
 
-_Last updated: 25 December 2026_
+_Last updated: 30 December 2026_
 
 _This is a translation. If it differs from the Italian version, the Italian version prevails._
 
 ## Data controller
-[NOME E COGNOME O ASSOCIAZIONE], operator of Banzai Chess. Contact: banzaichess.info@gmail.com
+Vincenzo Rapisardi, operator of Banzai Chess. Contact: banzaichess.info@gmail.com
 
 ## What data we process
 - **Account:** username, login service used (lichess or Google), identifier provided by that service, title if any, preferences. We do not ask for your email or a password.
 - **Activity:** games, moves, ratings, tournaments, profile, chat, private messages, reports and moderation measures.
 - **Technical data:** IP address, browser information, request times, server and security logs.
+- **Anti-abuse codes:** encrypted codes derived from your IP address and browser characteristics, stored in the account to recognise people who create new accounts after a ban.
 - **Notifications:** if you enable them, the data needed to send them to your device.
 
 ## Why and on what basis
-- To provide the service you ask for (login, games, ratings, chat).
-- Legitimate interest: security, prevention of abuse and cheating, fixing faults, keeping the game archive.
-- Legal obligations.
-- Your consent for any optional processing.
+- **Performance of the contract** (the terms of service): login, games, ratings, tournaments, chat and messages.
+- **Legitimate interest:** security, prevention of abuse and cheating, fixing faults, keeping the game archive.
+- **Legal obligations.**
+- **Consent:** notifications and any optional processing. You can withdraw it at any time.
+
+Without the account and technical data we cannot provide the service. An automated check may close a newly created account if it appears linked to a banned one: you can ask us to have a person review the decision.
 
 ## What is public
 Username, profile, games, ratings, tournaments and public chats. Private messages are not end-to-end encrypted, and moderators may read them when necessary because of abuse, security or legal obligations.
 
 ## Cookies and browser storage
-We use an encrypted session cookie, an anti-abuse cookie based on browser characteristics (`pcfp`), and cookies and local storage for preferences. We do not use advertising cookies.
+We use an encrypted session cookie, which lasts about one year; an anti-abuse cookie based on browser characteristics (`pcfp`), which lasts 30 days; and cookies and local storage for preferences. We do not use advertising cookies.
 
 ## Recipients
-The site is hosted on servers we manage directly, in [PAESE]. Login services process data under their own policies. Some pages load files from cdn.jsdelivr.net, which receives your IP address. Some of these providers may process data outside the European Economic Area, with the safeguards required by the GDPR. We do not sell data.
+- **Data centre:** the server is in Italy, in a data centre run by a third party.
+- **Cloudflare:** the site’s traffic passes through its network, which receives your IP address and request data.
+- **Lichess or Google:** if you use them to log in, they process data under their own policies.
+- **cdn.jsdelivr.net:** some pages load files from here; the service receives your IP address.
+
+Some of these providers may process data outside the European Economic Area, with the safeguards required by the GDPR. We do not sell data.
 
 ## Retention
 - Account: as long as it stays active or until you ask for its deletion.
-- Games and public activity: indefinitely; after deletion they may remain in anonymous form.
-- Technical logs: [NUMERO] days.
-- Private messages and moderation data: as long as needed for the purposes above.
+- Games and tournament scores: indefinitely. After the account is deleted, games stay in the archive under the username, no longer linked to the login data.
+- Technical logs: 30 days.
+- Anti-abuse codes: as long as the account exists; 180 days if linked to a ban.
+- Private messages and moderation data: as long as needed for the purposes above. If your account is deleted, the text of the messages you sent is removed.
+- Backups: deleted data may remain in them for up to 14 days.
 
 ## Your rights
-You may request access, rectification, erasure, restriction and portability, and object to processing. You can [export your data](/account/personal-data), [close your account](/account/close) or write to us. You may lodge a complaint with the [Italian Data Protection Authority](https://www.garanteprivacy.it).
+You may request access, rectification, erasure, restriction and portability, and object to processing. You can [export your data](/account/personal-data) and [close your account](/account/close) yourself. Closing the account does not erase the data: for **erasure**, write to banzaichess.info@gmail.com with your username. We normally reply within one month. You may lodge a complaint with the [Italian Data Protection Authority](https://www.garanteprivacy.it).
 
 ## Minors
-Where processing is based on consent, people under 14 need the permission of a parent or guardian.
+To create an account you must be at least 14, or the higher age set in your country for consenting to online services on your own. If we find that an account belongs to someone younger, we close it and delete its data.
 
 ## Donations, advertising and statistics
 None are planned at present. If we introduce them, we will update this page first and ask for consent where necessary.
