@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from const import T_CREATED, T_STARTED, reserved
+from ingress import all_names
 from login import logout
 from security_evasion import (
     add_ban_signals_from_user,
@@ -40,8 +41,9 @@ def _normalize_target_username(raw_username: str) -> str:
 
 
 def _is_admin_username(username: str) -> bool:
+    # Protection of the admin accounts, not a permission: it holds from every ingress.
     lowered = username.casefold()
-    return any(lowered == admin.casefold() for admin in ADMINS)
+    return any(lowered == admin.casefold() for admin in all_names(ADMINS))
 
 
 def is_protected_username(username: str) -> bool:

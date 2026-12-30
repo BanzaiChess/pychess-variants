@@ -5,6 +5,7 @@ import os
 import string
 
 import msgspec
+from ingress import PrivilegedNames
 
 LOCALHOST = "http://127.0.0.1:8080"
 URI = os.getenv("URI", LOCALHOST)
@@ -49,8 +50,11 @@ MONGO_DB_NAME = "pychess-variants"
 BOT_TOKENS = msgspec.json.decode(os.getenv("BOT_TOKENS", "{}"))
 FISHNET_KEYS = msgspec.json.decode(os.getenv("FISHNET_KEYS", "{}"))
 
-ADMINS = os.getenv("ADMINS", "").split(",")
-TOURNAMENT_DIRECTORS = os.getenv("TOURNAMENT_DIRECTORS", "").split(",")
+# In production these powers exist only on requests that came from Tailscale (see ingress.py)
+ADMINS = PrivilegedNames(os.getenv("ADMINS", "").split(","), enforced=PROD)
+TOURNAMENT_DIRECTORS = PrivilegedNames(
+    os.getenv("TOURNAMENT_DIRECTORS", "").split(","), enforced=PROD
+)
 
 STATIC_ROOT = os.getenv("STATIC_ROOT", "/static")
 NNUE_DOWNLOAD_ROOT = os.getenv("NNUE_DOWNLOAD_ROOT", "").rstrip("/")

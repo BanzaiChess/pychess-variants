@@ -19,6 +19,7 @@ from client_ip import client_ip_middleware
 from csrf import ALLOW_ORIGINLESS_LOOPBACK_KEY, csrf_protection_middleware
 from db_wrapper import AsyncDBWrapper
 from event_loop_lag import EventLoopLagMonitor, loop_lag_context, loop_lag_monitor_key
+from ingress import ingress_middleware
 from middlewares import (
     cross_origin_policy_middleware,
     disabled_pages,
@@ -81,6 +82,7 @@ def make_app(
             else None
         )
 
+        app.middlewares.append(ingress_middleware)
         app.middlewares.append(client_ip_middleware)
         app.middlewares.append(redirect_to_https)
 
