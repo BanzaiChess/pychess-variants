@@ -689,27 +689,6 @@ class PychessGlobalAppState:
                     [{"$set": {"username_lower": {"$toLower": "$_id"}}}],
                 )
 
-                # TODO: remove this after OAuth2 PR deployed !!!
-                userCollectionHasLichessOauth2Fields = await self.db.user.find_one(
-                    {
-                        "_id": "Fairy-Stockfish",
-                        "oauth_id": "fairy-stockfish",
-                        "oauth_provider": "lichess",
-                    }
-                )
-                if userCollectionHasLichessOauth2Fields is None:
-                    await self.db.user.update_many(
-                        {},  # Empty filter to select all documents
-                        [
-                            {
-                                "$set": {
-                                    "oauth_id": {"$toLower": "$_id"},
-                                    "oauth_provider": "lichess",
-                                }
-                            }
-                        ],
-                    )
-
             with startup.phase("schedule correspondence restore"):
                 self.create_background_task(
                     load_correspondence_games_from_db(),
