@@ -20,3 +20,7 @@ Es gelten die Regeln von [Banzai](/variants/banzai), aber ein Schiebezug kann ei
 ## Umwandlung
 
 * Jeder Bauer, den die Kette auf die letzte Reihe schiebt, wird umgewandelt, alle in dieselbe Figur: Turm, Läufer oder Springer, nie in eine Dame.
+
+## Remis nach der 50-Züge-Regel
+
+Die Zählung beginnt nach einem Schlagzug, einem Bauernzug oder einer Umwandlung von vorn. Schiebt eine andere Figur den Bauern, ohne dass er umgewandelt wird, läuft die Zählung weiter.

@@ -33,6 +33,10 @@ Es gelten alle FIDE-Schachregeln, zusätzlich gibt es das **Schieben**.
 * Ein auf die letzte Reihe geschobener Bauer wird in **Turm, Läufer oder Springer** umgewandelt, nie in eine Dame.
 * Ein Bauer, der mit einem normalen Zug die letzte Reihe erreicht, wird wie im Schach umgewandelt, auch in eine Dame.
 
+### Remis nach der 50-Züge-Regel
+
+Die Zählung beginnt nach einem Schlagzug, einem Bauernzug oder einer Umwandlung von vorn. Schiebt eine andere Figur den Bauern, ohne dass er umgewandelt wird, läuft die Zählung weiter.
+
 ## Notation
 
 Ein Schiebezug wird wie ein gewöhnlicher Zug notiert, zum Beispiel `Ke2`.

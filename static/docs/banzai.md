@@ -33,6 +33,10 @@ All the Laws of FIDE chess apply, plus the **push**.
 * A pawn pushed to the last rank promotes to a **rook, bishop or knight**, never to a queen.
 * A pawn that reaches the last rank with an ordinary move promotes as in chess, queen included.
 
+### Draw by the 50-move rule
+
+The count restarts after a capture, a pawn move or a promotion. If another piece pushes the pawn without promoting it, the count continues.
+
 ## Notation
 
 A push is written like an ordinary move: for example `Ke2`.

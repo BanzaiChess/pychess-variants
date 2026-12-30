@@ -33,6 +33,10 @@ Valem todas as leis do xadrez da FIDE, mais o **empurrão**.
 * Um peão empurrado para a última fileira é promovido a **torre, bispo ou cavalo**, nunca a dama.
 * Um peão que chega à última fileira com um lance normal é promovido como no xadrez, incluindo a dama.
 
+### Empate pela regra dos 50 lances
+
+A contagem recomeça com uma captura, um lance de peão ou uma promoção. Se for outra peça a empurrar o peão, sem o promover, a contagem continua.
+
 ## Notação
 
 Um empurrão anota-se como um lance normal: por exemplo `Ke2`.

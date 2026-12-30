@@ -20,3 +20,7 @@ The rules are those of [Banzai](/variants/banzai), except that a push can move a
 ## Promotion
 
 * Every pawn that the chain pushes to the last rank promotes, all to the same piece: rook, bishop or knight, never a queen.
+
+## Draw by the 50-move rule
+
+The count restarts after a capture, a pawn move or a promotion. If another piece pushes the pawn without promoting it, the count continues.

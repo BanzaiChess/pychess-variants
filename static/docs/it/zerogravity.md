@@ -20,3 +20,7 @@ Valgono le regole di [Banzai](/variants/banzai), ma una spinta può muovere un�
 ## Promozione
 
 * Ogni pedone che la catena spinge sull’ultima traversa viene promosso, tutti allo stesso pezzo: torre, alfiere o cavallo, mai donna.
+
+## Patta per 50 mosse
+
+Il conteggio riparte con una cattura, con una mossa di pedone o con una promozione. Se è un altro pezzo a spingere il pedone, senza promuoverlo, il conteggio continua.
