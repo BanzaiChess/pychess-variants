@@ -37,12 +37,16 @@ We use an encrypted session cookie, which lasts about one year; an anti-abuse co
 Some of these providers may process data outside the European Economic Area, with the safeguards required by the GDPR. We do not sell data.
 
 ## Retention
-- Account: as long as it stays active or until you ask for its deletion.
+- Account: as long as you use it or until you ask for its deletion. Accounts never used to play are deleted after 12 months without access, accounts with games after 36 months without access. We do not send a notice before deletion: to keep your account, just sign in and visit the site.
+- Date of your last access: as long as the account exists, in order to apply these periods.
+- Accounts closed or restricted for breaking the rules: as long as needed to prevent the ban from being evaded.
 - Games and tournament scores: indefinitely. If your account is deleted, your username is removed from games, tournaments and leaderboards and replaced with “Deleted user”.
 - Username of a deleted account: it stays reserved, with no other login data, so that nobody can reuse it in your place. It may also remain in other users’ private conversations and in moderation records.
 - Technical logs: 30 days.
 - Anti-abuse codes: as long as the account exists; 180 days if linked to a ban.
-- Private messages and moderation data: as long as needed for the purposes above. If your account is deleted, the text of the messages you sent is removed.
+- Private messages: 12 months from the last message in the conversation. If your account is deleted, the text of the messages you sent is removed.
+- Reports: 12 months after they are closed; open reports are kept until a decision is made.
+- Moderation decision records: 24 months.
 - Backups: deleted data may remain in them for up to 14 days.
 
 ## Your rights

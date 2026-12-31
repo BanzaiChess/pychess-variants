@@ -37,12 +37,16 @@ Wir verwenden ein verschlüsseltes Sitzungs-Cookie mit einer Laufzeit von etwa e
 Einige dieser Anbieter können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, mit den von der DSGVO vorgesehenen Garantien. Wir verkaufen keine Daten.
 
 ## Speicherdauer
-- Konto: solange es aktiv ist oder bis du seine Löschung verlangst.
+- Konto: solange du es nutzt oder bis du seine Löschung verlangst. Konten, mit denen nie gespielt wurde, werden nach 12 Monaten ohne Zugriff gelöscht, Konten mit Partien nach 36 Monaten ohne Zugriff. Wir senden vor der Löschung keinen Hinweis: Um dein Konto zu behalten, genügt es, dich anzumelden und die Website zu besuchen.
+- Datum des letzten Zugriffs: solange das Konto besteht, um diese Fristen anzuwenden.
+- Wegen Regelverstößen geschlossene oder eingeschränkte Konten: solange dies nötig ist, um eine Umgehung der Sperre zu verhindern.
 - Partien und Turnierergebnisse: unbegrenzt. Wird dein Konto gelöscht, wird dein Benutzername aus Partien, Turnieren und Ranglisten entfernt; stattdessen erscheint „Gelöschter Benutzer“.
 - Benutzername eines gelöschten Kontos: Er bleibt ohne weitere Anmeldedaten reserviert, damit ihn niemand an deiner Stelle wiederverwenden kann. Er kann auch in privaten Unterhaltungen anderer Nutzer und in Moderationsprotokollen verbleiben.
 - Technische Protokolle: 30 Tage.
 - Codes gegen Missbrauch: solange das Konto besteht; 180 Tage, wenn sie mit einer Sperre verbunden sind.
-- Private Nachrichten und Moderationsdaten: solange sie für die genannten Zwecke nötig sind. Wird dein Konto gelöscht, wird der Text der von dir gesendeten Nachrichten entfernt.
+- Private Nachrichten: 12 Monate ab der letzten Nachricht der Unterhaltung. Wird dein Konto gelöscht, wird der Text der von dir gesendeten Nachrichten entfernt.
+- Meldungen: 12 Monate nach ihrem Abschluss; offene Meldungen bleiben bis zur Entscheidung erhalten.
+- Protokoll der Moderationsentscheidungen: 24 Monate.
 - Sicherungskopien: Gelöschte Daten können dort bis zu 14 Tage verbleiben.
 
 ## Deine Rechte

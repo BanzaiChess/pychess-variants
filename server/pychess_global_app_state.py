@@ -67,6 +67,7 @@ from logger import DEFAULT_LOGGING_CONFIG
 from public_users import PublicUsers
 from push_notifications import PushNotifier
 from puzzle import rename_puzzle_fields
+from retention import retention_loop
 from seek import Seek, should_persist_seek_on_shutdown, should_restore_persisted_seek
 from settings import (
     DEV,
@@ -338,6 +339,9 @@ class PychessGlobalAppState:
                 self._registered_user_cache_cleanup(),
                 name="registered-user-cache-cleanup",
             )
+
+        with startup.phase("start data retention"):
+            self.create_background_task(retention_loop(self), name="data-retention")
 
         startup.log_summary()
 

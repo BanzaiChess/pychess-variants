@@ -31,6 +31,7 @@ from pychess_global_app_state import PychessGlobalAppState, is_test_run
 from pychess_global_app_state_utils import get_app_state
 from pymongo import AsyncMongoClient
 from request_protection import RequestProtectionState, request_protection_middleware
+from retention import record_access_middleware
 from routes import get_routes, post_routes
 from session_security import session_security_middleware
 from settings import (
@@ -118,6 +119,7 @@ def make_app(
 
         app[request_protection_state_key] = RequestProtectionState()
         app.middlewares.append(request_protection_middleware)
+        app.middlewares.append(record_access_middleware)
         app.middlewares.append(request_timing_middleware)
         app.middlewares.append(cross_origin_policy_middleware)
         app.middlewares.append(set_user_locale)

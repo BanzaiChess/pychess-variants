@@ -286,6 +286,7 @@ class User:
         self.patron: bool = patron
 
         self.last_seen: datetime = datetime(MINYEAR, 1, 1, tzinfo=UTC)
+        self.access_recorded_at: datetime | None = None  # see retention.py
 
         # last game played
         self.tv: str | None = None
