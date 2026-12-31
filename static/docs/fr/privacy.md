@@ -37,12 +37,16 @@ Nous utilisons un cookie de session chiffré, qui dure environ un an ; un cookie
 Certains de ces prestataires peuvent traiter des données hors de l’Espace économique européen, avec les garanties prévues par le RGPD. Nous ne vendons pas de données.
 
 ## Conservation
-- Compte : tant qu’il reste actif ou jusqu’à ce que vous demandiez sa suppression.
+- Compte : tant que vous l’utilisez ou jusqu’à ce que vous demandiez sa suppression. Les comptes jamais utilisés pour jouer sont supprimés après 12 mois sans accès, ceux qui ont des parties après 36 mois sans accès. Nous n’envoyons pas d’avis avant la suppression : pour conserver votre compte, il suffit de vous connecter et de visiter le site.
+- Date du dernier accès : tant que le compte existe, afin d’appliquer ces durées.
+- Comptes fermés ou limités pour non-respect des règles : tant que nécessaire pour empêcher le contournement du blocage.
 - Parties et résultats de tournois : sans limite de durée. Si votre compte est supprimé, votre nom d’utilisateur est retiré des parties, des tournois et des classements : « Utilisateur supprimé » apparaît à sa place.
 - Nom d’utilisateur d’un compte supprimé : il reste réservé, sans autres données de connexion, afin que personne ne puisse le réutiliser à votre place. Il peut aussi subsister dans les conversations privées d’autres utilisateurs et dans les registres de modération.
 - Journaux techniques : 30 jours.
 - Codes anti-abus : tant que le compte existe ; 180 jours s’ils sont liés à un blocage.
-- Messages privés et données de modération : tant qu’ils sont nécessaires aux finalités indiquées. Si votre compte est supprimé, le texte des messages que vous avez envoyés est effacé.
+- Messages privés : 12 mois après le dernier message de la conversation. Si votre compte est supprimé, le texte des messages que vous avez envoyés est effacé.
+- Signalements : 12 mois après leur clôture ; ceux encore ouverts sont conservés jusqu’à la décision.
+- Registre des décisions de modération : 24 mois.
 - Sauvegardes : les données supprimées peuvent y rester jusqu’à 14 jours.
 
 ## Vos droits

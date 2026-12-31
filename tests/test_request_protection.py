@@ -1,5 +1,6 @@
 import asyncio
 import unittest
+from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -473,6 +474,29 @@ class RequestProtectionTestCase(AioHTTPTestCase):
         response = await self.client.get("/api/names?p=alph%5C")
         self.assertEqual(response.status, 200)
         self.assertEqual(await response.json(), [])
+
+    async def test_names_autocomplete_lists_the_exact_name_first(self):
+        await get_app_state(self.app).db.user.insert_many(
+            [{"_id": f"Anna{i:02}", "title": ""} for i in range(15)]
+            + [{"_id": "ANNA", "title": "FM"}]
+        )
+        names = await (await self.client.get("/api/names?p=anna")).json()
+        self.assertEqual(["ANNA", "FM"], names[0])
+        self.assertEqual(12, len(names))
+        self.assertEqual(12, len({name for name, _title in names}))
+
+    async def test_names_autocomplete_hides_closed_and_deleted_accounts(self):
+        await get_app_state(self.app).db.user.insert_many(
+            [
+                {"_id": "marco", "title": "", "enabled": False, "gdprErasedAt": datetime.now(UTC)},
+                {"_id": "marcella", "title": "", "enabled": False},
+                {"_id": "marcus", "enabled": True},
+            ]
+        )
+        response = await self.client.get("/api/names?p=marc")
+        self.assertEqual([["marcus", ""]], await response.json())
+        response = await self.client.get("/api/names?p=marco")
+        self.assertEqual([], await response.json())
 
     async def test_user_status_requires_ids(self):
         response = await self.client.get("/api/users/status")

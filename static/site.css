@@ -3929,6 +3929,10 @@ input:invalid {
   padding: 0;
   margin: 0;
 }
+#ac-result p {
+  margin: 0;
+  padding: 0.6em 0.5em;
+}
 #ac-result ul li:hover {
   background: var(--blue-active);
 }

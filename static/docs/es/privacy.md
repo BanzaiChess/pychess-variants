@@ -37,12 +37,16 @@ Usamos una cookie de sesión cifrada, que dura aproximadamente un año; una cook
 Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías previstas por el RGPD. No vendemos datos.
 
 ## Conservación
-- Cuenta: mientras siga activa o hasta que pidas eliminarla.
+- Cuenta: mientras la uses o hasta que pidas eliminarla. Las cuentas que nunca se han usado para jugar se eliminan tras 12 meses sin accesos; las que tienen partidas, tras 36 meses sin accesos. No enviamos un aviso antes de la eliminación: para conservar la cuenta basta con iniciar sesión y visitar el sitio.
+- Fecha del último acceso: mientras exista la cuenta, para aplicar estos plazos.
+- Cuentas cerradas o limitadas por incumplir las reglas: mientras sea necesario para impedir que se eluda el bloqueo.
 - Partidas y resultados de torneos: indefinidamente. Si se elimina tu cuenta, tu nombre de usuario se quita de las partidas, los torneos y las clasificaciones: en su lugar aparece «Usuario eliminado».
 - Nombre de usuario de una cuenta eliminada: queda reservado, sin otros datos de acceso, para que nadie pueda reutilizarlo en tu lugar. También puede permanecer en las conversaciones privadas de otros usuarios y en los registros de moderación.
 - Registros técnicos: 30 días.
 - Códigos contra abusos: mientras exista la cuenta; 180 días si están vinculados a un bloqueo.
-- Mensajes privados y datos de moderación: mientras sean necesarios para los fines indicados. Si se elimina tu cuenta, se borra el texto de los mensajes que enviaste.
+- Mensajes privados: 12 meses desde el último mensaje de la conversación. Si se elimina tu cuenta, se borra el texto de los mensajes que enviaste.
+- Denuncias: 12 meses desde su cierre; las que siguen abiertas se conservan hasta la decisión.
+- Registro de las decisiones de moderación: 24 meses.
 - Copias de seguridad: los datos eliminados pueden permanecer en ellas hasta 14 días.
 
 ## Tus derechos

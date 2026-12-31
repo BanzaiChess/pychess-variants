@@ -35,12 +35,16 @@ Usiamo un cookie di sessione cifrato, che dura circa un anno; un cookie contro g
 Alcuni di questi fornitori possono trattare dati fuori dallo Spazio economico europeo, con le garanzie previste dal GDPR. Non vendiamo dati.
 
 ## Conservazione
-- Account: finché resta attivo o finché ne chiedi la cancellazione.
+- Account: finché lo usi o finché ne chiedi la cancellazione. Gli account mai usati per giocare vengono cancellati dopo 12 mesi senza accessi, quelli con partite dopo 36 mesi senza accessi. Non inviamo un avviso prima della cancellazione: per conservare l’account basta accedere e visitare il sito.
+- Data dell’ultimo accesso: finché esiste l’account, per applicare questi termini.
+- Account chiusi o limitati per violazione delle regole: finché necessario a impedire che il blocco venga aggirato.
 - Partite e punteggi dei tornei: a tempo indeterminato. Se cancelli l’account, il tuo nome utente viene tolto dalle partite, dai tornei e dalle classifiche: al suo posto compare “Utente cancellato”.
 - Nome utente di un account cancellato: resta riservato, senza altri dati di accesso, perché nessuno possa riusarlo al tuo posto. Può restare anche nelle conversazioni private degli altri utenti e nei registri di moderazione.
 - Registri tecnici: 30 giorni.
 - Codici contro gli abusi: finché esiste l’account; 180 giorni se collegati a un blocco.
-- Messaggi privati e dati di moderazione: finché necessari alle finalità indicate. Se cancelli l’account, il testo dei messaggi che hai inviato viene eliminato.
+- Messaggi privati: 12 mesi dall’ultimo messaggio della conversazione. Se cancelli l’account, il testo dei messaggi che hai inviato viene eliminato.
+- Segnalazioni: 12 mesi dalla chiusura; quelle ancora aperte restano fino alla decisione.
+- Registro delle decisioni di moderazione: 24 mesi.
 - Copie di sicurezza: i dati cancellati possono restarvi fino a 14 giorni.
 
 ## I tuoi diritti
