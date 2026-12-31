@@ -75,10 +75,10 @@
             </nav>
         </div>
         <div class="site-buttons">
-            <form autocomplete="off" class="search-bar">
+            <form autocomplete="off" class="search-bar" data-none="{% trans %}No player found{% endtrans %}" data-short="{% trans %}Type at least 3 letters{% endtrans %}">
                 <div class="search-icon"></div>
                 <div class="input">
-                    <input id="search-input" type="text" placeholder="{% trans %}Search{% endtrans %}" aria-label="{% trans %}Search{% endtrans %}">
+                    <input id="search-input" type="text" placeholder="{% trans %}Search for a player{% endtrans %}" aria-label="{% trans %}Search for a player{% endtrans %}">
                 </div>
                 <div id="ac-result"></div>
             </form>

@@ -2573,3 +2573,15 @@ msgstr "Regeln und Varianten"
 
 msgid "Skip to main content"
 msgstr "Zum Hauptinhalt springen"
+
+#: ../templates/template.html
+msgid "Search for a player"
+msgstr "Spieler suchen"
+
+#: ../templates/template.html
+msgid "No player found"
+msgstr "Kein Spieler gefunden"
+
+#: ../templates/template.html
+msgid "Type at least 3 letters"
+msgstr "Gib mindestens 3 Buchstaben ein"

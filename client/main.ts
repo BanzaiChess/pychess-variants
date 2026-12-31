@@ -69,6 +69,7 @@ import { mountCataloguedStartBoards, initCommunityVariantFavorites } from './com
 import { gameSearchView, initGameSearch } from './gameSearch';
 import { initProfileActionOverflow } from './profileActionOverflow';
 import { initVariantAuthors } from './variantAuthors';
+import { initPlayerSearch } from './playerSearch';
 import { initSearchBarDismissal } from './searchBar';
 import { timelinePageView } from './timeline';
 import { initAdminSystemMessages } from './adminSystemMessages';
@@ -356,35 +357,7 @@ function start() {
 
     initSearchBarDismissal(searchBar);
 
-    function showResults(val: string) {
-        const acResult = document.getElementById('ac-result') as HTMLElement;
-        if (val.length < 4) {
-            acResult.innerHTML = '';
-            return;
-        }
-        const params = new URLSearchParams({ p: val.toString() });
-        fetch('/api/names?' + params.toString())
-            .then(res => res.json())
-            .then((data: [username: string, title: string][]) => {
-                // console.log(data);
-                const list = data.map(([username, playerTitle]) => {
-                    const title = playerTitle ? `<player-title>${playerTitle} </player-title>` : '';
-                    return `<li><a class="user-link" href="${model['home']}/@/${username}">${title}${username}</a></li>`;
-                });
-                // console.log(list);
-                acResult.innerHTML = '<ul class="box">' + list.join('') + '</ul>';
-            })
-            .catch(err => {
-                console.warn('Something went wrong.', err);
-            });
-    }
-
-    searchInput.addEventListener('keyup', function (e) {
-        showResults(searchInput.value);
-        if (e.keyCode === 13) {
-            window.location.href = `${model['home']}/@/${encodeURIComponent(searchInput.value)}`;
-        }
-    });
+    initPlayerSearch(searchBar as HTMLFormElement, model['home']);
 
     // Clicking outside settings panel closes it
     const settingsPanel = hydrateHeaderPanel(

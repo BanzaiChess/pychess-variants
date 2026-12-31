@@ -2521,3 +2521,14 @@ msgstr ""
 msgid "Other technical options"
 msgstr ""
 
+#: ../templates/template.html
+msgid "Search for a player"
+msgstr ""
+
+#: ../templates/template.html
+msgid "No player found"
+msgstr ""
+
+#: ../templates/template.html
+msgid "Type at least 3 letters"
+msgstr ""

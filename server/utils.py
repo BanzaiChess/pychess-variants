@@ -93,6 +93,7 @@ from variants import (
 )
 
 log = logging.getLogger(__name__)
+NAMES_LIMIT = 12
 USERNAME_PREFIX_RE = re.compile(r"^[a-zA-Z0-9_-]{3,20}$")
 
 NO_LEGAL_MOVES_START_FEN_MESSAGE = (
@@ -1840,13 +1841,18 @@ async def get_names(request):
     if not USERNAME_PREFIX_RE.fullmatch(prefix):
         return json_response(names)
 
-    # case insensitive _id prefix search
-    cursor = app_state.db.user.find(
-        {"_id": {"$regex": "^%s" % re.escape(prefix), "$options": "i"}},
-        limit=12,
-    )
-    async for doc in cursor:
-        names.append((doc["_id"], doc["title"]))
+    # Case insensitive _id prefix search, the exact name first. Closed accounts have no page to open.
+    escaped = re.escape(prefix)
+    for pattern in (f"^{escaped}$", f"^{escaped}."):
+        cursor = app_state.db.user.find(
+            {"_id": {"$regex": pattern, "$options": "i"}, "enabled": {"$ne": False}},
+            projection={"title": 1},
+            limit=NAMES_LIMIT - len(names),
+        )
+        async for doc in cursor:
+            names.append((doc["_id"], doc.get("title", "")))
+        if len(names) >= NAMES_LIMIT:
+            break
     return json_response(names)
 
 
