@@ -328,7 +328,7 @@ export const PIECE_FAMILIES: Record<string, PieceFamily> = {
     isolation: { pieceCSS: ['classic', 'disguised'] },
     wolf: { pieceCSS: ['alfaerie'], pieceNames: { ...CHESS_NAMES, '+p': _('elephant') } },
     paradigm: { pieceCSS: ['paradigm0', 'paradigm1', 'paradigm2', 'paradigm3', 'disguised'] },
-    ataxx: { pieceCSS: ['disguised', 'virus', 'zombie', 'cat-dog'] },
+    ataxx: { pieceCSS: ['disguised', 'virus', 'zombie'] },
     standard: {
         pieceNames: CHESS_NAMES,
         pieceCSS: [
@@ -373,7 +373,7 @@ export const PIECE_FAMILIES: Record<string, PieceFamily> = {
             'international-bw',
             'firi',
             'alfaerie',
-            'greenwade',
+            '', // Was 'greenwade': see the licences in static/COPYING.md
             'disguised',
         ],
         pieceCSSLabels: {
@@ -384,7 +384,6 @@ export const PIECE_FAMILIES: Record<string, PieceFamily> = {
             'international-bw': 'International (black and white)',
             firi: 'Firi',
             alfaerie: 'Alfaerie',
-            greenwade: 'Greenwade',
             disguised: 'Disguised',
         },
     },
@@ -407,8 +406,8 @@ export const PIECE_FAMILIES: Record<string, PieceFamily> = {
             'porti',
             'cz',
             'firi',
-            'alfaerie',
-            'greenwade',
+            '', // Was 'alfaerie': see the licences in static/COPYING.md
+            '', // Was 'greenwade'
             'disguised',
         ],
         imageLayerCSS: ['shogik', 'shogi', 'cz'],
