@@ -28,7 +28,8 @@ class SiteIdentityTestCase(unittest.TestCase):
                     self.assertTrue((ROOT / path.lstrip("/")).is_file(), path)
 
     def test_no_artwork_with_unsuitable_licence(self):
-        self.assertFalse((STATIC / "images/pieces/alpha").exists())
+        for name in ("alpha", "alfaerie", "shogi/Greenwade", "chushogi/greenwade", "ataxx/cat-dog"):
+            self.assertFalse((STATIC / "images/pieces" / name).exists(), name)
         for name in (
             "AngryBirds.png",
             "Darth-Vader-Comic.jpg",
@@ -37,6 +38,8 @@ class SiteIdentityTestCase(unittest.TestCase):
             "puzzles.jpg",
             "zen.png",
             "four-countries.jpg",
+            "variant-authors/reinhard-scharnagl.jpg",
+            "variant-authors/tim-paulden.jpg",
         ):
             self.assertFalse((STATIC / "images" / name).exists(), name)
 

@@ -151,7 +151,7 @@ VARIANT_AUTHORS: tuple[VariantAuthor, ...] = (
             "10×8, and he designed Capablanca Random Chess, now called Caparandom on "
             "PyChess."
         ),
-        portrait="images/variant-authors/reinhard-scharnagl.jpg",
+        portrait="",  # No known licence
         portrait_alt="Portrait of Reinhard Scharnagl",
         source_url="https://www.chessprogramming.org/Reinhard_Scharnagl",
         portrait_source_url=("https://chessprogramming.org/assets/ReinhardScharnagl.jpg"),
@@ -291,7 +291,7 @@ VARIANT_AUTHORS: tuple[VariantAuthor, ...] = (
             "rubber duck that blocks one square and must be repositioned after every "
             "ordinary chess move."
         ),
-        portrait="images/variant-authors/tim-paulden.jpg",
+        portrait="",  # No known licence
         portrait_alt="Two players playing Duck Chess at Exeter Chess Club",
         source_url="https://www.exeterchessclub.org.uk/content/duckchess2017jpg",
         portrait_source_url="https://www.exeterchessclub.org.uk/content/duckchess2017jpg",

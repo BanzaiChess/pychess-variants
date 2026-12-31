@@ -64,9 +64,6 @@ label.piece.piece5.chushogi {
 label.piece.piece6.chushogi {
     background-image: url('images/pieces/chushogi/alfaerie/0_LION.svg');
 }
-label.piece.piece7.chushogi {
-    background-image: url('images/pieces/chushogi/greenwade/0_LION.svg');
-}
 
 label.piece.piece0.yokai {
     background-image: url('images/pieces/yokai/0K-WhiteKing.svg');
@@ -84,9 +81,6 @@ label.piece.piece1.ataxx {
 }
 label.piece.piece2.ataxx {
     background-image: url('images/pieces/ataxx/zombie/zombie.svg');
-}
-label.piece.piece3.ataxx {
-    background-image: url('images/pieces/ataxx/cat-dog/dog.svg');
 }
 
 label.piece.piece0.paradigm {
@@ -377,12 +371,6 @@ label.piece.piece15.shogi,
 label.piece.piece1.decimalshogi,
 label.piece.piece1.okisakishogi {
     background-image: url('images/pieces/firi/bb.svg');
-}
-label.piece.piece16.shogi {
-    background-image: url('images/pieces/alfaerie/bbishop.svg');
-}
-label.piece.piece17.shogi {
-    background-image: url('images/pieces/shogi/Greenwade/5bb.svg');
 }
 label.piece.piece18.shogi,
 label.piece.piece2.decimalshogi,

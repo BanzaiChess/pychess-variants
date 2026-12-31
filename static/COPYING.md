@@ -22,8 +22,7 @@ See the LICENSE file in the root directory for a copy of the _GNU Affero General
 
 Files | Author(s) | License | Notes
 --- | --- | --- | ---
-static/images/pieces/alfaerie/* | David Howe, H.G.Muller, Greg Strong | ??? | From [The Chess Variant Pages](https://www.chessvariants.com/graphics.dir/svg/alfaerie/)
-static/images/pieces/ataxx/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | cat.svg and dog.svg license unknown
+static/images/pieces/ataxx/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | 
 static/images/pieces/atopdown/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
 static/images/pieces/chak/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
 static/images/pieces/chennis/* | Couch Tomato | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
@@ -33,7 +32,6 @@ static/images/pieces/chushogi/czech/* | Eventlesstew | [AGPLv3+](https://www.gnu
 static/images/pieces/chushogi/international*/* | [Couch Tomato](https://github.com/CouchTomato87/InternationalizedPieces) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | International and International (black and white) [from Lishogi](https://github.com/WandererXII/lishogi/tree/master/ui/%40build/pieces/assets/chushogi)
 static/images/pieces/chushogi/firi/* | [James Faure](https://github.com/jfaure/Firi-pieceset), based in part on Couch Tomato's International (black and white) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Firi's Chu Shogi artwork from Lishogi
 static/images/pieces/chushogi/alfaerie/* | David Howe, H. G. Muller, Greg Strong, and amdewitt | [Original artwork usage grant](https://www.chessvariants.com/graphics.dir/alfaerie/index.html), [Chu Shogi adaptation offered for reuse with credit](https://github.com/WandererXII/lishogi/issues/995) | Alfaerie's Chu Shogi artwork from Lishogi
-static/images/pieces/chushogi/greenwade/* | Bob Greenwade and amdewitt | Original artwork as for the Shogi Greenwade set, [Chu Shogi adaptation offered for reuse with credit](https://github.com/WandererXII/lishogi/issues/995) | Lishogi's Chu Shogi adaptation of [Bob Greenwade's SVG Library](https://www.chessvariants.com/graphics.dir/svg/Greenwade/index.html)
 static/images/pieces/disguised/* | danegraphics | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | From lichess
 static/images/pieces/dubrovny/* | sadsnake1 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | From lichess
 static/images/pieces/empire/* | Couch Tomato | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
@@ -56,7 +54,6 @@ static/images/pieces/paradigm/* | pychess-variants contributors | [AGPLv3+](http
 static/images/pieces/santa/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
 static/images/pieces/shinobi/* | Couch Tomato | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
 static/images/pieces/shogi/2kanji/* | [orangain](https://github.com/orangain/shogi-piece-images) | [CC-BY-SA-3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en) |
-static/images/pieces/shogi/Greenwade/* | Bob Greenwade | ??? | See [Bob Greenwade's SVG Library](https://www.chessvariants.com/graphics.dir/svg/Greenwade/index.html). Redistribution permission unconfirmed.
 static/images/pieces/shogi/Ka/* | [Kadagaden](https://github.com/orangain/shogi-piece-images) | [CC-BY-SA-3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en) |
 static/images/pieces/shogi/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
 static/images/pieces/shogun/* | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
@@ -99,3 +96,8 @@ static/images/*.png | pychess-variants contributors | [AGPLv3+](https://www.gnu.
 static/images/*.svg | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | For other svg files
 static/images/*.jpg | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | For other jpg files
 static/images/*.jpeg | pychess-variants contributors | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) | For other jpeg files
+
+Banzai Chess does not include the PyChess artwork whose licence is unknown or limited to personal use: the
+alpha, Alfaerie and Greenwade pieces, the Ataxx cat and dog, and some pictures of the old blog. The variants
+that need Alfaerie pieces (aiwok, pemba, wolf, cwda, courier, opulent, melonvariant) are switched off;
+restore the files only with a confirmed licence.
